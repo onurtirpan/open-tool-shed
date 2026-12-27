@@ -8,6 +8,7 @@ use image::imageops::{self, ColorMap, FilterType as Resample};
 use image::metadata::Orientation;
 use image::{DynamicImage, GenericImageView, ImageDecoder, ImageEncoder, ImageFormat, ImageReader, Rgba, RgbaImage};
 use img_parts::ImageICC;
+use moxcms::{ColorProfile, Layout, TransformOptions};
 
 use super::{commit_if_smaller, extension};
 use crate::args;
@@ -16,6 +17,12 @@ use crate::error::OrFail;
 use crate::output::Pending;
 use crate::tool::{Category, Field, Input, Outcome, Tool, choice, number, text};
 use crate::{Error, Result};
+
+mod combine;
+mod frame;
+mod icon;
+mod inspect;
+mod watermark;
 
 pub const FILES: &[&str] = &["jpg", "jpeg", "png", "webp", "heic", "heif", "avif", "bmp", "tif", "tiff", "gif"];
 const WEB_FILES: &[&str] = &["jpg", "jpeg", "png", "webp"];
@@ -120,6 +127,12 @@ pub const TOOLS: &[Tool] = &[
         &[],
         remove_metadata,
     ),
+    watermark::TOOL,
+    combine::TOOL,
+    frame::TOOL,
+    icon::TOOL,
+    inspect::COLORS,
+    inspect::INFO,
     Tool {
         id: "images-to-gif",
         name: "Images to GIF",
@@ -269,6 +282,54 @@ fn remove_thumbnail(exif: &mut [u8]) {
     }
 }
 
+/// The pixels of a picture in another color profile, or in sRGB, which is what pictures without a
+/// profile use. Only then do the same numbers mean the same color.
+fn in_profile(picture: Picture, wanted: Option<&[u8]>) -> DynamicImage {
+    let Picture { image, icc, .. } = picture;
+    if icc.as_deref() == wanted {
+        return image;
+    }
+    let read = |icc: Option<&[u8]>| icc.map_or_else(|| Ok(ColorProfile::new_srgb()), ColorProfile::new_from_slice);
+    let transform =
+        read(icc.as_deref()).and_then(|from| from.create_transform_8bit(Layout::Rgba, &read(wanted)?, Layout::Rgba, TransformOptions::default()));
+    // Without a readable profile, every app shows the plain numbers. So does this one.
+    let Ok(transform) = transform else { return image };
+    let (source, mut pixels) = (image.to_rgba8(), image.to_rgba8());
+    match transform.transform(&source, &mut pixels) {
+        Ok(()) => plain(pixels),
+        Err(_) => image,
+    }
+}
+
+/// Pictures without transparent parts are saved without a transparency layer.
+fn plain(pixels: RgbaImage) -> DynamicImage {
+    let image = DynamicImage::ImageRgba8(pixels);
+    if image.as_rgba8().is_some_and(|p| p.pixels().all(|p| p.0[3] == 255)) { DynamicImage::ImageRgb8(image.into_rgb8()) } else { image }
+}
+
+/// Lays one picture over another. `imageops::overlay` rounds down, which leaves opaque pictures
+/// very slightly transparent.
+fn lay_over(canvas: &mut RgbaImage, top: &RgbaImage, left: i64, up: i64) {
+    for (x, y, pixel) in top.enumerate_pixels().filter(|(_, _, p)| p.0[3] > 0) {
+        let (Ok(x), Ok(y)) = (u32::try_from(left + i64::from(x)), u32::try_from(up + i64::from(y))) else { continue };
+        let Some(below) = canvas.get_pixel_mut_checked(x, y) else { continue };
+        let front = u32::from(pixel.0[3]) * 255;
+        let back = u32::from(below.0[3]) * (255 - u32::from(pixel.0[3]));
+        let sum = front + back;
+        for (below, above) in below.0.iter_mut().zip(pixel.0).take(3) {
+            *below = ((u32::from(above) * front + u32::from(*below) * back + sum / 2) / sum) as u8;
+        }
+        below.0[3] = ((sum + 127) / 255) as u8;
+    }
+}
+
+fn check_size(width: f64, height: f64) -> Result<()> {
+    if width * height > 400e6 {
+        return Err(Error::new("The result would be larger than 400 megapixels. Choose a smaller size."));
+    }
+    Ok(())
+}
+
 /// Writes the picture in the format given by an extension.
 pub fn save(ctx: &Ctx, picture: &Picture, path: &Path, format: &str, quality: u8) -> Result<()> {
     const FAILED: &str = "The picture could not be saved.";
@@ -387,9 +448,14 @@ fn is_animated(path: &Path) -> bool {
 
 /// Opens, changes and saves a picture in its own format.
 fn edit(ctx: &Ctx, label: &str, change: impl Fn(&DynamicImage) -> Result<DynamicImage>) -> Result<Outcome> {
+    edit_picture(ctx, label, |picture| change(&picture.image))
+}
+
+/// Like [`edit`], for changes that need to know the color profile.
+fn edit_picture(ctx: &Ctx, label: &str, change: impl Fn(&Picture) -> Result<DynamicImage>) -> Result<Outcome> {
     let animated = is_animated(ctx.input());
     let mut picture = open(ctx, ctx.input())?;
-    picture.image = change(&picture.image)?;
+    picture.image = change(&picture)?;
     let format = same_format(ctx.input());
     let out = ctx.output(ctx.input(), label, format)?;
     save(ctx, &picture, &out.path, format, 92)?;
@@ -499,9 +565,7 @@ fn resize(ctx: &Ctx) -> Result<Outcome> {
                 (w * factor, h * factor)
             }
         };
-        if w * h > 400e6 {
-            return Err(Error::new("The result would be larger than 400 megapixels. Choose a smaller size."));
-        }
+        check_size(w, h)?;
         Ok(scale(image, w.round().max(1.0) as u32, h.round().max(1.0) as u32))
     })
 }
@@ -571,15 +635,19 @@ fn remove_metadata(ctx: &Ctx) -> Result<Outcome> {
     if bytes.starts_with(&[0xff, 0xd8]) && jpeg_length(&bytes).is_none() {
         ctx.warn(INCOMPLETE);
     }
-    let cleaned = match image::guess_format(&bytes).or_fail(UNREADABLE)? {
-        ImageFormat::Jpeg => clean_jpeg(&bytes, orientation)?,
-        ImageFormat::Png => clean_png(&bytes, orientation)?,
-        ImageFormat::WebP => clean_webp(&bytes, orientation)?,
-        _ => return Err(Error::new("Only JPG, PNG and WebP pictures are supported. Convert this one first.")),
-    };
+    let cleaned = clean(&bytes, orientation)?;
     let out = ctx.output(ctx.input(), "no metadata", &extension(ctx.input()))?;
     std::fs::write(&out.path, cleaned)?;
     Ok(Outcome::file(out.commit()?))
+}
+
+fn clean(bytes: &[u8], orientation: Orientation) -> Result<Vec<u8>> {
+    match image::guess_format(bytes).or_fail(UNREADABLE)? {
+        ImageFormat::Jpeg => clean_jpeg(bytes, orientation),
+        ImageFormat::Png => clean_png(bytes, orientation),
+        ImageFormat::WebP => clean_webp(bytes, orientation),
+        _ => Err(Error::new("Only JPG, PNG and WebP pictures are supported. Convert this one first.")),
+    }
 }
 
 /// The smallest possible EXIF block: only "this picture is rotated". Without it, phone photos
