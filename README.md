@@ -1,15 +1,17 @@
 # Open Tool Shed
 
-48 file tools for Windows in one app: video, audio, images, PDF, downloads and developer helpers. Everything runs on your PC. No account, no ads, no tracking, no price.
+79 file tools for Windows in one app: video, audio, images, PDF, downloads and developer helpers. Everything runs on your PC. No account, no ads, no tracking, no price.
 
 | | |
 |---|---|
-| **Video** | compress, convert, trim, resize, crop, merge, rotate, mute, reverse, change speed, GIF, extract audio, extract frames, media info |
-| **Audio** | convert, trim, merge, clean up, normalize, change volume, change speed |
-| **Images** | compress, convert (also iPhone HEIC), resize, crop, rotate, remove metadata, images to GIF, text from images |
-| **PDF** | merge, split, compress, rotate, remove pages, add and remove password, watermark, page numbers, images to PDF, PDF to images, extract text |
+| **Video** | compress (also with the graphics card, or to fit a size), convert, trim, split, resize, crop, merge, rotate, mute, reverse, change speed, stabilize, add subtitles, add music, watermark, cut silence, GIF, contact sheet, extract audio, extract frames, media info |
+| **Audio** | transcribe, convert, trim, merge, clean up, normalize, change volume, change speed, cut silence |
+| **Images** | compress, convert (also iPhone HEIC), resize, enlarge, crop, rotate, remove background, blur faces, watermark, combine, frame a screenshot, make an icon, remove metadata, picture info, main colors, images to GIF, text from images |
+| **PDF** | merge, split, compress, organize, rotate, crop, remove pages, sign, make scans searchable, flatten forms, clean hidden details, pages per sheet, add and remove password, watermark, page numbers, images to PDF, PDF to images, extract text |
 | **Download** | save a video from a link |
-| **Developer** | QR code, JSON, Base64, checksums, UUIDs, URL encoding |
+| **Developer** | QR code, JSON, CSV and JSON, Base64, checksums, UUIDs, passwords, compare texts, timestamps, JWT, text tools, URL encoding |
+
+Transcribing, removing backgrounds, blurring faces and enlarging use AI models that run on your own PC. Nothing is uploaded and there is no account. Large models are downloaded once, when you first use the tool, and the app says how big they are.
 
 ## Install
 
@@ -36,6 +38,8 @@ ots compress-video trip.mp4 --mode size --megabytes 10
 
 Scripts and other programs can add `--json`, or send whole requests as JSON to `ots run`.
 
+**In Windows Explorer** you can right-click files and choose Open Tool Shed. Turn it on at the first start or in Settings.
+
 **Claude Code and Codex** can use the tools too. At the first start the app asks whether you want that, and for which of them. Nothing is set up unless you tick it. You can change it later in Settings or with `ots agents`:
 
 | Choice | What it does |
@@ -52,7 +56,7 @@ Uninstalling the app takes the skill and the MCP server out of Claude Code and C
 - **Originals are never changed or replaced.** Results get their own name. If that name is taken, a number is added.
 - **No half-finished files.** A result only gets its real name when it is complete. Cancelling, crashes and power cuts leave nothing behind.
 - **One bad file can't take the app down.** Every job runs in its own process.
-- **It stays offline**, except when you download a video or update the downloader.
+- **It stays offline**, except when you download a video, update the downloader or first use a tool that says it needs an AI model. Your files are never sent anywhere.
 - **You can check it.** Each bundled program is pinned by checksum in `engines.lock.json`, and Settings shows whether the installed files are intact.
 
 Still, keep backups. The software comes without any warranty.

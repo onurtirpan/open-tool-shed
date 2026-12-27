@@ -338,7 +338,7 @@ fn a_foreign_skill_is_left_alone() {
 fn other_assistants_get_instructions() {
     let home = Home::new();
     let text = out(&home.ots(&["agents", "instructions"]));
-    assert!(!text.contains("{OTS"), "{text}");
+    assert!(!text.contains("{OTS") && !text.contains("{COUNT"), "{text}");
     // The command in it exists and the MCP settings are valid JSON with the same command.
     let command = text.lines().find(|line| line.ends_with("ots.exe\"")).unwrap().trim_matches('"').to_string();
     assert!(Path::new(&command).is_file());

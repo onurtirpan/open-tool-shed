@@ -1,13 +1,13 @@
 ---
 name: open-tool-shed
-description: Work on local video, audio, image and PDF files on this Windows PC with the ots command. Use it to compress, convert, trim, resize, crop, rotate or merge media, make GIFs, clean up sound, open HEIC photos, strip photo metadata, read text in images, merge, split, lock, unlock, watermark or number PDFs, download a video from a link, or make QR codes and checksums.
+description: Work on local video, audio, image and PDF files on this Windows PC with the ots command. Use it to compress, convert, trim, resize, crop, rotate, stabilize, split or merge media, add subtitles, music or watermarks, transcribe speech, make GIFs, clean up sound, cut silence, open HEIC photos, remove backgrounds, blur faces, enlarge pictures, strip metadata, read text in images, merge, split, sign, lock, unlock, reorder, watermark or number PDFs, make scans searchable, download a video from a link, or make QR codes, passwords and checksums.
 ---
 
 <!-- Installed by Open Tool Shed. It is replaced when the app is updated and removed with it. -->
 
 # Open Tool Shed
 
-48 file tools in one command. Everything runs on this PC. Call it by its full path:
+{COUNT} file tools in one command. Everything runs on this PC. Call it by its full path:
 
 ```
 "{OTS}"
@@ -43,5 +43,8 @@ ots trim-video talk.mp4 --start 1:30 --end 4:00
 ots convert-images *.heic --format jpg
 ots merge-pdfs a.pdf b.pdf --out C:/Users/me/Desktop
 ots text-from-images receipt.png --language en
+ots transcribe interview.mp3 --format srt
+ots remove-background portrait.jpg
+ots searchable-pdf scan.pdf
 ots download-video "https://example.com/video" --quality 720
 ```

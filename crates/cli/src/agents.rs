@@ -63,12 +63,16 @@ pub fn set(id: &str, skill: bool, mcp: bool) -> Result<Status> {
 
 /// The skill with the real path of the command in it.
 pub fn skill() -> Result<String> {
-    Ok(SKILL.replace("{OTS}", &command_text()?))
+    Ok(fill_in(SKILL, &command_text()?))
 }
 
 /// Text to give to any other AI assistant. With it, the assistant can add the tools to itself.
 pub fn instructions() -> Result<String> {
-    Ok(INSTRUCTIONS.replace("{OTS}", &command_text()?).replace("{OTS_JSON}", &own_command()?.to_string_lossy().replace('\\', "\\\\")))
+    Ok(fill_in(INSTRUCTIONS, &command_text()?).replace("{OTS_JSON}", &own_command()?.to_string_lossy().replace('\\', "\\\\")))
+}
+
+fn fill_in(text: &str, command: &str) -> String {
+    text.replace("{OTS}", command).replace("{COUNT}", &ots_core::tools::all().count().to_string())
 }
 
 /// With forward slashes, which every Windows terminal understands and nobody has to escape.

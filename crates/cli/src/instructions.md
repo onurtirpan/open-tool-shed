@@ -1,4 +1,4 @@
-You are an AI assistant, and the user wants you to be able to use Open Tool Shed. It is an app on this Windows PC with 48 file tools: compress, convert, trim, crop and merge video, audio, images and PDFs, read text in images, download videos, make QR codes and more. Everything runs locally.
+You are an AI assistant, and the user wants you to be able to use Open Tool Shed. It is an app on this Windows PC with {COUNT} file tools: compress, convert, trim, crop and merge video, audio, images and PDFs, transcribe speech, remove backgrounds, sign PDFs, read text in images, download videos, make QR codes and more. Everything runs locally.
 
 Its command is:
 

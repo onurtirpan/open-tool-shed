@@ -1,7 +1,7 @@
 //! `ots mcp`: a Model Context Protocol server over standard input and output.
 //!
 //! It speaks the current protocol, where every request stands alone, and the older ones that start
-//! with `initialize`. Assistants get two tools instead of 48, which keeps their context small.
+//! with `initialize`. Assistants get two tools instead of dozens, which keeps their context small.
 
 use std::collections::HashMap;
 use std::io::{BufRead, Write};
@@ -19,7 +19,7 @@ const CURRENT: &str = "2026-07-28";
 /// Versions with a handshake, newest first.
 const OLDER: &[&str] = &["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 
-const INSTRUCTIONS: &str = "Open Tool Shed works on files on this Windows PC: video, audio, images, PDF, text recognition, QR codes, checksums and video downloads. Call find_tools first to get a tool's id and options, then run_tool. Results are new files; originals are never changed.";
+const INSTRUCTIONS: &str = "Open Tool Shed works on files on this Windows PC: video, audio, images, PDF, speech to text, text recognition, background removal, QR codes, checksums and video downloads. Call find_tools first to get a tool's id and options, then run_tool. Results are new files; originals are never changed.";
 
 const INVALID_REQUEST: i64 = -32600;
 const METHOD_NOT_FOUND: i64 = -32601;

@@ -694,6 +694,12 @@ mod tests {
     }
 
     #[test]
+    fn the_readme_knows_how_many_tools_there_are() {
+        let readme = include_str!("../../../README.md");
+        assert!(readme.contains(&format!("{} file tools", tools::all().count())), "update the number in README.md");
+    }
+
+    #[test]
     fn wildcards() {
         let m = |p: &str, n: &str| matches(&p.chars().collect::<Vec<_>>(), &n.chars().collect::<Vec<_>>());
         assert!(m("*.mp4", "a.b.mp4") && m("a?.*", "ab.x") && m("*", "") && !m("*.mp4", "a.mp3") && !m("?", ""));

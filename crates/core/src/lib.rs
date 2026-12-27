@@ -5,6 +5,7 @@
 //! - [`ctx`]: what a tool gets to work with
 //! - [`output`]: result files that never overwrite anything
 //! - [`engine`]: the bundled programs (FFmpeg, qpdf, yt-dlp, ...)
+//! - [`models`]: AI models that are downloaded on first use
 //! - [`ocr`]: the text recognition built into Windows
 //! - [`worker`] and [`jobs`]: each job runs in its own process
 
@@ -17,6 +18,7 @@ pub mod error;
 pub mod fonts;
 pub mod jobs;
 pub mod media;
+pub mod models;
 pub mod ocr;
 pub mod output;
 pub mod process;

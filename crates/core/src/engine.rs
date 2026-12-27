@@ -142,7 +142,7 @@ fn bundled_downloader_version() -> String {
     locked().into_iter().find(|e| e.id == "yt-dlp").map(|e| e.version).unwrap_or_default()
 }
 
-fn sha256(path: &Path) -> std::io::Result<String> {
+pub fn sha256(path: &Path) -> std::io::Result<String> {
     let mut hasher = Sha256::new();
     std::io::copy(&mut std::fs::File::open(path)?, &mut hasher)?;
     Ok(hasher.finalize().iter().map(|b| format!("{b:02x}")).collect())
@@ -154,7 +154,7 @@ mod tests {
 
     #[test]
     fn lock_file_is_valid() {
-        assert_eq!(locked().len(), 5);
+        assert_eq!(locked().len(), 11);
         assert!(is_version(&bundled_downloader_version()));
     }
 

@@ -122,7 +122,14 @@ function engineComponents() {
   });
 }
 
-const libraries = [...rustCrates(), ...npmPackages()].sort((a, b) => a.name.localeCompare(b.name));
+/** The words for easy passphrases carry their notice in the lines on top of the file. */
+function wordList() {
+  const notice = read("crates", "core", "src", "tools", "developer", "words.txt").match(/^(#.*\r?\n)+/)?.[0] ?? "";
+  if (!notice.includes("Copyright")) problems.push("words.txt: no copyright notice on top");
+  return [{ name: "BIP-39 word list", version: "English", license: "MIT", source: "https://github.com/bitcoin/bips", texts: [notice.replace(/^# ?/gm, "")] }];
+}
+
+const libraries = [...rustCrates(), ...npmPackages(), ...wordList()].sort((a, b) => a.name.localeCompare(b.name));
 for (const c of libraries) if (!allowed(c.license)) problems.push(`${c.name}: license "${c.license}" is not on the allowed list`);
 const engines = engineComponents();
 if (problems.length > 0) {
@@ -148,9 +155,9 @@ const lines = [
   "",
   "Open Tool Shed is delivered together with the programs and libraries below. Each stays under its own license. The numbers in brackets point to the full license texts at the end.",
   "",
-  "## Programs",
+  "## Programs and models",
   "",
-  "These are separate programs. Open Tool Shed starts them and reads their output. They are unmodified copies of the builds their projects or packagers publish. See SOURCE-CODE.md for how to get their source code.",
+  "These are separate programs, libraries and AI models. Open Tool Shed starts or loads them. They are unmodified copies of the builds their projects or packagers publish. The models marked \"downloaded on first use\" are not in the installer. See SOURCE-CODE.md for how to get their source code.",
   "",
 ];
 for (const engine of json("engines.lock.json").engines) {

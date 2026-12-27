@@ -2,7 +2,7 @@
 
 ```
 crates/core/          all tools, without any UI
-  src/tools/          one file per category, each with a list called TOOLS
+  src/tools/          one file or folder per category, each with a list called TOOLS
   src/tool.rs         what a tool is; checks every option before a tool runs
   src/output.rs       safe result files
   src/jobs.rs         the queue; starts one worker process per job

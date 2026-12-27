@@ -21,6 +21,7 @@ md-5 = "0.10"
 moxcms = "0.8"
 pdfium-render = { version = "0.9", default-features = false, features = ["pdfium_latest", "thread_safe"] }
 percent-encoding = "2"
+ort = { version = "=2.0.0-rc.15", default-features = false, features = ["api-28", "load-dynamic"] }
 png = "0.18"
 qrcode = { version = "0.15", default-features = false, features = ["svg"] }
 skrifa = "0.42"
@@ -42,6 +43,7 @@ windows = { version = "0.62", features = [
   "Win32_Storage_FileSystem",
   "Win32_System_Com",
   "Win32_System_JobObjects",
+  "Win32_System_LibraryLoader",
   "Win32_System_Power",
   "Win32_System_Threading",
   "Win32_System_Time",
