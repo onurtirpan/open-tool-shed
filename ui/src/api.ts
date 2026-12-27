@@ -36,6 +36,9 @@ export type Tool = {
   fields: Field[];
 };
 
+/** A tool, or one choice of it, that this PC can't run. */
+export type Limit = { tool: string; choice: [string, string] | null; reason: string };
+
 export type Failure = { message: string; detail: string };
 
 export type Outcome = { files: string[]; text: string | null; preview: string | null; note: string | null; warning: string | null };
@@ -55,6 +58,7 @@ export type Engine = { name: string; version: string; license: string; source: s
 
 export const api = {
   tools: () => invoke<Tool[]>("tools"),
+  limits: (graphics: boolean) => invoke<Limit[]>("limits", { graphics }),
   addJob: (tool: string, inputs: string[], text: string, values: Values) =>
     invoke<Job[]>("add_job", { request: { tool, inputs, text, values } }),
   jobs: () => invoke<Job[]>("jobs"),

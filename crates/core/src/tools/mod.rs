@@ -7,9 +7,9 @@ mod developer;
 mod download;
 mod image;
 mod pdf;
-mod smart;
-mod speech;
-mod video;
+pub(crate) mod smart;
+pub(crate) mod speech;
+pub(crate) mod video;
 
 pub fn all() -> impl Iterator<Item = &'static Tool> {
     [video::TOOLS, audio::TOOLS, speech::TOOLS, image::TOOLS, smart::TOOLS, pdf::TOOLS, download::TOOLS, developer::TOOLS].into_iter().flatten()

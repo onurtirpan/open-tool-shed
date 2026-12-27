@@ -7,6 +7,7 @@ use std::process::Command;
 use ots_cli::{agents, explorer, terminal};
 use ots_core::engine::Status;
 use ots_core::jobs::{Job, State as JobState};
+use ots_core::needs::{self, Limit};
 use ots_core::tool::Tool;
 use ots_core::worker::{Folders, Request};
 use ots_core::{Error, Result, tools as registry};
@@ -18,6 +19,17 @@ use crate::settings::Values;
 #[tauri::command]
 pub fn tools() -> Vec<&'static Tool> {
     registry::all().collect()
+}
+
+/// What this PC can't run, so the interface can show it in gray. Asked twice: the second time with
+/// graphics cards, because trying them takes a moment.
+#[tauri::command(async)]
+pub fn limits(shed: State<Shed>, graphics: bool) -> Vec<Limit> {
+    let mut limits = needs::limits(&shed.engines.data_dir);
+    if graphics {
+        limits.extend(needs::graphics_limits(&shed.engines));
+    }
+    limits
 }
 
 #[tauri::command]

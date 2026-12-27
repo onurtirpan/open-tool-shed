@@ -59,7 +59,7 @@ pub const TOOLS: &[Tool] = &[
 ];
 
 /// BiRefNet lite by Peng Zheng and others, converted so that it needs 1.5 GB of memory instead of 6.
-const CUT_OUT: Model = Model {
+pub const CUT_OUT: Model = Model {
     file: "birefnet-lite.onnx",
     url: "https://huggingface.co/ipsilondev/birefnet-lite-onnx/resolve/e6406f47d3833a4c613b754a7ed7ede358860ab0/model_dcn_fp16w.onnx",
     bytes: 91_570_827,

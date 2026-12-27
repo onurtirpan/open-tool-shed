@@ -1,11 +1,11 @@
-import { fileName, type Tool } from "./api";
+import { fileName, type Limit, type Tool } from "./api";
 import { CATEGORIES } from "./App";
 import { ToolIcon } from "./icons";
 
-type Props = { tools: Tool[]; files: string[]; searching: boolean; onPick: (id: string) => void; onClearFiles: () => void };
+type Props = { tools: Tool[]; limits: Limit[]; files: string[]; searching: boolean; onPick: (id: string) => void; onClearFiles: () => void };
 
 /** The home screen: every tool hangs on the wall as a tag. */
-export function Pegboard({ tools, files, searching, onPick, onClearFiles }: Props) {
+export function Pegboard({ tools, limits, files, searching, onPick, onClearFiles }: Props) {
   return (
     <>
       {files.length > 0 && (
@@ -28,12 +28,16 @@ export function Pegboard({ tools, files, searching, onPick, onClearFiles }: Prop
             <section key={id}>
               <h2 className="sign">{name}</h2>
               <div className="tags">
-                {group.map((tool) => (
-                  <button key={tool.id} className="tag" title={tool.about} onClick={() => onPick(tool.id)}>
-                    <ToolIcon tool={tool} size={26} />
-                    <span>{tool.name}</span>
-                  </button>
-                ))}
+                {group.map((tool) => {
+                  const reason = limits.find((limit) => limit.tool === tool.id && !limit.choice)?.reason;
+                  return (
+                    <button key={tool.id} className="tag" title={reason ?? tool.about} disabled={!!reason} onClick={() => onPick(tool.id)}>
+                      <ToolIcon tool={tool} size={26} />
+                      <span>{tool.name}</span>
+                      {reason && <small>{reason}</small>}
+                    </button>
+                  );
+                })}
               </div>
             </section>
           )

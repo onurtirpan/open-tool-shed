@@ -7,7 +7,7 @@ use std::sync::mpsc::{Receiver, channel};
 use ots_core::engine::Engines;
 use ots_core::jobs::{Job, Jobs, Setup};
 use ots_core::worker::{Folders, Request};
-use ots_core::{Error, Result};
+use ots_core::{Error, Result, needs};
 
 /// Same folder as the app uses for its own data.
 const DATA_FOLDER: &str = "io.github.open-tool-shed";
@@ -21,7 +21,7 @@ impl Runner {
     /// `on_change` hears about every step of every job.
     pub fn new(on_change: impl Fn(&Job) + Send + Sync + 'static) -> Result<Self> {
         let exe = std::env::current_exe()?;
-        let data_dir = PathBuf::from(std::env::var_os("LOCALAPPDATA").unwrap_or_else(|| std::env::temp_dir().into())).join(DATA_FOLDER);
+        let data_dir = data_dir();
         std::fs::create_dir_all(&data_dir)?;
         adopt_abandoned_journals(&data_dir);
         let journal = data_dir.join(format!("unfinished-{}.txt", std::process::id()));
@@ -45,6 +45,20 @@ impl Runner {
         }
         self.jobs.add(request, &Folders { engines: self.engines.clone(), out_dir, fallback_dir })
     }
+}
+
+/// What this PC can't run of a tool, in words. Empty if everything works.
+pub fn limits_of(tool: &str) -> String {
+    let limits = needs::limits(&data_dir());
+    let lines = limits.iter().filter(|limit| limit.tool == tool).map(|limit| match limit.choice {
+        Some((field, value)) => format!("Not on this PC: --{field} {value}. {}", limit.reason),
+        None => format!("Not on this PC. {}", limit.reason),
+    });
+    lines.collect::<Vec<_>>().join("\n")
+}
+
+fn data_dir() -> PathBuf {
+    PathBuf::from(std::env::var_os("LOCALAPPDATA").unwrap_or_else(|| std::env::temp_dir().into())).join(DATA_FOLDER)
 }
 
 /// A command that was killed can't clean up after itself, so the next one does. Journals of

@@ -2,7 +2,7 @@ import { listen } from "@tauri-apps/api/event";
 import { getCurrentWebview } from "@tauri-apps/api/webview";
 import { ListChecks, Search, Settings as Gear } from "lucide-react";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { accepts, api, failure, fileName, isFinished, type Category, type Job, type Tool } from "./api";
+import { accepts, api, failure, fileName, isFinished, type Category, type Job, type Limit, type Tool } from "./api";
 import { Jobs } from "./Jobs";
 import { Pegboard } from "./Pegboard";
 import { Settings } from "./Settings";
@@ -22,6 +22,7 @@ type Page = { name: "board"; category?: Category } | { name: "tool"; id: string 
 
 export function App() {
   const [tools, setTools] = useState<Tool[]>([]);
+  const [limits, setLimits] = useState<Limit[]>([]);
   const [jobs, setJobs] = useState<Job[]>([]);
   const [page, setPage] = useState<Page>({ name: "board" });
   const [search, setSearch] = useState("");
@@ -40,7 +41,12 @@ export function App() {
   const tool = page.name === "tool" ? tools.find((t) => t.id === page.id) : undefined;
 
   useEffect(() => {
-    api.tools().then(setTools, (e) => setProblem(failure(e).message));
+    // First what this PC can't run, so that no tool changes its look after it appeared.
+    api
+      .limits(false)
+      .then(setLimits, () => {})
+      .then(() => api.tools().then(setTools, (e) => setProblem(failure(e).message)))
+      .then(() => api.limits(true).then(setLimits, () => {}));
     void reloadJobs();
     api.settings().then((settings) => setWelcome(!settings.assistantsAsked), () => {});
     const stops = [
@@ -145,6 +151,7 @@ export function App() {
     return () => window.removeEventListener("keydown", onKey);
   }, [go, closing, welcome]);
 
+  const first = shown.find((t) => !limits.some((limit) => limit.tool === t.id && !limit.choice));
   const running = jobs.filter((job) => !isFinished(job)).length;
   const onBoard = page.name === "board" || search !== "";
 
@@ -163,7 +170,7 @@ export function App() {
             aria-label="Find a tool"
             title="Ctrl+K"
             onChange={(e) => setSearch(e.target.value)}
-            onKeyDown={(e) => e.key === "Enter" && shown[0] && search && pick(shown[0].id)}
+            onKeyDown={(e) => e.key === "Enter" && first && search && pick(first.id)}
           />
         </label>
         <NavItem active={page.name === "board" && !page.category} onClick={() => go({ name: "board" })}>
@@ -194,7 +201,7 @@ export function App() {
           </p>
         )}
         {onBoard ? (
-          <Pegboard tools={shown} files={files} searching={search !== ""} onPick={pick} onClearFiles={() => setFiles([])} />
+          <Pegboard tools={shown} limits={limits} files={files} searching={search !== ""} onPick={pick} onClearFiles={() => setFiles([])} />
         ) : page.name === "settings" ? (
           <Settings />
         ) : page.name === "jobs" ? (
@@ -202,7 +209,7 @@ export function App() {
         ) : (
           tool && (
             <>
-              <ToolPage key={tool.id} tool={tool} files={files} setFiles={setFiles} addFiles={addFiles} onStarted={reloadJobs} />
+              <ToolPage key={tool.id} tool={tool} limits={limits.filter((limit) => limit.tool === tool.id)} files={files} setFiles={setFiles} addFiles={addFiles} onStarted={reloadJobs} />
               <Jobs title="Results" jobs={jobs.filter((job) => job.tool === tool.id)} tools={tools} />
             </>
           )

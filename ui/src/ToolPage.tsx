@@ -1,12 +1,13 @@
 import { open } from "@tauri-apps/plugin-dialog";
 import { ArrowDown, ArrowUp, Plus, X } from "lucide-react";
 import { useState } from "react";
-import { api, failure, fileName, type Field, type Tool, type Value, type Values } from "./api";
+import { api, failure, fileName, type Field, type Limit, type Tool, type Value, type Values } from "./api";
 import { FieldInput } from "./FieldInput";
 import { ToolIcon } from "./icons";
 
 type Props = {
   tool: Tool;
+  limits: Limit[];
   files: string[];
   setFiles: (files: string[]) => void;
   addFiles: (files: string[]) => void;
@@ -16,11 +17,16 @@ type Props = {
 /** Options stay as they were when you come back to a tool. Passwords don't. */
 const remembered = new Map<string, Values>();
 
-const defaultOf = (field: Field): Value => ("default" in field ? field.default : "");
+/** The usual value, or the first one this PC can run. */
+function defaultOf(field: Field, limits: Limit[]): Value {
+  if (field.type !== "choice") return "default" in field ? field.default : "";
+  const works = (key: string) => !limits.some((limit) => limit.choice?.[0] === field.key && limit.choice[1] === key);
+  return works(field.default) ? field.default : (field.options.find(([key]) => works(key))?.[0] ?? field.default);
+}
 
-export function ToolPage({ tool, files, setFiles, addFiles, onStarted }: Props) {
+export function ToolPage({ tool, limits, files, setFiles, addFiles, onStarted }: Props) {
   const [values, setValues] = useState<Values>(
-    () => remembered.get(tool.id) ?? Object.fromEntries(tool.fields.map((field) => [field.key, defaultOf(field)])),
+    () => remembered.get(tool.id) ?? Object.fromEntries(tool.fields.map((field) => [field.key, defaultOf(field, limits)])),
   );
   const [text, setText] = useState("");
   const [problem, setProblem] = useState("");
@@ -109,7 +115,10 @@ export function ToolPage({ tool, files, setFiles, addFiles, onStarted }: Props) 
         {tool.fields
           .filter((field) => !field.when || field.when[1].includes(String(values[field.when[0]])))
           .map((field) => (
-            <FieldInput key={field.key} field={field} value={values[field.key]!} onChange={(value) => change(field.key, value)} />
+            <FieldInput
+              key={field.key}
+              field={field}
+              limits={limits.filter((limit) => limit.choice?.[0] === field.key)} value={values[field.key]!} onChange={(value) => change(field.key, value)} />
           ))}
       </div>
 

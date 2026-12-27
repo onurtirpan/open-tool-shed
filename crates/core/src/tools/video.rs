@@ -5,8 +5,10 @@ use super::audio::{aac, audio_args};
 use super::{commit_if_smaller, extension};
 use crate::args;
 use crate::ctx::Ctx;
+use crate::engine::Engines;
 use crate::media::{Media, Video, measure};
 use crate::output::Pending;
+use crate::process;
 use crate::tool::{Category, Field, Input, Outcome, Tool, choice, number, time, toggle};
 use crate::{Error, Result};
 
@@ -270,6 +272,15 @@ fn compress(ctx: &Ctx) -> Result<Outcome> {
         encode(h264(quality))?;
     }
     commit_if_smaller(out, ctx.input())
+}
+
+/// Encodes a few black frames, which only works with a suitable card and driver.
+pub fn a_graphics_card_works(engines: &Engines) -> bool {
+    graphics_cards("28").into_iter().any(|card| {
+        let Ok(mut command) = engines.command("ffmpeg.exe") else { return false };
+        command.args(["-v", "quiet", "-nostdin", "-f", "lavfi", "-i", "color=black:s=640x360:d=0.1"]).args(card).args(["-f", "null", "NUL"]);
+        process::run(&mut command, None, |_| {}).is_ok_and(|finished| finished.code == 0)
+    })
 }
 
 /// H.264 on NVIDIA, Intel and AMD graphics cards. Their quality numbers mean something else than

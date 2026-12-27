@@ -11,7 +11,7 @@ use serde_json::Value;
 use crate::ctx::{Ctx, Report};
 use crate::engine::Engines;
 use crate::tool::{Input, Outcome, Values};
-use crate::{Error, Result, tools};
+use crate::{Error, Result, needs, tools};
 
 /// Command line argument that turns the app into a worker.
 pub const FLAG: &str = "--run-job";
@@ -90,6 +90,7 @@ pub fn run(request: &Request, folders: &Folders, report: &dyn Fn(Report)) -> Res
         notes: RefCell::default(),
         warnings: RefCell::default(),
     };
+    needs::check(&ctx, tool.id)?;
     let mut outcome = (tool.run)(&ctx)?;
     let join = |own: Option<String>, more: &RefCell<Vec<String>>| {
         let all: Vec<String> = own.into_iter().chain(more.take()).collect();

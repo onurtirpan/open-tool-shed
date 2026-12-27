@@ -40,6 +40,11 @@ pub fn get(data_dir: &Path, model: &Model, on_progress: impl Fn(f64)) -> Result<
     Ok(path)
 }
 
+/// A quick look without checking the contents.
+pub fn is_there(data_dir: &Path, model: &Model) -> bool {
+    std::fs::metadata(data_dir.join("models").join(model.file)).is_ok_and(|m| m.len() == model.bytes)
+}
+
 fn is_intact(path: &Path, model: &Model) -> bool {
     std::fs::metadata(path).is_ok_and(|m| m.len() == model.bytes) && sha256(path).is_ok_and(|hash| hash == model.sha256)
 }

@@ -1,10 +1,10 @@
 import { open } from "@tauri-apps/plugin-dialog";
 import { useId, useState } from "react";
-import { fileName, type Field, type Value } from "./api";
+import { fileName, type Field, type Limit, type Value } from "./api";
 
-type Props = { field: Field; value: Value; onChange: (value: Value) => void };
+type Props = { field: Field; limits: Limit[]; value: Value; onChange: (value: Value) => void };
 
-export function FieldInput({ field, value, onChange }: Props) {
+export function FieldInput({ field, limits, value, onChange }: Props) {
   const id = useId();
   if (field.type === "toggle") {
     return (
@@ -20,19 +20,24 @@ export function FieldInput({ field, value, onChange }: Props) {
   return (
     <div className="field">
       <label htmlFor={id}>{field.label}</label>
-      <Control id={id} field={field} value={value} onChange={onChange} />
+      <Control id={id} field={field} limits={limits} value={value} onChange={onChange} />
       {field.help && <small>{field.help}</small>}
+      {limits.map(({ choice, reason }) => (
+        <small key={reason}>
+          Not on this PC: {field.type === "choice" && field.options.find(([key]) => key === choice?.[1])?.[1]}. {reason}
+        </small>
+      ))}
     </div>
   );
 }
 
-function Control({ id, field, value, onChange }: Props & { id: string }) {
+function Control({ id, field, limits, value, onChange }: Props & { id: string }) {
   switch (field.type) {
     case "choice":
       return (
         <select id={id} value={String(value)} onChange={(e) => onChange(e.target.value)}>
           {field.options.map(([key, label]) => (
-            <option key={key} value={key}>
+            <option key={key} value={key} disabled={limits.some((limit) => limit.choice?.[1] === key)}>
               {label}
             </option>
           ))}
@@ -52,7 +57,7 @@ function Control({ id, field, value, onChange }: Props & { id: string }) {
   }
 }
 
-function NumberInput({ id, field, value, onChange }: Props & { id: string; field: Extract<Field, { type: "number" }> }) {
+function NumberInput({ id, field, value, onChange }: Omit<Props, "limits"> & { id: string; field: Extract<Field, { type: "number" }> }) {
   // Keeps what is being typed, so the box can be empty for a moment.
   const [draft, setDraft] = useState(String(value));
   return (

@@ -10,7 +10,7 @@ use ots_core::worker::{self, Request};
 use ots_core::{Error, Result, tools};
 use serde_json::{Value, json};
 
-use crate::runner::Runner;
+use crate::runner::{Runner, limits_of};
 use crate::{agents, explorer, mcp, terminal, update};
 
 const HELP: &str = "\
@@ -212,7 +212,10 @@ fn list(args: &[&str]) -> Result<()> {
             category = Some(tool.category);
             print(&format!("\n{:?}", tool.category))?;
         }
-        print(&format!("  {:<20} {}", tool.id, tool.about))?;
+        // Only a tool that can't run at all is marked. Limits of single options are in its help.
+        let limits = limits_of(tool.id);
+        let mark = if limits.starts_with("Not on this PC. ") { format!("\n  {:<20} {limits}", "") } else { String::new() };
+        print(&format!("  {:<20} {}{mark}", tool.id, tool.about))?;
     }
     Ok(())
 }
@@ -235,6 +238,10 @@ pub fn describe(tool: &Tool) -> String {
         if let Some((key, values)) = field.when {
             text += &format!(" (only with --{key} {})", values.join(" or "));
         }
+    }
+    let limits = limits_of(tool.id);
+    if !limits.is_empty() {
+        text += &format!("\n\n{limits}");
     }
     format!("{text}\n\n  Example: {}", example(tool))
 }
