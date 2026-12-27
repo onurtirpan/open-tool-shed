@@ -2,6 +2,20 @@
 
 79 file tools for Windows in one app: video, audio, images, PDF, downloads and developer helpers. Everything runs on your PC. No account, no ads, no tracking, no price.
 
+![The start screen: drop a file, or pick a tool](docs/start.png)
+
+## Pick your own view
+
+Switch at the top right. The app remembers your choice.
+
+| Start: begin with a file | Goals: begin with what you want to do | Wall: every tool at a glance |
+|---|---|---|
+| ![Start](docs/start.png) | ![Goals](docs/goals.png) | ![Wall](docs/wall.png) |
+
+The search understands what you mean: "youtube" finds the video downloader, "make a photo smaller" finds Compress images, and typos are fine. You can also paste a link into it.
+
+## The tools
+
 | | |
 |---|---|
 | **Video** | compress (also with the graphics card, or to fit a size), convert, trim, split, resize, crop, merge, rotate, mute, reverse, change speed, stabilize, add subtitles, add music, watermark, cut silence, GIF, contact sheet, extract audio, extract frames, media info |
@@ -19,7 +33,7 @@ Download the installer from https://github.com/onurtirpan/open-tool-shed/release
 
 | Your PC | Installer |
 |---|---|
-| Windows 10 or 11, 64-bit | `x64`, tested on Windows 10 21H2 and Windows 11 22H2 |
+| Windows 10 or 11, 64-bit | `x64`, tested on every release before it is published. On Windows 10 itself, only an earlier version with 48 tools was tested so far |
 | Windows 11 on ARM | `arm64`, tested on every release before it is published |
 | 32-bit Windows, Windows 8 and older | not supported |
 
