@@ -47,6 +47,7 @@ jobs:
         with: { path: files, merge-multiple: true }
       # The GPL asks for the source code next to the programs.
       - run: node scripts/fetch-sources.mjs sources && mkdir -p files && tar -cf files/source-code-of-components.tar sources
-      - run: cd files && sha256sum * > SHA256SUMS.txt
+      # GitHub turns spaces in file names into dots. The checksums need the names people download.
+      - run: cd files && for f in *\ *; do mv "$f" "${f// /.}"; done && sha256sum * > SHA256SUMS.txt
       - run: gh release create "$GITHUB_REF_NAME" files/* --draft --title "$GITHUB_REF_NAME" --generate-notes
         env: { GH_TOKEN: "${{ github.token }}" }
