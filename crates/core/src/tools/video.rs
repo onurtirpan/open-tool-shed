@@ -333,6 +333,8 @@ fn convert_with(ctx: &Ctx, media: &Media, format: &str, copy_picture: bool, copy
     } else {
         args.extend(args!["-vf", &filters(video, &[])]);
         args.extend(match format {
+            // FFmpeg for ARM is built without the VP9 encoder. AV1 is the other format WebM allows.
+            "webm" if cfg!(target_arch = "aarch64") => args!["-c:v", "libsvtav1", "-crf", "35", "-preset", "8"],
             "webm" => args!["-c:v", "libvpx-vp9", "-crf", "32", "-b:v", "0", "-row-mt", "1", "-cpu-used", "4"],
             "avi" => args!["-c:v", "mpeg4", "-q:v", "3"],
             _ => h264("20"),

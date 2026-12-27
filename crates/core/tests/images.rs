@@ -46,7 +46,7 @@ fn convert_to_and_from_every_format() {
 #[test]
 fn opens_avif_and_misnamed_files() {
     let b = Bench::new();
-    let avif = b.make("avif", "-f lavfi -i color=red:s=64x64 -frames:v 1 -c:v libaom-av1 -cpu-used 8");
+    let avif = b.make("avif", "-f lavfi -i color=red:s=64x64 -frames:v 1 -c:v libsvtav1");
     assert_eq!(color(&image::open(b.one("convert-images", &avif, json!({}))).unwrap().to_rgb8(), 0.5, 0.5), "red");
     let misnamed = b.dir.join("really a png.jpg");
     std::fs::copy(b.picture("png"), &misnamed).unwrap();

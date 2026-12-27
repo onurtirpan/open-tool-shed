@@ -39,7 +39,7 @@ fn convert_to_every_format() {
         ("mp4", ["h264 320x240", "aac"]),
         ("mov", ["h264 320x240", "aac"]),
         ("mkv", ["h264 320x240", "aac"]),
-        ("webm", ["vp9 320x240", "opus"]),
+        ("webm", [if cfg!(target_arch = "aarch64") { "av1 320x240" } else { "vp9 320x240" }, "opus"]),
         ("avi", ["mpeg4 320x240", "mp3"]),
     ] {
         let out = b.one("convert-video", &input, json!({"format": format}));
@@ -101,7 +101,7 @@ fn respects_phone_rotation() {
 fn merge_different_clips() {
     let b = Bench::new();
     let first = b.video();
-    let silent = b.make_named("silent.webm", "-f lavfi -i color=white:s=100x300:r=25:d=1 -c:v libvpx-vp9");
+    let silent = b.make_named("silent.webm", "-f lavfi -i color=white:s=100x300:r=25:d=1 -c:v libsvtav1");
     let outcome = b.run("merge-videos", &[&first, &silent], json!({}));
     assert_eq!(streams(&outcome.files[0]), ["h264 320x240", "aac"]);
     assert_seconds(&outcome.files[0], 3.0);

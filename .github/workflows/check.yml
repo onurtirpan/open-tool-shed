@@ -19,4 +19,6 @@ jobs:
       - run: pnpm engines
       - run: pnpm ui:build
       - run: pnpm notices
-      - run: pnpm check
+      - run: cargo fmt --check
+      - run: cargo clippy --workspace --all-targets --profile ci
+      - run: cargo test --workspace --profile ci

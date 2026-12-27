@@ -28,7 +28,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/fetch-engines.ps1 -Arch ${{ matrix.arch }}
       - run: pnpm installer
-      - run: cargo test --workspace --release
+      - run: cargo test --workspace --profile ci --no-fail-fast
       # On a real PC of this kind: without passing this, no installer is released.
       - run: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test-installer.ps1 -Installer (Get-Item target/release/bundle/nsis/*-setup.exe).FullName
         shell: pwsh

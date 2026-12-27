@@ -21,6 +21,14 @@ codegen-units = 1
 lto = "thin"
 strip = true
 
+# For tests on build servers: fast enough code without the slow last optimizations.
+[profile.ci]
+inherits = "release"
+codegen-units = 16
+lto = "off"
+opt-level = 1
+strip = false
+
 # Image and PDF code is unusably slow without optimization, even in tests.
 [profile.dev.package."*"]
 opt-level = 2
