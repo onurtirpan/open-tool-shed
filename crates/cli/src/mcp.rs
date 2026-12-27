@@ -103,10 +103,10 @@ fn definitions() -> Value {
         {
             "name": "find_tools",
             "title": "Find file tools",
-            "description": "Find a tool for a job on local files, with its id, accepted file types and options. Search with one or two words such as \"compress video\", \"heic\", \"merge pdf\" or \"download\". No words lists every tool by name.",
+            "description": "Find a tool for a job on local files, with its id, accepted file types and options. Say the goal in a few words, such as \"compress video\", \"heic\", \"join pdfs\" or \"youtube\". The best match comes first. No words lists every tool by name.",
             "inputSchema": {
                 "type": "object",
-                "properties": {"query": {"type": "string", "description": "One or two words. All of them have to match."}},
+                "properties": {"query": {"type": "string", "description": "A few words about the goal."}},
                 "additionalProperties": false
             },
             "annotations": {"readOnlyHint": true, "openWorldHint": false}
@@ -153,7 +153,7 @@ fn call(id: &Value, params: &Value, runner: &Runner, calls: &Calls) {
 }
 
 fn find(query: &str) -> String {
-    let found: Vec<_> = search(query.split_whitespace()).collect();
+    let found = search(query);
     if found.is_empty() {
         return "Nothing matches. Try one simpler word, or no query to list every tool.".into();
     }

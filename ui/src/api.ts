@@ -39,6 +39,9 @@ export type Tool = {
 /** A tool, or one choice of it, that this PC can't run. */
 export type Limit = { tool: string; choice: [string, string] | null; reason: string };
 
+/** A tool the search found. "likely" means it isn't named like that, but was probably meant. */
+export type Hit = { tool: string; likely: boolean };
+
 export type Failure = { message: string; detail: string };
 
 export type Outcome = { files: string[]; text: string | null; preview: string | null; note: string | null; warning: string | null };
@@ -58,6 +61,7 @@ export type Engine = { name: string; version: string; license: string; source: s
 
 export const api = {
   tools: () => invoke<Tool[]>("tools"),
+  search: (query: string) => invoke<Hit[]>("search", { query }),
   limits: (graphics: boolean) => invoke<Limit[]>("limits", { graphics }),
   addJob: (tool: string, inputs: string[], text: string, values: Values) =>
     invoke<Job[]>("add_job", { request: { tool, inputs, text, values } }),
@@ -93,6 +97,9 @@ export function failure(error: unknown): Failure {
 export const isFinished = (job: Job) => job.state.name !== "waiting" && job.state.name !== "running";
 export const fileName = (path: string) => path.slice(path.lastIndexOf("\\") + 1);
 export const extension = (path: string) => fileName(path).split(".").slice(1).pop()?.toLowerCase() ?? "";
+
+/** Why this PC can't run a tool at all, if so. */
+export const reasonAgainst = (tool: Tool, limits: Limit[]) => limits.find((limit) => limit.tool === tool.id && !limit.choice)?.reason;
 
 /** Whether a tool can take all of these files. */
 export function accepts(tool: Tool, files: string[]): boolean {

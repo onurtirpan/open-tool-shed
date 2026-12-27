@@ -2,11 +2,13 @@ import { listen } from "@tauri-apps/api/event";
 import { getCurrentWebview } from "@tauri-apps/api/webview";
 import { ListChecks, Search, Settings as Gear } from "lucide-react";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { accepts, api, failure, fileName, isFinished, type Category, type Job, type Limit, type Tool } from "./api";
+import { accepts, api, failure, fileName, isFinished, reasonAgainst, type Category, type Hit, type Job, type Limit, type Tool } from "./api";
+import { saveLook, saveUsed, savedLook } from "./goals";
+import { Home } from "./Home";
 import { Jobs } from "./Jobs";
-import { Pegboard } from "./Pegboard";
 import { Settings } from "./Settings";
 import { ToolPage } from "./ToolPage";
+import { Results } from "./ToolRow";
 import { Welcome } from "./Assistants";
 
 export const CATEGORIES: [Category, string][] = [
@@ -18,7 +20,7 @@ export const CATEGORIES: [Category, string][] = [
   ["developer", "Developer"],
 ];
 
-type Page = { name: "board"; category?: Category } | { name: "tool"; id: string } | { name: "jobs" } | { name: "settings" };
+type Page = { name: "board"; category?: Category } | { name: "tool"; id: string; link: string } | { name: "jobs" } | { name: "settings" };
 
 export function App() {
   const [tools, setTools] = useState<Tool[]>([]);
@@ -26,6 +28,9 @@ export function App() {
   const [jobs, setJobs] = useState<Job[]>([]);
   const [page, setPage] = useState<Page>({ name: "board" });
   const [search, setSearch] = useState("");
+  const [hits, setHits] = useState<Hit[]>([]);
+  const [active, setActive] = useState(0);
+  const [look, setLook] = useState(savedLook);
   const [files, setFiles] = useState<string[]>([]);
   const [dragging, setDragging] = useState(false);
   const [closing, setClosing] = useState(false);
@@ -120,22 +125,44 @@ export function App() {
   const pick = useCallback(
     (id: string) => {
       // Files dropped on the board come along to the tool.
-      setPage({ name: "tool", id });
+      const pasted = search.trim();
+      setPage({ name: "tool", id, link: /^(https?:\/\/|www\.)\S+$/i.test(pasted) ? pasted : "" });
       setSearch("");
       setProblem("");
     },
-    [],
+    [search],
   );
 
-  const shown = useMemo(() => {
-    const words = search.toLowerCase().split(/\s+/).filter(Boolean);
-    const category = page.name === "board" ? page.category : undefined;
-    return tools.filter((t) => {
-      const text = `${t.name} ${t.about} ${t.category}`.toLowerCase();
-      if (words.length > 0) return words.every((word) => text.includes(word));
-      return (!category || t.category === category) && (files.length === 0 || accepts(t, files));
+  const category = page.name === "board" ? page.category : undefined;
+  const shown = useMemo(
+    () => tools.filter((t) => (!category || t.category === category) && (files.length === 0 || accepts(t, files))),
+    [tools, category, files],
+  );
+
+  useEffect(() => {
+    let current = true;
+    void api.search(search).then((found) => {
+      // A slower answer to an older search doesn't count any more.
+      if (current) (setHits(found), setActive(0));
     });
-  }, [tools, search, page, files]);
+    return () => void (current = false);
+  }, [search]);
+  const results = (likely: boolean) =>
+    hits.filter((hit) => hit.likely === likely).flatMap((hit) => tools.find((t) => t.id === hit.tool && (files.length === 0 || accepts(t, files))) ?? []);
+  const [found, likely] = [results(false), results(true)];
+  const usable = [...found, ...likely].filter((t) => !reasonAgainst(t, limits));
+
+  const onSearchKey = (event: React.KeyboardEvent) => {
+    const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
+    if (step && usable.length > 0) {
+      event.preventDefault();
+      setActive((active + step + usable.length) % usable.length);
+    } else if (event.key === "Enter" && search && usable[active]) {
+      // Otherwise the tool's text box, which gets the focus, receives this Enter as well.
+      event.preventDefault();
+      pick(usable[active].id);
+    }
+  };
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -151,9 +178,9 @@ export function App() {
     return () => window.removeEventListener("keydown", onKey);
   }, [go, closing, welcome]);
 
-  const first = shown.find((t) => !limits.some((limit) => limit.tool === t.id && !limit.choice));
   const running = jobs.filter((job) => !isFinished(job)).length;
-  const onBoard = page.name === "board" || search !== "";
+  const searching = search.trim() !== "";
+  const onWall = page.name === "board" && look === "wall" && !searching;
 
   return (
     <div className="app">
@@ -168,13 +195,13 @@ export function App() {
             value={search}
             placeholder="Find a tool"
             aria-label="Find a tool"
-            title="Ctrl+K"
+            title="Say what you want to do, or paste a link (Ctrl+K)"
             onChange={(e) => setSearch(e.target.value)}
-            onKeyDown={(e) => e.key === "Enter" && first && search && pick(first.id)}
+            onKeyDown={onSearchKey}
           />
         </label>
         <NavItem active={page.name === "board" && !page.category} onClick={() => go({ name: "board" })}>
-          All tools
+          Home
         </NavItem>
         {CATEGORIES.map(([id, name]) => (
           <NavItem
@@ -194,14 +221,26 @@ export function App() {
         </NavItem>
       </nav>
 
-      <main className={onBoard ? "wall" : "bench"}>
+      <main className={onWall ? "wall" : "bench"}>
         {problem && (
           <p className="problem" role="alert">
             {problem}
           </p>
         )}
-        {onBoard ? (
-          <Pegboard tools={shown} limits={limits} files={files} searching={search !== ""} onPick={pick} onClearFiles={() => setFiles([])} />
+        {searching ? (
+          <Results found={found} likely={likely} active={usable[active]?.id} limits={limits} onPick={pick} />
+        ) : page.name === "board" ? (
+          <Home
+            look={look}
+            setLook={(next) => (setLook(next), saveLook(next))}
+            tools={shown}
+            limits={limits}
+            files={files}
+            category={category}
+            onPick={pick}
+            onFiles={addFiles}
+            onClearFiles={() => setFiles([])}
+          />
         ) : page.name === "settings" ? (
           <Settings />
         ) : page.name === "jobs" ? (
@@ -209,7 +248,7 @@ export function App() {
         ) : (
           tool && (
             <>
-              <ToolPage key={tool.id} tool={tool} limits={limits.filter((limit) => limit.tool === tool.id)} files={files} setFiles={setFiles} addFiles={addFiles} onStarted={reloadJobs} />
+              <ToolPage key={tool.id} tool={tool} limits={limits.filter((limit) => limit.tool === tool.id)} link={page.name === "tool" ? page.link : ""} files={files} setFiles={setFiles} addFiles={addFiles} onStarted={() => (saveUsed(tool.id), void reloadJobs())} />
               <Jobs title="Results" jobs={jobs.filter((job) => job.tool === tool.id)} tools={tools} />
             </>
           )

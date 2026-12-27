@@ -20,9 +20,10 @@ A click on the start button goes: `ui` → `add_job` in `src-tauri/src/commands.
 ## Add a tool
 
 1. Add a `Tool` to `TOOLS` in the right file in `crates/core/src/tools/`: a name, one sentence, the options and a `run` function.
-2. Add a test in `crates/core/tests/`.
+2. Add a line to `LIKELY` in `crates/core/src/search.rs`: the words people type when they want this tool, most important first.
+3. Add a test in `crates/core/tests/`.
 
-That is all. The interface, the `ots` command and the MCP server show it by themselves. If you like, give it an icon in `ui/src/icons.tsx`.
+That is all. The interface, the `ots` command and the MCP server show it by themselves. If you like, give it an icon in `ui/src/icons.tsx` and a goal in `ui/src/goals.ts`.
 
 Try it without the app: `cargo run -p open-tool-shed --bin ots -- <tool id> <file> --option value`
 

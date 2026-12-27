@@ -40,6 +40,7 @@ fn main() {
         .plugin(tauri_plugin_dialog::init())
         .invoke_handler(tauri::generate_handler![
             commands::tools,
+            commands::search,
             commands::limits,
             commands::add_job,
             commands::jobs,

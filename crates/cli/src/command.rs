@@ -182,24 +182,24 @@ fn print(text: &str) -> Result<()> {
 
 fn find(id: &str) -> Result<&'static Tool> {
     tools::find(id).ok_or_else(|| {
-        let similar: Vec<&str> = search(id.split(['-', '_', ' '])).map(|t| t.id).take(4).collect();
+        let similar: Vec<&str> = search(id).into_iter().map(|t| t.id).take(4).collect();
         let hint = if similar.is_empty() { "\"ots tools\" lists them all.".into() } else { format!("Did you mean {}?", similar.join(", ")) };
         Error::new(format!("There is no tool called \"{id}\". {hint}"))
     })
 }
 
-/// Tools that mention every word in their id, name, category or description.
-pub fn search<'a>(words: impl IntoIterator<Item = &'a str>) -> impl Iterator<Item = &'static Tool> {
-    let words: Vec<String> = words.into_iter().map(str::to_lowercase).filter(|w| !w.is_empty()).collect();
-    tools::all().filter(move |tool| {
-        let text = format!("{} {} {:?} {}", tool.id, tool.name, tool.category, tool.about).to_lowercase();
-        words.iter().all(|word| text.contains(word.as_str()))
-    })
+/// The best tools for these words, best first. No words means every tool.
+pub fn search(words: &str) -> Vec<&'static Tool> {
+    if words.trim().is_empty() {
+        return tools::all().collect();
+    }
+    ots_core::search::search(words).into_iter().filter_map(|hit| tools::find(hit.tool)).collect()
 }
 
 fn list(args: &[&str]) -> Result<()> {
     let as_json = args.contains(&"--json");
-    let found: Vec<&Tool> = search(args.iter().copied().filter(|a| *a != "--json")).collect();
+    let words: Vec<&str> = args.iter().copied().filter(|a| *a != "--json").collect();
+    let found = search(&words.join(" "));
     if as_json {
         return print(&serde_json::to_string_pretty(&found).expect("tools are plain data"));
     }
@@ -208,7 +208,8 @@ fn list(args: &[&str]) -> Result<()> {
     }
     let mut category = None;
     for tool in found {
-        if category != Some(tool.category) {
+        // Found tools are sorted by how well they fit, not by category.
+        if words.is_empty() && category != Some(tool.category) {
             category = Some(tool.category);
             print(&format!("\n{:?}", tool.category))?;
         }

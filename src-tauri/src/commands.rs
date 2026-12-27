@@ -8,6 +8,7 @@ use ots_cli::{agents, explorer, terminal};
 use ots_core::engine::Status;
 use ots_core::jobs::{Job, State as JobState};
 use ots_core::needs::{self, Limit};
+use ots_core::search::Hit;
 use ots_core::tool::Tool;
 use ots_core::worker::{Folders, Request};
 use ots_core::{Error, Result, tools as registry};
@@ -19,6 +20,11 @@ use crate::{Opened, Shed};
 #[tauri::command]
 pub fn tools() -> Vec<&'static Tool> {
     registry::all().collect()
+}
+
+#[tauri::command]
+pub fn search(query: String) -> Vec<Hit> {
+    ots_core::search::search(&query)
 }
 
 /// What this PC can't run, so the interface can show it in gray. Asked twice: the second time with

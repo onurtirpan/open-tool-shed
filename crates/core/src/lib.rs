@@ -24,6 +24,7 @@ pub mod needs;
 pub mod ocr;
 pub mod output;
 pub mod process;
+pub mod search;
 pub mod tool;
 pub mod tools;
 pub mod worker;

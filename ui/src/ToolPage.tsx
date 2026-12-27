@@ -8,6 +8,8 @@ import { ToolIcon } from "./icons";
 type Props = {
   tool: Tool;
   limits: Limit[];
+  /** A link that was pasted into the search. */
+  link: string;
   files: string[];
   setFiles: (files: string[]) => void;
   addFiles: (files: string[]) => void;
@@ -24,11 +26,11 @@ function defaultOf(field: Field, limits: Limit[]): Value {
   return works(field.default) ? field.default : (field.options.find(([key]) => works(key))?.[0] ?? field.default);
 }
 
-export function ToolPage({ tool, limits, files, setFiles, addFiles, onStarted }: Props) {
+export function ToolPage({ tool, limits, link, files, setFiles, addFiles, onStarted }: Props) {
   const [values, setValues] = useState<Values>(
     () => remembered.get(tool.id) ?? Object.fromEntries(tool.fields.map((field) => [field.key, defaultOf(field, limits)])),
   );
-  const [text, setText] = useState("");
+  const [text, setText] = useState(link);
   const [problem, setProblem] = useState("");
   const { input } = tool;
   const takesFiles = input.kind === "eachFile" || input.kind === "allFiles";
