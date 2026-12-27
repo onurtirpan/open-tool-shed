@@ -172,6 +172,9 @@ pub fn open(ctx: &Ctx, path: &Path) -> Result<Picture> {
     if tiff_pages(&bytes).len() > 1 {
         ctx.warn("This file has several pages. Only the first one was used. Images to PDF keeps them all.");
     }
+    if is_animated(path) {
+        ctx.note("Of animated pictures, only the first frame is used.");
+    }
     open_bytes(ctx, path, bytes)
 }
 
@@ -452,14 +455,12 @@ pub fn edit(ctx: &Ctx, label: &str, mut change: impl FnMut(&DynamicImage) -> Res
 
 /// Like [`edit`], for changes that need to know the color profile.
 fn edit_picture(ctx: &Ctx, label: &str, mut change: impl FnMut(&Picture) -> Result<DynamicImage>) -> Result<Outcome> {
-    let animated = is_animated(ctx.input());
     let mut picture = open(ctx, ctx.input())?;
     picture.image = change(&picture)?;
     let format = same_format(ctx.input());
     let out = ctx.output(ctx.input(), label, format)?;
     save(ctx, &picture, &out.path, format, 92)?;
-    let outcome = Outcome::file(out.commit()?);
-    Ok(if animated { outcome.with_note("This picture is animated. Only the first frame was saved.") } else { outcome })
+    Ok(Outcome::file(out.commit()?))
 }
 
 fn compress(ctx: &Ctx) -> Result<Outcome> {
@@ -545,12 +546,10 @@ fn exact_palette(pixels: &RgbaImage, limit: usize) -> Option<(Vec<[u8; 4]>, Vec<
 
 fn convert(ctx: &Ctx) -> Result<Outcome> {
     let format = ctx.values.str("format");
-    let animated = is_animated(ctx.input());
     let picture = open(ctx, ctx.input())?;
     let out = ctx.output(ctx.input(), "", format)?;
     save(ctx, &picture, &out.path, format, ctx.values.int("quality") as u8)?;
-    let outcome = Outcome::file(out.commit()?);
-    Ok(if animated { outcome.with_note("This picture is animated. Only the first frame was saved.") } else { outcome })
+    Ok(Outcome::file(out.commit()?))
 }
 
 fn resize(ctx: &Ctx) -> Result<Outcome> {

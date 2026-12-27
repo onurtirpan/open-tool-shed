@@ -47,7 +47,17 @@ fn csv_to_json(ctx: &Ctx, source: &str, separator: Option<char>) -> Result<(Stri
     let (first, rest) = source.split_once('\n').unwrap_or((source, ""));
     let stated = first.trim_end().strip_prefix("sep=").filter(|s| s.chars().count() == 1).and_then(|s| s.chars().next());
     let source = if stated.is_some() { rest } else { source };
-    let separator = separator.or(stated).unwrap_or_else(|| guess_separator(source));
+    let separator = separator.or(stated).unwrap_or_else(|| {
+        let guess = guess_separator(source);
+        let name = match guess {
+            ';' => "semicolons",
+            '\t' => "tabs",
+            '|' => "vertical bars",
+            _ => "commas",
+        };
+        ctx.note(format!("Columns were split at {name}."));
+        guess
+    });
 
     let mut rows = parse(source, separator, usize::MAX)?;
     let width = rows.iter().map(Vec::len).max().or_fail("This table is empty.")?;
@@ -72,14 +82,14 @@ fn csv_to_json(ctx: &Ctx, source: &str, separator: Option<char>) -> Result<(Stri
     Ok((spaced_json(&format!("[{}]", lines.join(",")), 2)?, rows.len()))
 }
 
-/// The separator that splits the first rows into the same number of columns.
+/// The separator that splits most of the first rows into the same number of columns. A comma loses a
+/// tie, because it also stands in numbers and names.
 fn guess_separator(source: &str) -> char {
     let score = |separator: &char| {
-        let rows = parse(source, *separator, 20).unwrap_or_default();
-        let width = rows.first().map_or(0, Vec::len);
-        if width < 2 { (0, 0) } else { (rows.iter().filter(|row| row.len() == width).count(), width) }
+        let widths: Vec<usize> = parse(source, *separator, 20).unwrap_or_default().iter().map(Vec::len).filter(|width| *width > 1).collect();
+        widths.iter().map(|width| widths.iter().filter(|other| *other == width).count()).max().unwrap_or(0)
     };
-    [',', ';', '\t', '|'].into_iter().rev().max_by_key(score).unwrap_or(',')
+    ['|', '\t', ';', ','].into_iter().max_by_key(|separator| (score(separator), score(separator) > 0 && *separator != ',')).unwrap_or(',')
 }
 
 /// Splits a table into cells. Quoted cells can contain separators, line breaks and doubled quotes.

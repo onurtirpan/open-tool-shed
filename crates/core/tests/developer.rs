@@ -320,3 +320,37 @@ fn text_tools_know_letters_and_lines() {
     let counted = run("count", "any", "Şu 2 kelime - tamam!\r\n\r\n  \r\nson 🎉\r\n");
     assert_eq!(counted, "Words: 5\nCharacters: 27\nCharacters without spaces: 20\nLines: 4\nParagraphs: 2");
 }
+
+#[test]
+fn turkish_letters_sort_in_their_own_order() {
+    let b = Bench::new();
+    let sorted = text_of(&b, "text-tools", "Isparta\ninek\nırak\nIğdır\nibre\nhava\nİzmir\nısı\njale", json!({"mode": "sort", "language": "tr"}));
+    assert_eq!(sorted, "hava\nIğdır\nırak\nısı\nIsparta\nibre\ninek\nİzmir\njale");
+}
+
+#[test]
+fn finds_the_separator_between_other_commas() {
+    let b = Bench::new();
+    let path = b.path("csv");
+    for (source, header, expected) in [
+        ("1,5;2,5", false, r#"[["1,5","2,5"]]"#),
+        ("Name, Vorname;Preis, EUR\nMay, Karl;3,50", true, r#"[{"Name, Vorname":"May, Karl","Preis, EUR":"3,50"}]"#),
+        ("Sales of 2026\na;b\n1;2\n3;4", false, r#"[["Sales of 2026",""],["a","b"],["1","2"],["3","4"]]"#),
+        ("a,b;c\n1,2\n3,4", false, r#"[["a","b;c"],["1","2"],["3","4"]]"#),
+    ] {
+        std::fs::write(&path, source).unwrap();
+        let outcome = b.run("csv-json", &[&path], json!({"header": header, "values": false}));
+        let made: serde_json::Value = serde_json::from_slice(&std::fs::read(&outcome.files[0]).unwrap()).unwrap();
+        assert_eq!(made.to_string(), expected, "{source}");
+        assert!(outcome.note.unwrap().contains("split at"));
+    }
+}
+
+#[test]
+fn accepts_headers_in_any_case_and_refuses_impossible_offsets() {
+    let b = Bench::new();
+    let token = "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhIn0.c2ln";
+    assert!(text_of(&b, "jwt-decoder", &format!("authorization: bearer {token}"), json!({})).contains("\"sub\""));
+    assert!(b.text("timestamp", "2026-01-01 10:00+99:99", json!({})).is_err());
+    assert!(b.text("timestamp", "2026-01-01 10:00+05:45", json!({})).is_ok());
+}

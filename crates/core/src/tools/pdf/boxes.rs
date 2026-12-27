@@ -157,7 +157,9 @@ fn content(image: &image::RgbImage) -> Option<[f32; 4]> {
         values.sort_unstable();
         values[2]
     });
-    let ink = image.enumerate_pixels().filter(|(_, _, p)| p.0.iter().zip(paper).any(|(a, b)| a.abs_diff(b) > 40));
+    // Scanned paper has spots. On paper that is purely white, even light gray is meant to be seen.
+    let limit = if paper.iter().all(|channel| *channel >= 254) { 12 } else { 40 };
+    let ink = image.enumerate_pixels().filter(|(_, _, p)| p.0.iter().zip(paper).any(|(a, b)| a.abs_diff(b) > limit));
     let edges = ink.fold(None, |edges, (x, y, _)| {
         let (left, top, right, bottom) = edges.unwrap_or((x, y, x, y));
         Some((left.min(x), top.min(y), right.max(x), bottom.max(y)))
@@ -215,7 +217,7 @@ pub fn objects(ctx: &Ctx, pdf: &Path, numbers: &[String]) -> Result<Value> {
 }
 
 /// The dictionary of every page with its object number, like "4 0 R".
-fn page_objects(ctx: &Ctx, pdf: &Path) -> Result<Vec<(String, Map<String, Value>)>> {
+pub fn page_objects(ctx: &Ctx, pdf: &Path) -> Result<Vec<(String, Map<String, Value>)>> {
     let list: Value = ctx.qpdf_json(args![pdf, "--json=2", "--json-key=pages"])?;
     let numbers: Vec<String> = list["pages"].as_array().into_iter().flatten().filter_map(|p| Some(p["object"].as_str()?.to_string())).collect();
     let mut objects = objects(ctx, pdf, &numbers)?;

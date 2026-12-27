@@ -4,6 +4,7 @@ use krilla::Document;
 use krilla::color::rgb;
 use krilla::geom::{Size, Transform};
 use krilla::surface::Surface;
+use pdfium_render::prelude::{PdfPage, PdfPageObject, PdfPageObjectCommon, PdfPageObjectsCommon, PdfPageTextRenderMode};
 
 use super::marks::overlay;
 use super::to_qpdf;
@@ -19,8 +20,7 @@ pub fn searchable(ctx: &Ctx) -> Result<Outcome> {
     let (scans, count) = with_pdf(ctx, |pdf| {
         let mut scans = Vec::new();
         for (i, page) in pdf.pages().iter().enumerate() {
-            let text = page.text().or_fail("The text could not be read.")?;
-            if text.chars().iter().all(|c| c.unicode_char().is_none_or(|c| c.is_whitespace() || c.is_control())) {
+            if is_scan(&page)? {
                 scans.push(i + 1);
             }
         }
@@ -41,6 +41,13 @@ pub fn searchable(ctx: &Ctx) -> Result<Outcome> {
     if readings.is_empty() {
         return Ok(Outcome::note("No text was found on the scanned pages. If they lie on their side, use Rotate PDF first."));
     }
+    let letters = |reading: &Reading| {
+        reading.lines.iter().flat_map(|l| &l.words).map(|w| w.text.chars().filter(|c| c.is_alphanumeric()).count()).sum::<usize>()
+    };
+    let doubtful = readings.values().filter(|reading| letters(reading) < 10).count();
+    if doubtful > 0 {
+        ctx.warn(format!("Very little text was found on {doubtful} of the scanned pages. If they lie on their side, use Rotate PDF first."));
+    }
     ctx.step(0.9, 1.0);
     let mut faces = Vec::new();
     let outcome = overlay(ctx, "searchable", finish_hidden, |surface, index, _, size| {
@@ -55,6 +62,28 @@ pub fn searchable(ctx: &Ctx) -> Result<Outcome> {
         ctx.note(format!("No text was found on {} of the scanned pages.", scans.len() - readings.len()));
     }
     Ok(outcome)
+}
+
+/// Scanners and courts stamp a line of real text on pages that are otherwise only a picture.
+fn is_scan(page: &PdfPage) -> Result<bool> {
+    const STAMP: usize = 300;
+    let text = page.text().or_fail("The text could not be read.")?;
+    let letters = text.chars().iter().filter_map(|c| c.unicode_char()).filter(|c| !c.is_whitespace() && !c.is_control()).count();
+    // Invisible text is what a tool like this one adds.
+    if text.chars().iter().any(|c| matches!(c.render_mode(), Ok(PdfPageTextRenderMode::Invisible))) {
+        return Ok(false);
+    }
+    let sheet = page.width().value * page.height().value;
+    let covers_most = |object: PdfPageObject| {
+        // Programs that add the stamp often wrap up the old page as one object.
+        let is_picture = match &object {
+            PdfPageObject::Image(_) => true,
+            PdfPageObject::XObjectForm(wrapped) => wrapped.iter().any(|inner| matches!(inner, PdfPageObject::Image(_))),
+            _ => false,
+        };
+        is_picture && object.bounds().is_ok_and(|b| b.width().value * b.height().value > 0.6 * sheet)
+    };
+    Ok(letters == 0 || (letters < STAMP && page.objects().iter().any(covers_most)))
 }
 
 /// Writes every word where it was read.

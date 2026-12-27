@@ -534,3 +534,36 @@ fn picture_info_tells_what_a_photo_gives_away() {
         lines(&path);
     }
 }
+
+#[test]
+fn finds_locations_wherever_they_are_stored() {
+    let b = Bench::new();
+    // Little-endian camera details with nothing but a GPS latitude.
+    let mut gps = b"II*\0\x08\0\0\0\x01\0\x25\x88\x04\0\x01\0\0\0\x1a\0\0\0\0\0\0\0".to_vec();
+    gps.extend(b"\x01\0\x02\0\x05\0\x03\0\0\0\x2c\0\0\0\0\0\0\0");
+    gps.extend([1; 24]);
+    let location = |path: &Path| {
+        let text = b.run("pictures-info", &[path], json!({})).text.unwrap();
+        text.lines().find(|line| line.starts_with("Location")).unwrap().to_string()
+    };
+    let png = b.picture("png");
+    assert!(location(&png).contains("none found"));
+    let original = img_parts::png::Png::from_bytes(std::fs::read(&png).unwrap().into()).unwrap();
+    let with = |kind: [u8; 4], data: Vec<u8>| {
+        let mut file = original.clone();
+        // Behind the picture, where decoders don't look.
+        let end = file.chunks().len() - 1;
+        file.chunks_mut().insert(end, img_parts::png::PngChunk::new(kind, data.into()));
+        let path = b.dir.join("located.png");
+        std::fs::write(&path, file.encoder().bytes()).unwrap();
+        path
+    };
+    assert!(location(&with(*b"eXIf", gps.clone())).contains("YES"));
+    assert!(location(&with(*b"iTXt", b"XML:com.adobe.xmp\0\x01\0\0\0packed".to_vec())).contains("not known"));
+
+    let webp = b.one("convert-images", &png, json!({"format": "webp"}));
+    let mut file = img_parts::webp::WebP::from_bytes(std::fs::read(&webp).unwrap().into()).unwrap();
+    file.set_exif(Some([b"Exif\0\0".as_slice(), &gps].concat().into()));
+    std::fs::write(&webp, file.encoder().bytes()).unwrap();
+    assert!(location(&webp).contains("YES"));
+}

@@ -130,7 +130,8 @@ fn info(ctx: &Ctx) -> Result<Outcome> {
         add("Animated", "yes".into());
     }
 
-    let exif = exif.as_deref().and_then(Exif::new);
+    let exif = exif.or_else(|| exif_anywhere(&bytes));
+    let exif = exif.as_deref().map(|exif| exif.strip_prefix(b"Exif\0\0").unwrap_or(exif)).and_then(Exif::new);
     let read = |inside: Option<u16>, tag: u16| exif.as_ref().and_then(|exif| exif.text(exif.directory(inside)?, tag));
     let camera = match (read(None, 0x010f), read(None, 0x0110)) {
         // Many models already start with the name of the maker.
@@ -139,8 +140,11 @@ fn info(ctx: &Ctx) -> Result<Outcome> {
     };
     add("Camera", camera.unwrap_or("not stored".into()));
     // Stored as 2026:05:03 14:22:10.
-    let date = read(Some(PHOTO), 0x9003).or(read(None, 0x0132)).map(|date| date.replacen(':', "-", 2));
-    add("Taken", date.unwrap_or("not stored".into()));
+    let date = |inside, tag| read(inside, tag).map(|date| date.replacen(':', "-", 2));
+    add("Taken", date(Some(PHOTO), 0x9003).unwrap_or("not stored".into()));
+    if let Some(date) = date(None, 0x0132) {
+        add("Last changed", date);
+    }
     let details = [("Software", None, 0x0131), ("Author", None, 0x013b), ("Copyright", None, 0x8298), ("Description", None, 0x010e)];
     for (name, inside, tag) in details.into_iter().chain([("Lens", Some(PHOTO), 0xa434), ("Camera serial number", Some(PHOTO), 0xa431)]) {
         if let Some(value) = read(inside, tag) {
@@ -150,7 +154,12 @@ fn info(ctx: &Ctx) -> Result<Outcome> {
     let located = exif.as_ref().is_some_and(|exif| exif.directory(Some(GPS)).is_some_and(|gps| exif.entry(gps, 0x0002).is_some()));
     // Editing programs keep a second copy of the details as text.
     let located = located || bytes.windows(16).any(|w| w == b"exif:GPSLatitude");
-    add("Location (GPS)", if located { "YES, this file says where it was taken" } else { "none found" }.into());
+    let answer = match (located, has_packed_details(&bytes)) {
+        (true, _) => "YES, this file says where it was taken",
+        (false, true) => "not known, because some details are packed in a way this tool can't read. Remove metadata takes them out",
+        (false, false) => "none found",
+    };
+    add("Location (GPS)", answer.into());
 
     if let Some(end) = jpeg_length(&bytes).filter(|end| bytes.starts_with(&[0xff, 0xd8]) && *end < bytes.len()) {
         add("After the picture", format!("{} of other data, often a short video", size_text((bytes.len() - end) as u64)));
@@ -165,6 +174,27 @@ fn info(ctx: &Ctx) -> Result<Outcome> {
         },
     );
     Ok(Outcome::text(lines.join("\n")))
+}
+
+/// Some programs store the camera details behind the picture, where the decoder doesn't look.
+fn exif_anywhere(bytes: &[u8]) -> Option<Vec<u8>> {
+    use img_parts::ImageEXIF;
+    let file = || bytes.to_vec().into();
+    let png = img_parts::png::Png::from_bytes(file()).ok().and_then(|png| png.exif());
+    png.or_else(|| img_parts::webp::WebP::from_bytes(file()).ok()?.exif()).map(|exif| exif.to_vec())
+}
+
+/// PNG files can hold compressed text, and ImageMagick writes camera details as numbers in text.
+fn has_packed_details(bytes: &[u8]) -> bool {
+    let Ok(png) = img_parts::png::Png::from_bytes(bytes.to_vec().into()) else { return false };
+    png.chunks().iter().any(|chunk| {
+        let text = chunk.contents();
+        // After the name of an international text and its end mark follows 1 if it is compressed.
+        let is_compressed = || text.iter().position(|b| *b == 0).is_some_and(|end| text.get(end + 1) == Some(&1));
+        chunk.kind() == *b"zTXt"
+            || (chunk.kind() == *b"iTXt" && is_compressed())
+            || (chunk.kind() == *b"tEXt" && text.starts_with(b"Raw profile type"))
+    })
 }
 
 fn format_name(path: &Path, bytes: &[u8], boxed: bool) -> String {

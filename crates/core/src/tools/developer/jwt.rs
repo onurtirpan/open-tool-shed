@@ -23,7 +23,12 @@ pub const TOOL: Tool = super::tool(
 fn decode(ctx: &Ctx) -> Result<Outcome> {
     let text: String = ctx.text.split_whitespace().collect();
     // People paste the whole header of a request.
-    let token = text.trim_start_matches("Authorization:").trim_start_matches("Bearer").trim_matches(['"', '\'']);
+    let mut token = text.trim_matches(['"', '\'']);
+    for word in ["authorization:", "bearer"] {
+        if token.get(..word.len()).is_some_and(|start| start.eq_ignore_ascii_case(word)) {
+            token = &token[word.len()..];
+        }
+    }
     let (header, payload) = match token.split('.').collect::<Vec<_>>().as_slice() {
         [header, payload, _] => (part(header)?, part(payload)?),
         [_, _, _, _, _] => return Err(Error::new("This token is encrypted. Only the server with the key can read it.")),

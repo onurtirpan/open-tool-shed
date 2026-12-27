@@ -774,3 +774,52 @@ fn long_paths() {
         assert!(text(&b, &b.one(tool, &input, values)).contains("Hello page 1"), "{tool}");
     }
 }
+
+#[test]
+fn scans_with_a_stamped_line_become_searchable() {
+    let b = Bench::new();
+    let page = pdf(&b, 1);
+    let stamped = b.one("number-pdf-pages", &scan(&b, &page), json!({"style": "page-of"}));
+    assert!(text(&b, &stamped).contains("Page 1 of 1"));
+    let made = b.one("searchable-pdf", &stamped, json!({"language": "en"}));
+    assert!(text(&b, &made).contains("Hello page"));
+    // The added text counts, even if it is short.
+    assert!(b.run("searchable-pdf", &[&made], json!({})).files.is_empty());
+}
+
+#[test]
+fn flattening_leaves_no_hidden_comments_and_shows_nothing_new() {
+    let b = Bench::new();
+    let input = pdf(&b, 1);
+    let plain = std::fs::read_to_string(&input).unwrap();
+    let look = "/AP << /N 93 0 R >>";
+    let text_with_notes = plain.replace("/Resources", "/Annots [90 0 R 91 0 R 92 0 R] /Resources").replace(
+        "xref\n",
+        &format!(
+            "90 0 obj\n<< /Type /Annot /Subtype /Text /Rect [10 10 30 30] /Contents (SECRETNOTE) /Popup 91 0 R {look} >>\nendobj\n\
+             91 0 obj\n<< /Type /Annot /Subtype /Popup /Rect [40 10 90 60] /Parent 90 0 R >>\nendobj\n\
+             92 0 obj\n<< /Type /Annot /Subtype /Square /F 32 /Rect [150 50 290 200] {look} >>\nendobj\n\
+             93 0 obj\n<< /Type /XObject /Subtype /Form /BBox [0 0 10 10] /Length 14 >>\nstream\n0 0 10 10 re f\nendstream\nendobj\nxref\n"
+        ),
+    );
+    std::fs::write(&input, text_with_notes).unwrap();
+    let outcome = b.run("flatten-pdf", &[&input], json!({}));
+    assert!(outcome.warning.unwrap().contains("text inside them is gone"));
+    let bytes = std::fs::read(&outcome.files[0]).unwrap();
+    assert!(!bytes.windows(10).any(|w| w == b"SECRETNOTE"), "the comment is still in the file");
+    let page = &pages(&b, &outcome.files[0])[0];
+    assert_eq!(ink(page, (0.5, 0.5), (0.97, 0.88)), 0, "a field that is never shown was printed");
+    assert!(ink(page, (0.03, 0.92), (0.1, 0.98)) > 50, "the note lost its icon");
+}
+
+#[test]
+fn changing_a_signed_pdf_gives_a_warning() {
+    let b = Bench::new();
+    let input = pdf(&b, 2);
+    assert!(b.run("rotate-pdf", &[&input], json!({})).warning.is_none());
+    let signed = std::fs::read_to_string(&input).unwrap().replace("xref\n", "90 0 obj\n<< /Type /Sig /ByteRange [0 1 2 3] >>\nendobj\nxref\n");
+    std::fs::write(&input, signed).unwrap();
+    for (tool, values) in [("rotate-pdf", json!({})), ("number-pdf-pages", json!({})), ("organize-pdf", json!({"order": "2, 1"}))] {
+        assert!(b.run(tool, &[&input], values).warning.unwrap_or_default().contains("digital signature"), "{tool}");
+    }
+}

@@ -99,6 +99,9 @@ fn title(text: &str, turkish: bool) -> String {
     out
 }
 
+/// Follows the rules of the language for I and ı. Without it, Windows sorts Turkish like English.
+const NORM_LINGUISTIC_CASING: u32 = 0x0800_0000;
+
 /// Sorts like the Explorer: by the alphabet of the language, and "file 2" before "file 10".
 fn sort_key(line: &str, turkish: bool) -> Vec<u8> {
     let line: Vec<u16> = line.encode_utf16().collect();
@@ -106,7 +109,7 @@ fn sort_key(line: &str, turkish: bool) -> Vec<u8> {
     // Without a name, Windows takes the language of the user.
     let language = if turkish { PCWSTR(turkish_name.as_ptr()) } else { PCWSTR::null() };
     let map = |key: Option<&mut [u16]>| unsafe {
-        LCMapStringEx(language, LCMAP_SORTKEY | SORT_DIGITSASNUMBERS.0, &line, key, None, None, LPARAM(0)) as usize
+        LCMapStringEx(language, LCMAP_SORTKEY | SORT_DIGITSASNUMBERS.0 | NORM_LINGUISTIC_CASING, &line, key, None, None, LPARAM(0)) as usize
     };
     // The key is made of bytes, although the function takes a buffer of wide characters.
     let mut key = vec![0u16; map(None)];

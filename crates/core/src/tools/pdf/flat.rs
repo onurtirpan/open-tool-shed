@@ -3,7 +3,7 @@ use std::path::Path;
 use pdfium_render::prelude::{PdfPageAnnotation, PdfPageAnnotationCommon, PdfPagePaperSize, PdfPoints, PdfRenderConfig};
 use serde_json::{Map, Value, json};
 
-use super::boxes::{UNREADABLE, objects, update};
+use super::boxes::{UNREADABLE, objects, page_objects, update};
 use super::view::{open, with_pdf};
 use crate::args;
 use crate::ctx::Ctx;
@@ -45,10 +45,50 @@ fn flatten_to(ctx: &Ctx, to: &Path) -> Result<bool> {
         Ok(found)
     })?;
     if found {
-        update(ctx, &drawn, looks_are_ready(ctx, &drawn)?, &["--flatten-annotations=all"], to)?;
+        let mut changes = looks_are_ready(ctx, &drawn)?;
+        changes.extend(without_unseen(ctx, &drawn)?);
+        update(ctx, &drawn, changes, &["--flatten-annotations=all"], to)?;
         check_letters(ctx, &drawn, to)?;
     }
     Ok(found)
+}
+
+/// Takes notes off the pages that nobody sees. qpdf would leave the windows of comments behind, with
+/// the text and attached files in them, and would print fields that are never shown.
+fn without_unseen(ctx: &Ctx, pdf: &Path) -> Result<Map<String, Value>> {
+    const NEVER_SHOWN: u64 = 32;
+    const PRINTED: u64 = 4;
+    let is_reference = |value: &Value| value.as_str().is_some_and(|text| text.ends_with(" R"));
+    let all = |numbers: &[String]| if numbers.is_empty() { Ok(Value::Null) } else { objects(ctx, pdf, numbers) };
+    let names = |list: &[Value]| list.iter().filter(|v| is_reference(v)).filter_map(|v| Some(v.as_str()?.to_string())).collect::<Vec<_>>();
+
+    let pages = page_objects(ctx, pdf)?;
+    // The list of notes can be a part of the page or an object of its own.
+    let lists: Vec<Value> = pages.iter().filter_map(|(_, page)| page.get("/Annots").cloned()).collect();
+    let own_lists = all(&names(&lists))?;
+    let read = |list: &Value| match list.as_str() {
+        Some(number) => own_lists[format!("obj:{number}")]["value"].as_array().cloned().unwrap_or_default(),
+        None => list.as_array().cloned().unwrap_or_default(),
+    };
+    let notes = all(&names(&lists.iter().flat_map(read).collect::<Vec<_>>()))?;
+    let is_unseen = |note: &Value| {
+        let note = note.as_str().map_or(note, |number| &notes[format!("obj:{number}")]["value"]);
+        let flags = note["/F"].as_u64().unwrap_or(0);
+        note["/Subtype"] == "/Popup" || (flags & NEVER_SHOWN != 0 && flags & PRINTED == 0)
+    };
+    if notes.as_object().into_iter().flatten().any(|(_, note)| note["value"]["/Subtype"] == "/FileAttachment") {
+        ctx.warn("Files attached to the pages are not kept. Keep the original.");
+    }
+    let mut changes = Map::new();
+    for (number, mut page) in pages {
+        let Some(list) = page.get("/Annots").map(read) else { continue };
+        let kept: Vec<Value> = list.iter().filter(|note| !is_unseen(note)).cloned().collect();
+        if kept.len() < list.len() {
+            page.insert("/Annots".into(), kept.into());
+            changes.insert(format!("obj:{number}"), json!({"value": page}));
+        }
+    }
+    Ok(changes)
 }
 
 /// Takes away the mark that says "draw the form fields again". qpdf skips fields while it is there.

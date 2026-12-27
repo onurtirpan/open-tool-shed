@@ -139,6 +139,9 @@ impl Ctx<'_> {
     /// Runs qpdf, optionally inside `dir`. Arguments go through its input, so passwords never show up
     /// in the process list.
     pub fn qpdf(&self, args: &[OsString], dir: Option<&Path>) -> Result<()> {
+        if self.inputs.iter().any(|input| args.iter().any(|arg| arg == input) && is_signed(input)) {
+            self.warn("This PDF has a digital signature. It is not valid for the changed copy, so keep the original.");
+        }
         // qpdf can't open paths beyond 260 characters, so those files take a detour.
         let scratch = self.scratch()?;
         let mut args = args.to_vec();
@@ -216,6 +219,14 @@ fn add_once(list: &RefCell<Vec<String>>, text: String) {
 fn length_text(seconds: f64) -> String {
     let whole = seconds.round() as u64;
     format!("{}:{:02}", whole / 60, whole % 60)
+}
+
+/// Looks for the entry that says which bytes a signature protects. It is never compressed.
+fn is_signed(pdf: &Path) -> bool {
+    let bytes = std::fs::read(pdf).unwrap_or_default();
+    let count = |word: &[u8]| bytes.windows(word.len()).filter(|w| *w == word).count();
+    // Adobe also "signs" forms to switch on features of its reader (UR3). That is nobody's signature.
+    count(b"/ByteRange") > usize::from(count(b"/UR3") > 0)
 }
 
 fn labelled(source: &Path, label: &str) -> String {

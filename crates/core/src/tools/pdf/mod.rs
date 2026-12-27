@@ -248,11 +248,12 @@ fn edit(ctx: &Ctx, label: &str, before: Vec<OsString>, after: Vec<OsString>) -> 
 
 fn merge(ctx: &Ctx) -> Result<Outcome> {
     let out = ctx.output(ctx.input(), "merged", "pdf")?;
-    let mut args = args!["--empty", "--pages"];
-    args.extend(ctx.inputs.iter().map(Into::into));
+    // Starting from the first file instead of an empty one keeps its bookmarks and links.
+    let mut args = args![ctx.input(), "--decrypt", "--pages", "."];
+    args.extend(ctx.inputs[1..].iter().map(Into::into));
     args.extend(args!["--", &out.path]);
     ctx.qpdf(&args, None)?;
-    Ok(Outcome::file(out.commit()?).with_note("Bookmarks are not carried over."))
+    Ok(Outcome::file(out.commit()?).with_note("Bookmarks and inner links of the first file are kept. Those of the other files may be lost."))
 }
 
 fn split(ctx: &Ctx) -> Result<Outcome> {
@@ -267,7 +268,7 @@ fn split(ctx: &Ctx) -> Result<Outcome> {
         let parts: Vec<&str> = ctx.values.str("ranges").split(',').map(str::trim).filter(|p| !p.is_empty()).collect();
         for (i, part) in parts.iter().enumerate() {
             let pages = to_qpdf(&parse_pages(part, count)?);
-            let name = format!("part {:02}, pages {}.pdf", i + 1, part.trim_end_matches('-'));
+            let name = format!("part {:02}, pages {pages}.pdf", i + 1);
             ctx.qpdf(&args![ctx.input(), "--pages", ".", &pages, "--", &name], Some(&parts_folder.path))?;
             ctx.progress((i + 1) as f64 / parts.len() as f64);
         }

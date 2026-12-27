@@ -18,6 +18,7 @@ const HIDDEN: &[&str] = &[
     "/LastModified",
     "/SpiderInfo",
     "/Thumb",
+    "/CreatorInfo",
     // Scripts.
     "/AA",
     "/JS",
@@ -27,6 +28,9 @@ const HIDDEN: &[&str] = &[
     "/EmbeddedFiles",
     "/Collection",
 ];
+
+/// Parts of a page's resources.
+const NAMED: &[&str] = &["/XObject", "/Font", "/ExtGState", "/ColorSpace", "/Pattern", "/Shading", "/Properties"];
 
 pub fn clean(ctx: &Ctx) -> Result<Outcome> {
     let scratch = ctx.scratch()?;
@@ -98,6 +102,8 @@ impl Gone {
                     match kind {
                         Kind::File => self.files += 1,
                         Kind::Script => self.scripts += 1,
+                        // Adobe also "signs" forms to switch on features of its reader. That is nobody's signature.
+                        Kind::Signature if value.to_string().contains("\"/UR3\"") => {}
                         Kind::Signature => self.signatures += 1,
                         Kind::FileIcon => {}
                     }
@@ -136,10 +142,17 @@ impl Gone {
             Value::Object(entries) => {
                 entries.retain(|key, value| !HIDDEN.contains(&key.as_str()) && !self.is_gone(value));
                 // Who wrote a comment, and when. In form fields, /T is the name of the field.
-                if entries.contains_key("/Rect") && entries.get("/Subtype").is_some_and(|kind| kind != "/Widget") {
-                    entries.retain(|key, _| !matches!(key.as_str(), "/T" | "/M" | "/CreationDate" | "/NM"));
+                if let Some(kind) = entries.get("/Subtype").filter(|_| entries.contains_key("/Rect")) {
+                    let is_field = kind == "/Widget";
+                    entries.retain(|key, _| !matches!(key.as_str(), "/M" | "/CreationDate" | "/NM") && (is_field || key != "/T"));
                 }
-                entries.values_mut().for_each(|value| self.clean(value));
+                for (key, value) in entries {
+                    match value {
+                        // Here the keys are names that the author chose, so "/AF" can be a drawing.
+                        Value::Object(names) if NAMED.contains(&key.as_str()) => names.values_mut().for_each(|value| self.clean(value)),
+                        value => self.clean(value),
+                    }
+                }
             }
             Value::Array(list) => {
                 list.retain(|value| !self.is_gone(value));

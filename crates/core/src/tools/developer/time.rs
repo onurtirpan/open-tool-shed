@@ -103,6 +103,10 @@ fn offset_minutes(text: &str) -> Option<i64> {
         4 => number / 100 * 60 + number % 100,
         _ => return None,
     };
+    // No place on Earth is further away.
+    if minutes > 14 * 60 || number % 100 > 59 && digits.len() == 4 {
+        return None;
+    }
     Some(if text.starts_with('-') { -minutes } else { minutes })
 }
 
