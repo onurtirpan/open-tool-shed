@@ -2,7 +2,7 @@
 
 79 file tools for Windows in one app: video, audio, images, PDF, downloads and developer helpers. Everything runs on your PC. No account, no ads, no tracking, no price.
 
-**[Download](https://github.com/onurtirpan/open-tool-shed/releases/latest)** · **[Donate](https://github.com/sponsors/onurtirpan)** if it saves you time. Every tool stays free either way.
+**[Download](https://github.com/onurtirpan/open-tool-shed/releases/latest)** · Donate with **[GitHub Sponsors](https://github.com/sponsors/onurtirpan)** or **[PayPal](https://www.paypal.com/donate/?business=XXXUA36CFZEHJ&no_recurring=0&currency_code=USD)** if it saves you time. Every tool stays free either way.
 
 ## Pick your own view
 
@@ -90,7 +90,10 @@ The programs and libraries inside keep their own licenses, listed in [THIRD-PART
 
 ## Support the project
 
-Open Tool Shed is free and has no ads. If you want to give something back, you can do it once or monthly, with any amount: https://github.com/sponsors/onurtirpan
+Open Tool Shed is free and has no ads. If you want to give something back, you can do it once or monthly, with any amount:
+
+- GitHub Sponsors: https://github.com/sponsors/onurtirpan
+- PayPal, without a GitHub account: https://www.paypal.com/donate/?business=XXXUA36CFZEHJ&no_recurring=0&currency_code=USD
 
 Donations are voluntary. They never unlock a tool or an update.
 

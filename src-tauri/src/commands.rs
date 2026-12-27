@@ -172,7 +172,10 @@ pub fn open_third_party_licenses(shed: State<Shed>) -> Result<()> {
 }
 
 /// Ways to donate: the text of the button and where it leads. Also in README.md and .github/FUNDING.yml.
-const DONATIONS: &[(&str, &str)] = &[("GitHub Sponsors", "https://github.com/sponsors/onurtirpan")];
+const DONATIONS: &[(&str, &str)] = &[
+    ("GitHub Sponsors", "https://github.com/sponsors/onurtirpan"),
+    ("PayPal", "https://www.paypal.com/donate/?business=XXXUA36CFZEHJ&no_recurring=0&currency_code=USD"),
+];
 
 #[tauri::command]
 pub fn donation_ways() -> Vec<&'static str> {

@@ -2551,7 +2551,7 @@ checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
 
 [[package]]
 name = "open-tool-shed"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "ots-cli",
  "ots-core",
@@ -2602,7 +2602,7 @@ checksum = "8d22b0417f1838db5a3ac0b3f98dfe39f6fb73624aa0a27c6bbb5040b9c7db2b"
 
 [[package]]
 name = "ots-cli"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "ots-core",
  "serde",
@@ -2613,7 +2613,7 @@ dependencies = [
 
 [[package]]
 name = "ots-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "base64 0.22.1",
  "color_quant",
