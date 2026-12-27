@@ -88,6 +88,18 @@ export function Assistants() {
           The command <code>ots</code> works everywhere
         </label>
       </div>
+      <div className="row">
+        <strong>Right-click</strong>
+        <label className="check">
+          <input
+            type="checkbox"
+            checked={state.menu}
+            disabled={busy !== ""}
+            onChange={(event) => void change("menu", () => api.setMenu(event.target.checked))}
+          />
+          Open Tool Shed in the menu of every file
+        </label>
+      </div>
       {problem && <p className="problem">{problem}</p>}
       <p className="soft">
         A skill teaches the assistant the <code>ots</code> command and is enough for most people. An MCP server gives it the tools directly. Start the

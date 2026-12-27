@@ -22,6 +22,7 @@ export type Field = {
   | { type: "number"; min: number; max: number; step: number; unit: string; default: number }
   | { type: "toggle"; default: boolean }
   | { type: "text"; placeholder: string; default: string; required: boolean }
+  | { type: "file"; extensions: string[]; required: boolean }
   | { type: "time"; placeholder: string }
   | { type: "password" }
 );
@@ -49,7 +50,7 @@ export type JobState =
 export type Job = { id: number; tool: string; inputs: string[]; state: JobState };
 export type Settings = { outDir: string | null; assistantsAsked: boolean };
 export type Assistant = { id: string; name: string; found: boolean; skill: boolean; mcp: boolean };
-export type Integrations = { assistants: Assistant[]; terminal: boolean };
+export type Integrations = { assistants: Assistant[]; terminal: boolean; menu: boolean };
 export type Engine = { name: string; version: string; license: string; source: string; ok: boolean };
 
 export const api = {
@@ -71,6 +72,8 @@ export const api = {
   setAssistant: (id: string, skill: boolean, mcp: boolean) => invoke<Assistant>("set_assistant", { id, skill, mcp }),
   assistantInstructions: () => invoke<string>("assistant_instructions"),
   setTerminal: (wanted: boolean) => invoke<void>("set_terminal", { wanted }),
+  setMenu: (wanted: boolean) => invoke<void>("set_menu", { wanted }),
+  openedFiles: () => invoke<string[]>("opened_files"),
   assistantsAsked: () => invoke<void>("assistants_asked"),
   quit: () => invoke<void>("quit"),
 };

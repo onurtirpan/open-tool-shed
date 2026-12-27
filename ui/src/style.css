@@ -558,3 +558,12 @@ code {
 .grow {
   flex: 1;
 }
+
+.choose {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

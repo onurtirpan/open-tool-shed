@@ -11,7 +11,7 @@ use ots_core::{Error, Result, tools};
 use serde_json::{Value, json};
 
 use crate::runner::Runner;
-use crate::{agents, mcp, terminal, update};
+use crate::{agents, explorer, mcp, terminal, update};
 
 const HELP: &str = "\
 Open Tool Shed: file tools that run on your PC.
@@ -35,6 +35,7 @@ For scripts and other programs:
 For AI assistants and the terminal:
   ots agents                     set up Claude, Codex or any other      (see: ots help agents)
   ots path add | remove          make \"ots\" work in every terminal
+  ots menu add | remove          the right-click menu of files
 
   ots version
 
@@ -84,6 +85,14 @@ Any other assistant can add the tools to itself:
   ots agents instructions                    text to paste into the assistant
   ots agents skill                           the skill file, for assistants that use skills";
 
+const HELP_MENU: &str = "\
+ots menu: the entry \"Open Tool Shed\" in the menu that opens with a right-click on files.
+
+  ots menu add
+  ots menu remove
+
+Windows 11 shows it under \"Show more options\".";
+
 const HELP_PATH: &str = "\
 ots path: make the command \"ots\" work in every terminal.
 
@@ -110,6 +119,9 @@ pub fn main() -> i32 {
         ["run"] => return run_json(),
         ["mcp"] => mcp::serve(),
         ["agents", rest @ ..] => agents_command(rest),
+        ["menu", "add"] => explorer::set(true).and_then(|()| print("The right-click menu of files now has \"Open Tool Shed\".")),
+        ["menu", "remove"] => explorer::set(false).and_then(|()| print("The entry is gone from the right-click menu.")),
+        ["menu", ..] => Err(Error::new(HELP_MENU)),
         ["path", "add"] => terminal::set(true).and_then(|()| print("New terminals now know \"ots\".")),
         ["path", "remove"] => terminal::set(false).and_then(|()| print("New terminals no longer know \"ots\".")),
         ["path", ..] => Err(Error::new(HELP_PATH)),
@@ -154,6 +166,7 @@ fn help(topic: &[&str]) -> Result<()> {
         Some(&"mcp") => print(&format!("{HELP_MCP}  {}", std::env::current_exe()?.display())),
         Some(&"agents") => print(HELP_AGENTS),
         Some(&"path") => print(HELP_PATH),
+        Some(&"menu") => print(HELP_MENU),
         Some(name) => {
             let tool = find(name)?;
             print(&if as_json { serde_json::to_string_pretty(tool).expect("tools are plain data") } else { describe(tool) })
@@ -245,6 +258,7 @@ fn example(tool: &Tool) -> String {
         FieldKind::Toggle { .. } => "true".into(),
         FieldKind::Text { placeholder, .. } => format!("\"{placeholder}\""),
         FieldKind::Time { .. } => "0:05".into(),
+        FieldKind::File { extensions, .. } => format!("other.{}", extensions[0]),
         FieldKind::Password => "\"secret\"".into(),
     };
     let option = tool.fields.iter().find(|field| field.when.is_none()).map(|field| format!(" --{} {}", field.key, value(field)));
@@ -265,6 +279,9 @@ fn values_of(field: &Field) -> String {
         FieldKind::Text { default: "", .. } => "<text>".into(),
         FieldKind::Text { default, .. } => format!("<text>; normally {default}"),
         FieldKind::Time { .. } => "<seconds or h:mm:ss>".into(),
+        FieldKind::File { extensions, required } => {
+            format!("<file: {}>{}", extensions.join(" "), if required { ", required" } else { "" })
+        }
         FieldKind::Password => "<password>, required".into(),
     }
 }
@@ -329,7 +346,12 @@ fn parse(tool: &Tool, args: &[String]) -> Result<Call> {
                     None if is_toggle && !args.peek().is_some_and(|next| yes_or_no(next).is_some()) => "true",
                     None => args.next().ok_or_else(|| Error::new(format!("--{key} needs a value.")))?,
                 };
-                call.request.values.insert(key.into(), typed(field, value)?);
+                let value = match field.kind {
+                    // Only the command line has a current folder that a short path can start from.
+                    FieldKind::File { .. } => std::path::absolute(value)?.to_string_lossy().into_owned().into(),
+                    _ => typed(field, value)?,
+                };
+                call.request.values.insert(key.into(), value);
             }
         }
     }
@@ -658,7 +680,9 @@ mod tests {
         for tool in tools::all() {
             let text = example(tool);
             let args: Vec<String> = text.split(' ').skip(2).map(|a| a.trim_matches('"').to_string()).collect();
-            assert!(parse(tool, &args).is_ok(), "{text}");
+            let error = parse(tool, &args).err().map(|e| e.message).unwrap_or_default();
+            // The example names a second file that isn't there.
+            assert!(error.is_empty() || error.contains("this file could not be found"), "{text}: {error}");
         }
     }
 

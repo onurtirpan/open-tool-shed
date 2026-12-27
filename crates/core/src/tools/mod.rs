@@ -62,10 +62,13 @@ mod tests {
                     assert!(tool.fields[..i].iter().any(|f| f.key == key), "{}: {} depends on a later field", tool.id, field.key);
                 }
             }
-            let needs_typing = tool
-                .fields
-                .iter()
-                .any(|f| f.when.is_none() && matches!(f.kind, FieldKind::Password | FieldKind::Text { required: true, default: "", .. }));
+            let needs_typing = tool.fields.iter().any(|f| {
+                f.when.is_none()
+                    && matches!(
+                        f.kind,
+                        FieldKind::Password | FieldKind::File { required: true, .. } | FieldKind::Text { required: true, default: "", .. }
+                    )
+            });
             assert_eq!(Values::check(tool.fields, &HashMap::new()).is_ok(), !needs_typing, "{}: defaults", tool.id);
         }
     }

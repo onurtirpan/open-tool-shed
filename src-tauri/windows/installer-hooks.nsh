@@ -29,5 +29,6 @@ SectionEnd
   ${AndIf} $EXEDIR != $INSTDIR
     nsExec::Exec '"$INSTDIR\ots.exe" agents remove all'
     nsExec::Exec '"$INSTDIR\ots.exe" path remove'
+    nsExec::Exec '"$INSTDIR\ots.exe" menu remove'
   ${EndIf}
 !macroend

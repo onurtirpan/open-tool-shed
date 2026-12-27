@@ -88,6 +88,23 @@ export function App() {
     return () => void stop.then((f) => f());
   }, []);
 
+  // Files from the right-click menu. Windows sends a selection one by one, so they are collected.
+  useEffect(() => {
+    let last = 0;
+    const collect = async () => {
+      const opened = await api.openedFiles();
+      if (opened.length === 0) return;
+      const continues = Date.now() - last < 3000;
+      last = Date.now();
+      setPage({ name: "board" });
+      setSearch("");
+      setFiles((old) => [...new Set([...(continues ? old : []), ...opened])]);
+    };
+    void collect();
+    const stop = listen("opened", () => void collect());
+    return () => void stop.then((f) => f());
+  }, []);
+
   const go = useCallback((next: Page) => {
     setPage(next);
     setProblem("");

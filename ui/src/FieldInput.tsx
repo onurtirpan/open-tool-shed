@@ -1,5 +1,6 @@
+import { open } from "@tauri-apps/plugin-dialog";
 import { useId, useState } from "react";
-import type { Field, Value } from "./api";
+import { fileName, type Field, type Value } from "./api";
 
 type Props = { field: Field; value: Value; onChange: (value: Value) => void };
 
@@ -39,6 +40,8 @@ function Control({ id, field, value, onChange }: Props & { id: string }) {
       );
     case "number":
       return <NumberInput id={id} field={field} value={value} onChange={onChange} />;
+    case "file":
+      return <FileInput id={id} extensions={field.extensions} value={String(value)} onChange={onChange} />;
     case "password":
       return <PasswordInput id={id} value={String(value)} onChange={onChange} />;
     case "text":
@@ -68,6 +71,25 @@ function NumberInput({ id, field, value, onChange }: Props & { id: string; field
         }}
       />
       {field.unit}
+    </span>
+  );
+}
+
+function FileInput({ id, extensions, value, onChange }: { id: string; extensions: string[]; value: string; onChange: (value: string) => void }) {
+  const choose = async () => {
+    const file = await open({ filters: [{ name: "Files for this option", extensions }] });
+    if (file) onChange(file);
+  };
+  return (
+    <span className="number">
+      <button id={id} type="button" className="choose" title={value} onClick={() => void choose()}>
+        {value ? fileName(value) : "Choose a file"}
+      </button>
+      {value && (
+        <button type="button" onClick={() => onChange("")}>
+          Clear
+        </button>
+      )}
     </span>
   );
 }

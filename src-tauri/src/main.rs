@@ -5,6 +5,7 @@ mod commands;
 mod settings;
 
 use std::path::PathBuf;
+use std::sync::Mutex;
 
 use ots_core::engine::Engines;
 use ots_core::jobs::{Jobs, Setup};
@@ -20,6 +21,8 @@ pub struct Shed {
     pub settings: Settings,
     pub downloads: PathBuf,
     pub resources: PathBuf,
+    /// Files from the right-click menu that the interface has not picked up yet.
+    pub opened: Mutex<Vec<PathBuf>>,
 }
 
 fn main() {
@@ -27,7 +30,10 @@ fn main() {
         return worker::main();
     }
     let app = tauri::Builder::default()
-        .plugin(tauri_plugin_single_instance::init(|app, _, _| show(app)))
+        .plugin(tauri_plugin_single_instance::init(|app, args, _| {
+            show(app);
+            open_files(app, files_in(args));
+        }))
         .plugin(tauri_plugin_dialog::init())
         .invoke_handler(tauri::generate_handler![
             commands::tools,
@@ -47,6 +53,8 @@ fn main() {
             commands::set_assistant,
             commands::assistant_instructions,
             commands::set_terminal,
+            commands::set_menu,
+            commands::opened_files,
             commands::assistants_asked,
             commands::quit,
         ])
@@ -98,7 +106,20 @@ fn set_up(app: &AppHandle) -> Result<Shed, Box<dyn std::error::Error>> {
         settings: Settings::load(data.join("settings.json")),
         downloads,
         resources,
+        opened: Mutex::new(files_in(std::env::args())),
     })
+}
+
+/// The files in a command line. The first word is the app itself.
+fn files_in(args: impl IntoIterator<Item = String>) -> Vec<PathBuf> {
+    args.into_iter().skip(1).map(PathBuf::from).filter(|path| path.is_absolute() && path.is_file()).collect()
+}
+
+fn open_files(app: &AppHandle, files: Vec<PathBuf>) {
+    if !files.is_empty() {
+        app.state::<Shed>().opened.lock().unwrap_or_else(|e| e.into_inner()).extend(files);
+        let _ = app.emit("opened", ());
+    }
 }
 
 fn show(app: &AppHandle) {

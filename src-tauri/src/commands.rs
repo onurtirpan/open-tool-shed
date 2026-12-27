@@ -4,7 +4,7 @@ use std::os::windows::process::CommandExt;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
-use ots_cli::{agents, terminal};
+use ots_cli::{agents, explorer, terminal};
 use ots_core::engine::Status;
 use ots_core::jobs::{Job, State as JobState};
 use ots_core::tool::Tool;
@@ -90,11 +90,12 @@ pub fn set_out_dir(shed: State<Shed>, dir: Option<PathBuf>) -> Result<Values> {
 pub struct Integrations {
     assistants: Vec<agents::Status>,
     terminal: bool,
+    menu: bool,
 }
 
 #[tauri::command(async)]
 pub fn integrations() -> Integrations {
-    Integrations { assistants: agents::status(), terminal: terminal::is_set() }
+    Integrations { assistants: agents::status(), terminal: terminal::is_set(), menu: explorer::is_set() }
 }
 
 #[tauri::command(async)]
@@ -111,6 +112,17 @@ pub fn assistant_instructions() -> Result<String> {
 #[tauri::command(async)]
 pub fn set_terminal(wanted: bool) -> Result<()> {
     terminal::set(wanted)
+}
+
+#[tauri::command(async)]
+pub fn set_menu(wanted: bool) -> Result<()> {
+    explorer::set(wanted)
+}
+
+/// Files the app was started with, for example from the right-click menu. Hands them over once.
+#[tauri::command]
+pub fn opened_files(shed: State<Shed>) -> Vec<PathBuf> {
+    std::mem::take(&mut *shed.opened.lock().unwrap_or_else(|e| e.into_inner()))
 }
 
 #[tauri::command]

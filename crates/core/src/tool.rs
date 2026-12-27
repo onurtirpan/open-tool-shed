@@ -2,7 +2,7 @@
 //! The UI builds its forms from these definitions, so a new tool needs no UI code.
 
 use std::collections::HashMap;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -112,6 +112,11 @@ pub enum FieldKind {
         default: &'static str,
         required: bool,
     },
+    /// A second file next to the main one, like subtitles for a video.
+    File {
+        extensions: &'static [&'static str],
+        required: bool,
+    },
     /// Seconds, or h:mm:ss. Empty means "not set".
     Time {
         placeholder: &'static str,
@@ -139,6 +144,10 @@ pub const fn time(key: &'static str, label: &'static str, placeholder: &'static 
     field(key, label, FieldKind::Time { placeholder })
 }
 
+pub const fn file(key: &'static str, label: &'static str, extensions: &'static [&'static str]) -> Field {
+    field(key, label, FieldKind::File { extensions, required: false })
+}
+
 pub const fn password(key: &'static str, label: &'static str) -> Field {
     field(key, label, FieldKind::Password)
 }
@@ -161,6 +170,8 @@ impl Field {
     pub const fn required(mut self) -> Self {
         if let FieldKind::Text { placeholder, default, .. } = self.kind {
             self.kind = FieldKind::Text { placeholder, default, required: true };
+        } else if let FieldKind::File { extensions, .. } = self.kind {
+            self.kind = FieldKind::File { extensions, required: true };
         }
         self
     }
@@ -170,7 +181,7 @@ impl Field {
             FieldKind::Choice { default, .. } | FieldKind::Text { default, .. } => default.into(),
             FieldKind::Number { default, .. } => default.into(),
             FieldKind::Toggle { default } => default.into(),
-            FieldKind::Time { .. } | FieldKind::Password => "".into(),
+            FieldKind::Time { .. } | FieldKind::File { .. } | FieldKind::Password => "".into(),
         }
     }
 
@@ -189,6 +200,24 @@ impl Field {
                     return Err(Error::new(format!("{}: this can't be empty.", self.label)));
                 }
                 value.is_string()
+            }
+            FieldKind::File { extensions, required } => {
+                let text = value.as_str().unwrap_or_default();
+                let path = Path::new(text);
+                let extension = path.extension().unwrap_or_default().to_string_lossy().to_lowercase();
+                let problem = if text.is_empty() {
+                    if !required {
+                        return Ok(());
+                    }
+                    "choose a file.".into()
+                } else if !path.is_absolute() || !path.is_file() {
+                    "this file could not be found.".into()
+                } else if !extensions.contains(&extension.as_str()) {
+                    format!("this has to be one of these: {}.", extensions.join(", "))
+                } else {
+                    return Ok(());
+                };
+                return Err(Error::new(format!("{}: {problem}", self.label)));
             }
             FieldKind::Password => match value.as_str() {
                 Some("") => return Err(Error::new(format!("{}: this can't be empty.", self.label))),
@@ -269,6 +298,10 @@ impl Values {
 
     pub fn on(&self, key: &str) -> bool {
         self.get(key).as_bool().unwrap_or_default()
+    }
+
+    pub fn path(&self, key: &str) -> Option<PathBuf> {
+        Some(self.str(key)).filter(|path| !path.is_empty()).map(Into::into)
     }
 
     pub fn seconds(&self, key: &str) -> Option<f64> {

@@ -72,7 +72,9 @@ $pathBefore = UserPath
 New-Item -ItemType Directory "$env:USERPROFILE\.claude" -Force | Out-Null
 & $ots agents add claude --skill | Out-Null
 & $ots path add | Out-Null
-Check 'sets up an assistant and the terminal' ((Test-Path $skill) -and (UserPath) -like "*$app*")
+& $ots menu add | Out-Null
+$menu = 'Registry::HKEY_CURRENT_USER\Software\Classes\*\shell\OpenToolShed'
+Check 'sets up an assistant, the terminal and the right-click menu' ((Test-Path $skill) -and (Test-Path -LiteralPath $menu) -and (UserPath) -like "*$app*")
 
 $open = Start-Assistant
 Check 'installs over a running copy' ((Run $setup '/S') -eq 0 -and (Test-Path $skill) -and $open.WaitForExit(5000))
@@ -85,7 +87,7 @@ $open = Start-Assistant
 Run "$app\uninstall.exe" '/S' | Out-Null
 for ($i = 0; $i -lt 20 -and (Test-Path $app); $i++) { Start-Sleep 1 }
 Check 'uninstalls completely, also while running' (-not (Test-Path $app))
-Check 'takes itself out of the assistant and the terminal' (-not (Test-Path $skill) -and (UserPath) -eq $pathBefore)
+Check 'takes itself out of all of them' (-not (Test-Path $skill) -and -not (Test-Path -LiteralPath $menu) -and (UserPath) -eq $pathBefore)
 Check 'leaves the files of the user' (Test-Path "$work\clip.mp4")
 
 Write-Host $(if ($failed) { "$failed checks failed" } else { 'All checks passed' })

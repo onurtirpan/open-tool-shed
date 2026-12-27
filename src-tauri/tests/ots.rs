@@ -91,7 +91,7 @@ fn help_answers_in_every_way() {
     for args in [["compress-video", "/help"], ["compress-video", "/?"], ["compress-video", "--help"], ["compress-video", "help"]] {
         assert_eq!(out(&home.ots(&args)), of_tool, "{args:?}");
     }
-    for topic in ["run", "mcp", "agents", "path"] {
+    for topic in ["run", "mcp", "agents", "path", "menu"] {
         let text = out(&home.ots(&[topic, "/?"]));
         assert!(text.starts_with(&format!("ots {topic}: ")), "{text}");
         assert_eq!(out(&home.ots(&["help", topic])), text);
