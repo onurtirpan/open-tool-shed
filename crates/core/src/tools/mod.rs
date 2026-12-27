@@ -50,7 +50,7 @@ fn commit_if_smaller(pending: crate::output::Pending, original: &std::path::Path
 mod tests {
     use std::collections::{HashMap, HashSet};
 
-    use crate::tool::{FieldKind, Values};
+    use crate::tool::{Field, FieldKind, Values};
 
     #[test]
     fn definitions_are_consistent() {
@@ -62,13 +62,16 @@ mod tests {
                     assert!(tool.fields[..i].iter().any(|f| f.key == key), "{}: {} depends on a later field", tool.id, field.key);
                 }
             }
-            let needs_typing = tool.fields.iter().any(|f| {
-                f.when.is_none()
-                    && matches!(
-                        f.kind,
-                        FieldKind::Password | FieldKind::File { required: true, .. } | FieldKind::Text { required: true, default: "", .. }
-                    )
-            });
+            let kind = |key: &str| tool.fields.iter().find(|f| f.key == key).map(|f| f.kind);
+            // Fields that belong to another choice than the usual one don't count.
+            let is_shown = |field: &Field| {
+                field.when.is_none_or(|(key, values)| match kind(key) {
+                    Some(FieldKind::Choice { default, .. }) => values.contains(&default),
+                    Some(FieldKind::Toggle { default }) => values.contains(&if default { "true" } else { "false" }),
+                    _ => false,
+                })
+            };
+            let needs_typing = tool.fields.iter().filter(|f| is_shown(f)).any(|f| f.kind.must_be_given());
             assert_eq!(Values::check(tool.fields, &HashMap::new()).is_ok(), !needs_typing, "{}: defaults", tool.id);
         }
     }

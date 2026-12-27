@@ -14,6 +14,7 @@
 pub mod ctx;
 pub mod engine;
 pub mod error;
+pub mod fonts;
 pub mod jobs;
 pub mod media;
 pub mod ocr;

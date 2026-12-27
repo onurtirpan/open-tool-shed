@@ -131,9 +131,10 @@ pub const TOOLS: &[Tool] = &[
             choice("kind", "Signature", "picture", &[("picture", "A picture of it"), ("name", "Your name, typed")]),
             file("picture", "Picture", &["png", "jpg", "jpeg"])
                 .help("A photo or scan of your signature. Dark ink on white paper works best.")
-                .when("kind", &["picture"]),
+                .when("kind", &["picture"])
+                .required(),
             toggle("clear", "Make the paper transparent", true).when("kind", &["picture"]),
-            text("name", "Name", "", "Ada Lovelace").when("kind", &["name"]),
+            text("name", "Name", "", "Ada Lovelace").when("kind", &["name"]).required(),
             choice(
                 "font",
                 "Handwriting",

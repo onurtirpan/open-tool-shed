@@ -1,12 +1,12 @@
-use std::path::{Path, PathBuf};
+use std::path::Path;
 
 use image::{GrayImage, Rgba, RgbaImage, imageops};
-use skrifa::MetadataProvider;
 
 use super::{FILES, Picture, edit_picture, in_profile, lay_over, open, plain, scale};
 use crate::args;
 use crate::ctx::Ctx;
 use crate::error::OrFail;
+use crate::fonts::{self, WindowsFont};
 use crate::tool::{Outcome, Tool, choice, file, number, text};
 use crate::{Error, Result};
 
@@ -17,7 +17,7 @@ pub const TOOL: Tool = super::tool(
     FILES,
     &[
         choice("kind", "Watermark", "text", &[("text", "Text"), ("logo", "Logo picture")]),
-        text("label", "Text", "", "© Your name").when("kind", &["text"]),
+        text("label", "Text", "", "© Your name").when("kind", &["text"]).required(),
         choice("color", "Color", "white", &[("white", "White"), ("black", "Black"), ("red", "Red")]).when("kind", &["text"]),
         file("logo", "Logo", FILES).required().when("kind", &["logo"]).help("A PNG with a transparent background looks best."),
         choice(
@@ -71,9 +71,10 @@ fn fit_logo(ctx: &Ctx, path: &Path, picture: &Picture, room: (f64, f64)) -> Resu
 
 /// Draws the text with a soft shadow in the opposite brightness, so it can be read on any picture.
 fn draw_text(ctx: &Ctx, label: &str, color: &str, room: (f64, f64)) -> Result<RgbaImage> {
-    let (font, width) = font_for(label)?;
+    let font = WindowsFont::for_text(fonts::BOLD, label)?;
+    let width = f64::from(font.width(label, 1.0)).max(0.1);
     let size = (room.0 / width).min(room.1).clamp(4.0, 2000.0);
-    let letters = letter_shapes(ctx, label, &font, size, width)?;
+    let letters = letter_shapes(ctx, label, &font.path, size, width)?;
     let edge = (size * 0.12).ceil() as u32;
     let mut mask = GrayImage::new(letters.width() + 2 * edge, letters.height() + 2 * edge);
     imageops::replace(&mut mask, &letters, i64::from(edge), i64::from(edge));
@@ -112,36 +113,6 @@ fn letter_shapes(ctx: &Ctx, label: &str, font: &Path, size: f64, width: f64) -> 
         return Err(Error::new("This text has no visible letters."));
     }
     Ok(imageops::crop_imm(&drawn, left, top, right - left, bottom - top).to_image())
-}
-
-/// A font of Windows that has every letter, and the width of the text in it at size 1.
-fn font_for(text: &str) -> Result<(PathBuf, f64)> {
-    // Latin, Greek, Cyrillic, Arabic and Hebrew first, then Chinese, Japanese, Korean, Indic, Thai and symbols.
-    const FONTS: &[&str] = &[
-        "segoeuib.ttf",
-        "arialbd.ttf",
-        "msyhbd.ttc",
-        "YuGothB.ttc",
-        "msgothic.ttc",
-        "malgunbd.ttf",
-        "Nirmala.ttc",
-        "NirmalaB.ttf",
-        "LeelaUIb.ttf",
-        "LeelawUI.ttf",
-        "seguisym.ttf",
-    ];
-    let folder = Path::new(&std::env::var_os("WINDIR").unwrap_or("C:\\Windows".into())).join("Fonts");
-    for path in FONTS.iter().map(|name| folder.join(name)) {
-        let Ok(data) = std::fs::read(&path) else { continue };
-        let Ok(font) = skrifa::FontRef::from_index(&data, 0) else { continue };
-        let metrics = font.glyph_metrics(skrifa::instance::Size::new(1.0), skrifa::instance::LocationRef::default());
-        let widths: Option<Vec<f32>> =
-            text.chars().map(|c| font.charmap().map(c).and_then(|glyph| metrics.advance_width(glyph)).or(c.is_whitespace().then_some(0.5))).collect();
-        if let Some(widths) = widths {
-            return Ok((path, f64::from(widths.iter().sum::<f32>()).max(0.1)));
-        }
-    }
-    Err(Error::new("No font on this PC has all of these letters. Try simpler text."))
 }
 
 /// Where the top left corner of the watermark goes.

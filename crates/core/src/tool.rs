@@ -124,6 +124,13 @@ pub enum FieldKind {
     Password,
 }
 
+impl FieldKind {
+    /// Whether the tool can't run before somebody fills this in.
+    pub fn must_be_given(&self) -> bool {
+        matches!(self, Self::Password | Self::File { required: true, .. } | Self::Text { required: true, default: "", .. })
+    }
+}
+
 pub const fn choice(key: &'static str, label: &'static str, default: &'static str, options: &'static [(&'static str, &'static str)]) -> Field {
     field(key, label, FieldKind::Choice { options, default })
 }

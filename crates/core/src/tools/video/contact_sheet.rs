@@ -1,7 +1,7 @@
-use super::watermark::font_for;
 use super::{Seekable, Tool, plain, tool};
 use crate::args;
 use crate::ctx::Ctx;
+use crate::fonts::{self, WindowsFont};
 use crate::media::Media;
 use crate::tool::{Outcome, choice, number, toggle};
 use crate::{Error, Result};
@@ -32,7 +32,7 @@ fn contact_sheet(ctx: &Ctx) -> Result<Outcome> {
     let (columns, rows) = (ctx.values.int("columns"), ctx.values.int("rows"));
     let width = (ctx.values.str("width").parse().unwrap_or(1920) - GAP * (columns + 1)) / columns;
     let scratch = ctx.scratch()?;
-    std::fs::write(scratch.path.join("font"), font_for("0123456789:")?)?;
+    std::fs::write(scratch.path.join("font"), WindowsFont::for_text(fonts::NORMAL, "0123456789:")?.data)?;
 
     let mut count = 0;
     for n in 0..columns * rows {

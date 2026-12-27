@@ -314,7 +314,7 @@ fn text_watermark_goes_where_it_should() {
     for label in ["مرحبا", "日本語", "🎉"] {
         b.one("watermark-images", &input, json!({"label": label}));
     }
-    assert!(b.try_run("watermark-images", &[&input], json!({"label": "  "})).unwrap_err().message.contains("Type the text"));
+    assert!(b.try_run("watermark-images", &[&input], json!({"label": "  "})).unwrap_err().message.contains("can't be empty"));
 }
 
 #[test]

@@ -236,7 +236,7 @@ fn watermark_with_text() {
         ("top-left", [0.0, 0.0, 0.5, 0.5]),
     ];
     for (place, area) in corners {
-        let out = b.one("watermark-video", &input, json!({"text": "© Ada", "place": place, "opacity": 100}));
+        let out = b.one("watermark-video", &input, json!({"label": "© Ada", "place": place, "opacity": 100}));
         assert_eq!(streams(&out), ["h264 640x360", "aac"]);
         let picture = frame(&out, 0.5);
         let inside = share(&picture, area, bright);
@@ -247,13 +247,13 @@ fn watermark_with_text() {
         keep(&format!("watermark-{}-{}", values["name"].as_str().unwrap_or("text"), values["size"].as_str().unwrap_or("normal")), &picture);
         share(&picture, ALL, |p| p.iter().all(|c| *c > 100))
     };
-    let sizes = ["small", "normal", "large"].map(|size| lit(json!({"text": r"it's 100% : {ş} \n 你好, [x];", "size": size, "place": "center"})));
+    let sizes = ["small", "normal", "large"].map(|size| lit(json!({"label": r"it's 100% : {ş} \n 你好, [x];", "size": size, "place": "center"})));
     assert!(sizes[0] > 0.0 && sizes.is_sorted_by(|a, b| a < b), "{sizes:?}");
     // A long text shrinks instead of running out of the picture.
-    let long = frame(&b.one("watermark-video", &input, json!({"text": "very long ".repeat(20), "place": "center", "opacity": 100})), 0.5);
+    let long = frame(&b.one("watermark-video", &input, json!({"label": "very long ".repeat(20), "place": "center", "opacity": 100})), 0.5);
     assert!(share(&long, ALL, |p| p[0] > 120) > 0.0);
     assert_eq!(share(&long, [0.0, 0.0, 0.04, 1.0], |p| p[0] > 90) + share(&long, [0.96, 0.0, 1.0, 1.0], |p| p[0] > 90), 0.0);
-    assert!(b.try_run("watermark-video", &[&input], json!({"text": " "})).unwrap_err().message.contains("can't be empty"));
+    assert!(b.try_run("watermark-video", &[&input], json!({"label": " "})).unwrap_err().message.contains("can't be empty"));
 }
 
 #[test]
@@ -468,7 +468,7 @@ fn damaged_videos_get_a_warning() {
         ("add-subtitles", json!({"subtitles": subtitles})),
         ("add-subtitles", json!({"subtitles": subtitles, "mode": "track"})),
         ("add-music", json!({"music": music})),
-        ("watermark-video", json!({})),
+        ("watermark-video", json!({"label": "x"})),
         ("stabilize-video", json!({"strength": "light"})),
         ("contact-sheet", json!({})),
         ("split-video", json!({"minutes": 0.5})),
@@ -490,7 +490,7 @@ fn unusual_pictures_are_handled() {
     for input in [&dvd, &hdr] {
         for (tool, values) in [
             ("add-subtitles", json!({"subtitles": subtitles})),
-            ("watermark-video", json!({})),
+            ("watermark-video", json!({"label": "x"})),
             ("stabilize-video", json!({})),
             ("cut-silence-video", json!({})),
         ] {

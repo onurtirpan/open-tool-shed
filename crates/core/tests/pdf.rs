@@ -705,8 +705,8 @@ fn sign() {
     assert!(chinese.warning.unwrap().contains("normal font"));
 
     for (values, message) in [
-        (json!({}), "Choose a picture"),
-        (json!({"kind": "name"}), "Write your name"),
+        (json!({}), "choose a file"),
+        (json!({"kind": "name"}), "can't be empty"),
         (json!({"kind": "name", "name": "A", "page": "number", "number": 3}), "has 2 pages"),
     ] {
         let error = b.try_run("sign-pdf", &[&input], values).unwrap_err();

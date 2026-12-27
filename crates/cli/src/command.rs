@@ -239,7 +239,7 @@ pub fn describe(tool: &Tool) -> String {
     format!("{text}\n\n  Example: {}", example(tool))
 }
 
-/// A command that works as it is, with one option if the tool has any.
+/// A command that works as it is: with everything the tool needs, and one more option if there is any.
 fn example(tool: &Tool) -> String {
     let subject = match tool.input {
         Input::EachFile { extensions } => format!(" file.{}", extensions.first().unwrap_or(&"zip")),
@@ -261,8 +261,15 @@ fn example(tool: &Tool) -> String {
         FieldKind::File { extensions, .. } => format!("other.{}", extensions[0]),
         FieldKind::Password => "\"secret\"".into(),
     };
-    let option = tool.fields.iter().find(|field| field.when.is_none()).map(|field| format!(" --{} {}", field.key, value(field)));
-    format!("ots {}{subject}{}", tool.id, option.unwrap_or_default())
+    let mut chosen: Vec<(&str, String)> = Vec::new();
+    for field in tool.fields {
+        let is_shown = field.when.is_none_or(|(key, values)| chosen.iter().any(|(k, v)| *k == key && values.contains(&v.as_str())));
+        if is_shown && (chosen.is_empty() || field.kind.must_be_given()) {
+            chosen.push((field.key, value(field)));
+        }
+    }
+    let options: String = chosen.iter().map(|(key, value)| format!(" --{key} {value}")).collect();
+    format!("ots {}{subject}{options}", tool.id)
 }
 
 fn values_of(field: &Field) -> String {

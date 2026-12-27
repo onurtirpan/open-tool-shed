@@ -1,15 +1,11 @@
-use std::path::Path;
-
-use skrifa::instance::{LocationRef, Size};
-use skrifa::{FontRef, MetadataProvider};
-
 use super::{EVEN, Tool, edit_picture_in, tool};
+use crate::Result;
 use crate::ctx::Ctx;
 use crate::error::OrFail;
+use crate::fonts::{self, WindowsFont};
 use crate::media::Media;
 use crate::tool::{Outcome, choice, file, number, text};
 use crate::tools::image;
-use crate::{Error, Result};
 
 pub const TOOL: Tool = tool(
     "watermark-video",
@@ -17,7 +13,7 @@ pub const TOOL: Tool = tool(
     "Put your name or logo on a video.",
     &[
         choice("kind", "Watermark", "text", &[("text", "Text"), ("logo", "Logo or picture")]),
-        text("text", "Text", "© My video", "© Your name").when("kind", &["text"]).required(),
+        text("label", "Text", "", "© Your name").when("kind", &["text"]).required(),
         file("logo", "Picture", image::FILES).when("kind", &["logo"]).required().help("PNG and WebP can have a transparent background."),
         choice(
             "place",
@@ -64,13 +60,13 @@ fn watermark(ctx: &Ctx) -> Result<Outcome> {
             (height * share).max(2.0)
         )
     } else {
-        let text = ctx.values.str("text");
-        let font = font_for(text)?;
-        std::fs::write(scratch.path.join("font"), &font)?;
+        let text = ctx.values.str("label");
+        let font = WindowsFont::for_text(fonts::NORMAL, text)?;
+        std::fs::write(scratch.path.join("font"), &font.data)?;
         std::fs::write(scratch.path.join("text.txt"), text)?;
         let size = width.min(height) * [0.035, 0.055, 0.09][step];
         // Long texts shrink until they fit. FFmpeg only knows whole font sizes.
-        let size = (size * (width * 0.9 / text_width(&font, text, size)).min(1.0)).floor().max(1.0);
+        let size = (size * (width * 0.9 / f64::from(font.width(text, size as f32))).min(1.0)).floor().max(1.0);
         let (x, y) = place(ctx.values.str("place"), ["w", "h", "text_w", "text_h"], margin);
         format!(
             "drawtext=fontfile=font:textfile=text.txt:expansion=none:fontsize={size}:fontcolor=white:\
@@ -89,35 +85,4 @@ fn place(place: &str, [width, height, own_width, own_height]: [&str; 4], margin:
         (_, false) => format!("{all}-{own}-{margin}"),
     };
     (along(place.ends_with("left"), width, own_width), along(place.starts_with("top"), height, own_height))
-}
-
-/// A font installed with Windows that has every letter of the text.
-pub fn font_for(text: &str) -> Result<Vec<u8>> {
-    // Latin, Greek, Cyrillic, Arabic and Hebrew first, then Chinese, Japanese, Korean, Indic, Thai and symbols.
-    const FONTS: &[&str] = &[
-        "segoeui.ttf",
-        "arial.ttf",
-        "msyh.ttc",
-        "YuGothM.ttc",
-        "msgothic.ttc",
-        "malgun.ttf",
-        "Nirmala.ttc",
-        "Nirmala.ttf",
-        "LeelawUI.ttf",
-        "seguisym.ttf",
-    ];
-    let folder = Path::new(&std::env::var_os("WINDIR").unwrap_or("C:\\Windows".into())).join("Fonts");
-    let covers =
-        |data: &Vec<u8>| FontRef::from_index(data, 0).is_ok_and(|font| text.chars().all(|c| c.is_whitespace() || font.charmap().map(c).is_some()));
-    FONTS
-        .iter()
-        .filter_map(|name| std::fs::read(folder.join(name)).ok())
-        .find(covers)
-        .ok_or_else(|| Error::new("No font on this PC has all of these letters. Try simpler text."))
-}
-
-fn text_width(font: &[u8], text: &str, size: f64) -> f64 {
-    let font = FontRef::from_index(font, 0).expect("checked in font_for");
-    let metrics = font.glyph_metrics(Size::new(size as f32), LocationRef::default());
-    text.chars().filter_map(|c| metrics.advance_width(font.charmap().map(c)?)).map(f64::from).sum()
 }
