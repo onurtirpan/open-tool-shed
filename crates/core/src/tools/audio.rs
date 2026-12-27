@@ -11,7 +11,9 @@ use crate::media::Media;
 use crate::tool::{Category, Field, Input, Outcome, Tool, choice, number, time};
 use crate::{Error, Result};
 
-const FILES: &[&str] = &["mp3", "m4a", "wav", "flac", "ogg", "opus", "aac", "wma", "aif", "aiff", "amr", "ac3", "mka", "m4b"];
+pub mod silence;
+
+pub const FILES: &[&str] = &["mp3", "m4a", "wav", "flac", "ogg", "opus", "aac", "wma", "aif", "aiff", "amr", "ac3", "mka", "m4b"];
 pub const FORMATS: &[(&str, &str)] =
     &[("mp3", "MP3"), ("m4a", "M4A (AAC)"), ("wav", "WAV, lossless"), ("flac", "FLAC, lossless"), ("ogg", "OGG Vorbis"), ("opus", "Opus")];
 
@@ -80,6 +82,7 @@ pub const TOOLS: &[Tool] = &[
         &[number("speed", "Speed", 1.5, [0.25, 4.0, 0.05], "×")],
         change_speed,
     ),
+    silence::AUDIO,
 ];
 
 /// AAC sound. FFmpeg's normal method can hang forever on mono recordings that go from complete
@@ -129,9 +132,13 @@ fn save(ctx: &Ctx, media: &Media, label: &str, format: &str, kbps: u32, filter: 
     let mut args = ctx.source(ctx.input());
     args.extend(args!["-map", "0:a:0"]);
     args.extend(audio_args(format, kbps, deep));
+    let scratch = ctx.scratch()?;
     if let Some(filter) = filter {
         let layouts = if format == "opus" { format!(",{OPUS_LAYOUTS}") } else { String::new() };
-        args.extend(args!["-filter:a", &format!("{filter}{layouts}")]);
+        // Some filters are too long for a command line.
+        let script = scratch.path.join("filter");
+        std::fs::write(&script, format!("{filter}{layouts}"))?;
+        args.extend(args!["-/filter:a", &script]);
     }
     if media.has_cover && media.video.is_none() && ["mp3", "m4a", "flac"].contains(&format) {
         args.extend(args!["-map", "0:v:0", "-c:v", "copy", "-disposition:v:0", "attached_pic"]);

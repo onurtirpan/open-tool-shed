@@ -321,3 +321,18 @@ fn healthy_files_get_no_warning() {
     assert_eq!(merged.warning, None);
     assert_seconds(&b.one("trim-video", &late, json!({"start": "2", "end": "5"})), 3.0);
 }
+
+#[test]
+fn compress_with_the_graphics_card() {
+    let b = Bench::new();
+    let input = b.make("mp4", "-f lavfi -i testsrc2=s=1280x720:r=30:d=2 -f lavfi -i sine=d=2 -crf 5 -preset ultrafast -shortest");
+    let out = b.one("compress-video", &input, json!({"engine": "gpu"}));
+    assert_eq!(streams(&out), ["h264 1280x720", "aac"]);
+    assert_seconds(&out, 2.0);
+    // Wider than any H.264 encoder on a graphics card can do, so the processor has to help out.
+    let wide = b.make("mp4", "-f lavfi -i testsrc2=s=8192x64:r=30:d=1 -crf 1 -preset ultrafast");
+    let outcome = b.run("compress-video", &[&wide], json!({"engine": "gpu"}));
+    assert_eq!(streams(&outcome.files[0]), ["h264 8192x64"]);
+    assert!(outcome.note.unwrap().contains("the processor did it"));
+    assert!(!b.run("compress-video", &[&wide], json!({})).note.unwrap().contains("processor"));
+}
