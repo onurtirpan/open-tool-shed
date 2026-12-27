@@ -1,16 +1,25 @@
 use std::io::Read;
+use std::path::Path;
 
 use base64::Engine as _;
 use base64::engine::general_purpose::{STANDARD, STANDARD_NO_PAD, URL_SAFE_NO_PAD};
 use percent_encoding::{AsciiSet, NON_ALPHANUMERIC, percent_decode_str, utf8_percent_encode};
 use qrcode::{EcLevel, QrCode};
 use sha2::Digest;
+use windows::Win32::Globalization::{CP_ACP, MULTI_BYTE_TO_WIDE_CHAR_FLAGS, MultiByteToWideChar};
 
 use crate::ctx::Ctx;
 use crate::error::OrFail;
 use crate::output::Pending;
 use crate::tool::{Category, Field, Input, Outcome, Tool, choice, number, text, toggle};
 use crate::{Error, Result};
+
+mod compare;
+mod csv;
+mod jwt;
+mod password;
+mod text;
+mod time;
 
 const fn tool(
     id: &'static str,
@@ -81,7 +90,40 @@ pub const TOOLS: &[Tool] = &[
         &[choice("mode", "Do", "encode", &[("encode", "Encode"), ("decode", "Decode")])],
         url_text,
     ),
+    password::TOOL,
+    csv::TOOL,
+    compare::TOOL,
+    text::TOOL,
+    time::TOOL,
+    jwt::TOOL,
 ];
+
+/// Reads a text file. Most are UTF-8, but older Windows apps write UTF-16, and Excel saves CSV in the
+/// code page of the PC.
+fn read_file(ctx: &Ctx, path: &Path) -> Result<String> {
+    let name = path.file_name().unwrap_or_default().to_string_lossy();
+    let bytes = std::fs::read(path)?;
+    let wide = |bytes: &[u8], join: fn([u8; 2]) -> u16| String::from_utf16_lossy(&bytes.as_chunks().0.iter().map(|b| join(*b)).collect::<Vec<_>>());
+    let text = match bytes.as_slice() {
+        [0xff, 0xfe, rest @ ..] => wide(rest, u16::from_le_bytes),
+        [0xfe, 0xff, rest @ ..] => wide(rest, u16::from_be_bytes),
+        [0xef, 0xbb, 0xbf, rest @ ..] | rest => String::from_utf8(rest.to_vec()).unwrap_or_else(|_| {
+            ctx.warn(format!("{name} isn't saved as UTF-8, so it was read the way older Windows apps save text. Check letters like é or ş."));
+            from_code_page(rest)
+        }),
+    };
+    if text.contains('\0') {
+        return Err(Error::new(format!("{name} isn't a text file.")));
+    }
+    Ok(text)
+}
+
+fn from_code_page(bytes: &[u8]) -> String {
+    // Every byte becomes at most one unit.
+    let mut wide = vec![0; bytes.len()];
+    let size = unsafe { MultiByteToWideChar(CP_ACP, MULTI_BYTE_TO_WIDE_CHAR_FLAGS(0), bytes, Some(&mut wide)) };
+    String::from_utf16_lossy(&wide[..size as usize])
+}
 
 fn qr_code(ctx: &Ctx) -> Result<Outcome> {
     const QUIET_ZONE: usize = 4;
@@ -111,11 +153,15 @@ fn qr_code(ctx: &Ctx) -> Result<Outcome> {
     Ok(Outcome { files: vec![out.commit()?], preview: Some(svg), ..Outcome::default() })
 }
 
-/// Only changes the spacing. Parsing and writing again would alter long numbers and repeated keys.
 fn format_json(ctx: &Ctx) -> Result<Outcome> {
-    let source = ctx.text.trim_start_matches('\u{feff}').trim();
+    let indent = ctx.values.str("style").parse().unwrap_or(2);
+    Ok(Outcome::text(spaced_json(&ctx.text, indent)?).with_note("Valid JSON"))
+}
+
+/// Only changes the spacing. Parsing and writing again would alter long numbers and repeated keys.
+fn spaced_json(source: &str, indent: usize) -> Result<String> {
+    let source = source.trim_start_matches('\u{feff}').trim();
     serde_json::from_str::<serde::de::IgnoredAny>(source).map_err(|e| Error::new(format!("This isn't valid JSON: {e}.")))?;
-    let indent: usize = ctx.values.str("style").parse().unwrap_or(2);
     let mut out = String::with_capacity(source.len() * 2);
     let mut depth = 0;
     let mut chars = source.chars().peekable();
@@ -162,7 +208,7 @@ fn format_json(ctx: &Ctx) -> Result<Outcome> {
             c => out.push(c),
         }
     }
-    Ok(Outcome::text(out).with_note("Valid JSON"))
+    Ok(out)
 }
 
 fn base64_text(ctx: &Ctx) -> Result<Outcome> {
