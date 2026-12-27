@@ -81,6 +81,11 @@ fn incomplete_files_get_a_warning() {
     let half = b.dir.join("half.flac");
     std::fs::write(&half, &bytes[..bytes.len() / 2]).unwrap();
     assert!(b.run("convert-audio", &[&half], json!({})).warning.unwrap().contains("damaged or incomplete"));
+    let gaps = b.make_named("gaps.flac", "-f lavfi -i anoisesrc=d=20:r=48000,volume=enable='between(t\\,2\\,4)':volume=0");
+    let bytes = std::fs::read(&gaps).unwrap();
+    std::fs::write(&half, &bytes[..bytes.len() / 2]).unwrap();
+    assert!(b.run("cut-silence", &[&half], json!({})).warning.unwrap().contains("damaged or incomplete"));
+    assert!(b.run("cut-silence", &[&gaps], json!({})).warning.is_none());
     assert!(b.run("convert-audio", &[&whole], json!({})).warning.is_none());
 }
 
@@ -132,4 +137,41 @@ fn ogg_takes_any_sample_rate() {
             b.one("convert-audio", &input, json!({"format": "ogg", "bitrate": bitrate}));
         }
     }
+}
+
+#[test]
+fn cut_silence() {
+    let b = Bench::new();
+    // Tone, 3 s of silence, tone, 0.7 s of silence, tone, 1.8 s of silence at the end.
+    let tones = "-f lavfi -i aevalsrc=0.5*sin(2*PI*440*t)*(lt(t\\,1)+between(t\\,4\\,5)+between(t\\,5.7\\,6.7))";
+    for (extension, rate) in [("mp3", 44_100), ("wav", 22_050), ("wav", 11_025), ("opus", 48_000)] {
+        let input = b.make(extension, &format!("{tones}:s={rate}:d=8.5"));
+        assert_seconds(&b.one("cut-silence", &input, json!({})), 8.5 - 2.68 - 1.48);
+        assert_seconds(&b.one("cut-silence", &input, json!({"pause": "0.5"})), 8.5 - 2.68 - 1.48 - 0.38);
+        assert_seconds(&b.one("cut-silence", &input, json!({"pause": "2"})), 8.5 - 2.68);
+    }
+    let constant = b.audio("flac");
+    let outcome = b.run("cut-silence", &[&constant], json!({}));
+    assert!(outcome.files.is_empty() && outcome.note.is_some());
+    let silent = b.make("wav", "-f lavfi -i anullsrc=d=5");
+    assert!(b.try_run("cut-silence", &[&silent], json!({})).unwrap_err().message.contains("silent"));
+}
+
+#[test]
+fn background_noise_counts_as_silence_only_when_chosen() {
+    let b = Bench::new();
+    let input = b.make(
+        "wav",
+        "-f lavfi -i anoisesrc=d=9:a=0.012:r=48000[n];aevalsrc=0.5*sin(2*PI*440*t)*(lt(t\\,3)+gt(t\\,6)):s=48000:d=9[t];[n][t]amix=normalize=0",
+    );
+    assert!(b.run("cut-silence", &[&input], json!({"quiet": "-50"})).files.is_empty());
+    assert_seconds(&b.one("cut-silence", &input, json!({"quiet": "-30"})), 9.0 - 2.68);
+}
+
+#[test]
+fn hundreds_of_pauses_are_cut() {
+    let b = Bench::new();
+    let input = b.make("flac", "-f lavfi -i aevalsrc=0.5*sin(2*PI*440*t)*lt(mod(t\\,2)\\,1):s=8000:d=2400");
+    let length = seconds(&b.one("cut-silence", &input, json!({"pause": "0.5"})));
+    assert!((1580.0..1660.0).contains(&length), "{length}");
 }

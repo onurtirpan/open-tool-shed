@@ -1,5 +1,5 @@
 use std::ffi::OsString;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 use super::audio::{aac, audio_args};
 use super::{commit_if_smaller, extension};
@@ -10,7 +10,14 @@ use crate::output::Pending;
 use crate::tool::{Category, Field, Input, Outcome, Tool, choice, number, time, toggle};
 use crate::{Error, Result};
 
-const FILES: &[&str] = &["mp4", "mov", "mkv", "webm", "avi", "m4v", "wmv", "flv", "mpg", "mpeg", "ts", "mts", "m2ts", "3gp", "ogv", "vob"];
+mod contact_sheet;
+mod music;
+mod split;
+mod stabilize;
+mod subtitles;
+mod watermark;
+
+pub const FILES: &[&str] = &["mp4", "mov", "mkv", "webm", "avi", "m4v", "wmv", "flv", "mpg", "mpeg", "ts", "mts", "m2ts", "3gp", "ogv", "vob"];
 
 const fn tool(id: &'static str, name: &'static str, about: &'static str, fields: &'static [Field], run: fn(&Ctx) -> Result<Outcome>) -> Tool {
     Tool { id, name, about, category: Category::Video, input: Input::EachFile { extensions: FILES }, fields, run }
@@ -31,6 +38,9 @@ pub const TOOLS: &[Tool] = &[
             choice("quality", "Quality", "28", &[("23", "High"), ("28", "Balanced"), ("33", "Smallest file")]).when("mode", &["quality"]),
             choice("height", "Largest resolution", "0", &[("0", "Keep original"), ("1080", "1080p"), ("720", "720p"), ("480", "480p")])
                 .when("mode", &["quality"]),
+            choice("engine", "Engine", "cpu", &[("cpu", "Best compression (processor)"), ("gpu", "Fast (graphics card)")])
+                .when("mode", &["quality"])
+                .help("A graphics card is much faster, but the file gets a bit larger."),
             number("megabytes", "Largest size", 10.0, [1.0, 10_000.0, 1.0], "MB").when("mode", &["size"]),
         ],
         compress,
@@ -144,6 +154,13 @@ pub const TOOLS: &[Tool] = &[
         ],
         extract_frames,
     ),
+    subtitles::TOOL,
+    music::TOOL,
+    watermark::TOOL,
+    stabilize::TOOL,
+    contact_sheet::TOOL,
+    split::TOOL,
+    super::audio::silence::VIDEO,
     tool("media-info", "Media info", "See the resolution, codecs, length and other details of a video.", &[], media_info),
 ];
 
@@ -166,14 +183,16 @@ fn plain(video: &Video) -> Vec<String> {
 }
 
 /// The complete picture filter for H.264, which needs even sizes.
-fn filters(video: &Video, extra: &[String]) -> String {
+pub fn filters(video: &Video, extra: &[String]) -> String {
     let mut chain = plain(video);
     chain.extend_from_slice(extra);
-    chain.push("scale=trunc(iw/2)*2:trunc(ih/2)*2,format=yuv420p".into());
+    chain.push(EVEN.into());
     chain.join(",")
 }
 
-fn h264(crf: &str) -> Vec<OsString> {
+const EVEN: &str = "scale=trunc(iw/2)*2:trunc(ih/2)*2,format=yuv420p";
+
+pub fn h264(crf: &str) -> Vec<OsString> {
     args!["-c:v", "libx264", "-preset", "fast", "-crf", crf, "-movflags", "+faststart"]
 }
 
@@ -196,6 +215,12 @@ fn main_streams(ctx: &Ctx, media: &Media) -> Vec<OsString> {
 
 /// Re-encodes the whole picture through `picture` filters and leaves the sound alone.
 fn edit_picture(ctx: &Ctx, label: &str, picture: &[String]) -> Result<Outcome> {
+    edit_picture_in(ctx, &ctx.engines.dir, label, picture)
+}
+
+/// The same for filters that read files, which lie in `dir` under a plain name. Real paths can
+/// have characters in them that mean something else in a filter.
+fn edit_picture_in(ctx: &Ctx, dir: &Path, label: &str, picture: &[String]) -> Result<Outcome> {
     let media = Media::read(ctx, ctx.input())?;
     let out = ctx.output(ctx.input(), label, "mp4")?;
     let mut args = ctx.source(ctx.input());
@@ -204,7 +229,8 @@ fn edit_picture(ctx: &Ctx, label: &str, picture: &[String]) -> Result<Outcome> {
     args.extend(h264("20"));
     args.extend(mp4_sound(&media));
     args.push(out.path.clone().into());
-    ctx.ffmpeg(args, media.seconds)?;
+    let finished = ctx.ffmpeg_in(dir, args, media.seconds)?;
+    ctx.check_length(finished.seconds, media.seconds);
     Ok(Outcome::file(out.commit()?))
 }
 
@@ -226,14 +252,36 @@ fn compress(ctx: &Ctx) -> Result<Outcome> {
     let video = media.video()?;
     let smaller: Vec<String> = short_side(video, ctx.values.str("height").parse().unwrap_or(0)).into_iter().collect();
     let out = ctx.output(ctx.input(), "compressed", "mp4")?;
-    let mut args = ctx.source(ctx.input());
-    args.extend(main_streams(ctx, &media));
-    args.extend(args!["-vf", &filters(video, &smaller)]);
-    args.extend(h264(ctx.values.str("quality")));
-    args.extend(aac(128));
-    args.push(out.path.clone().into());
-    ctx.ffmpeg(args, media.seconds)?;
+    let encode = |encoder: Vec<OsString>| {
+        let mut args = ctx.source(ctx.input());
+        args.extend(main_streams(ctx, &media));
+        args.extend(args!["-vf", &filters(video, &smaller)]);
+        args.extend(encoder);
+        args.extend(aac(128));
+        args.push(out.path.clone().into());
+        ctx.ffmpeg(args, media.seconds)
+    };
+    let quality = ctx.values.str("quality");
+    let wants_card = ctx.values.str("engine") == "gpu";
+    if !wants_card || !graphics_cards(quality).into_iter().any(|card| encode(card).is_ok()) {
+        if wants_card {
+            ctx.note("No graphics card in this PC could compress this video, so the processor did it.");
+        }
+        encode(h264(quality))?;
+    }
     commit_if_smaller(out, ctx.input())
+}
+
+/// H.264 on NVIDIA, Intel and AMD graphics cards. Their quality numbers mean something else than
+/// those of x264. The offsets give about the same picture, measured with VMAF for NVIDIA and Intel.
+fn graphics_cards(crf: &str) -> [Vec<OsString>; 3] {
+    let quality = |offset: u32| (crf.parse().unwrap_or(28) + offset).to_string();
+    let (nvidia, others) = (quality(8), quality(3));
+    [
+        args!["-c:v", "h264_nvenc", "-preset", "p6", "-rc", "vbr", "-cq", &nvidia, "-b:v", "0", "-movflags", "+faststart"],
+        args!["-c:v", "h264_qsv", "-preset", "slow", "-global_quality", &others, "-movflags", "+faststart"],
+        args!["-c:v", "h264_amf", "-rc", "cqp", "-qp_i", &others, "-qp_p", &others, "-qp_b", &others, "-movflags", "+faststart"],
+    ]
 }
 
 fn compress_to_size(ctx: &Ctx, media: &Media) -> Result<Outcome> {
