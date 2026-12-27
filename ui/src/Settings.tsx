@@ -86,7 +86,7 @@ export function Settings() {
       {engines === null && <p className="soft">Checking</p>}
 
       <h2>Privacy</h2>
-      <p>Your files stay on this PC. The app only goes online to download a video you ask for and to update the downloader.</p>
+      <p>Your files stay on this PC. The app only goes online to download a video you ask for, to update the downloader and to get the AI model of a tool that says it needs one.</p>
 
       <h2>License</h2>
       <p>Open Tool Shed {version}. Free to use, also at work. It may not be sold, and improvements have to be shared. It comes as is, without any warranty.</p>

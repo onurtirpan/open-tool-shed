@@ -351,7 +351,7 @@ fn to_webp(ctx: &Ctx, picture: &Picture, quality: u8) -> Result<Vec<u8>> {
 }
 
 /// JPG and BMP have no transparency. White looks right on almost everything.
-fn on_white(image: &DynamicImage) -> DynamicImage {
+pub fn on_white(image: &DynamicImage) -> DynamicImage {
     if !image.color().has_alpha() {
         return DynamicImage::ImageRgb8(image.to_rgb8());
     }
@@ -361,7 +361,7 @@ fn on_white(image: &DynamicImage) -> DynamicImage {
 }
 
 /// Edited pictures keep their format if it is one we can write.
-fn same_format(path: &Path) -> &'static str {
+pub fn same_format(path: &Path) -> &'static str {
     match extension(path).as_str() {
         "png" | "gif" => "png",
         "webp" => "webp",
@@ -386,7 +386,7 @@ fn is_animated(path: &Path) -> bool {
 }
 
 /// Opens, changes and saves a picture in its own format.
-fn edit(ctx: &Ctx, label: &str, change: impl Fn(&DynamicImage) -> Result<DynamicImage>) -> Result<Outcome> {
+pub fn edit(ctx: &Ctx, label: &str, mut change: impl FnMut(&DynamicImage) -> Result<DynamicImage>) -> Result<Outcome> {
     let animated = is_animated(ctx.input());
     let mut picture = open(ctx, ctx.input())?;
     picture.image = change(&picture.image)?;
@@ -508,7 +508,7 @@ fn resize(ctx: &Ctx) -> Result<Outcome> {
 
 /// Resizes without dark edges around transparent parts: invisible pixels have a color too, and it
 /// must not mix with the visible ones.
-fn scale(image: &DynamicImage, width: u32, height: u32) -> DynamicImage {
+pub fn scale(image: &DynamicImage, width: u32, height: u32) -> DynamicImage {
     if !image.color().has_alpha() {
         return image.resize_exact(width, height, Resample::Lanczos3);
     }

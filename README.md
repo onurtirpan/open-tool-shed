@@ -52,7 +52,7 @@ Uninstalling the app takes the skill and the MCP server out of Claude Code and C
 - **Originals are never changed or replaced.** Results get their own name. If that name is taken, a number is added.
 - **No half-finished files.** A result only gets its real name when it is complete. Cancelling, crashes and power cuts leave nothing behind.
 - **One bad file can't take the app down.** Every job runs in its own process.
-- **It stays offline**, except when you download a video or update the downloader.
+- **It stays offline**, except when you download a video, update the downloader or first use a tool that says it needs an AI model. Your files are never sent anywhere.
 - **You can check it.** Each bundled program is pinned by checksum in `engines.lock.json`, and Settings shows whether the installed files are intact.
 
 Still, keep backups. The software comes without any warranty.

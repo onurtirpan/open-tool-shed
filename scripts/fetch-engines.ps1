@@ -48,8 +48,9 @@ foreach ($engine in $lock.engines) {
         if ($LASTEXITCODE -ne 0) { throw "Could not unpack $file" }
         New-Item -ItemType File -Force (Join-Path $unpacked '.done') | Out-Null
     }
-    # Archives either have one top folder or start at bin/.
-    $base = if (Test-Path (Join-Path $unpacked 'bin')) { $unpacked } else { (Get-ChildItem $unpacked -Directory)[0].FullName }
+    # Many archives put everything into one top folder.
+    $top = @(Get-ChildItem $unpacked -Directory)
+    $base = if ($top.Count -eq 1) { $top[0].FullName } else { $unpacked }
     foreach ($pattern in $engine.files) {
         $found = @(Get-ChildItem (Join-Path $base $pattern))
         if (-not $found) { throw "$($engine.name): nothing matches $pattern" }

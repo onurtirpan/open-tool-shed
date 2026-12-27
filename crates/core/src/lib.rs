@@ -5,6 +5,7 @@
 //! - [`ctx`]: what a tool gets to work with
 //! - [`output`]: result files that never overwrite anything
 //! - [`engine`]: the bundled programs (FFmpeg, qpdf, yt-dlp, ...)
+//! - [`models`]: AI models that are downloaded on first use
 //! - [`worker`] and [`jobs`]: each job runs in its own process
 
 // `args!` always builds a Vec, also where an array would do.
@@ -15,6 +16,7 @@ pub mod engine;
 pub mod error;
 pub mod jobs;
 pub mod media;
+pub mod models;
 pub mod output;
 pub mod process;
 pub mod tool;

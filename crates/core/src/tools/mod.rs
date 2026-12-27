@@ -7,10 +7,12 @@ mod developer;
 mod download;
 mod image;
 mod pdf;
+mod smart;
+mod speech;
 mod video;
 
 pub fn all() -> impl Iterator<Item = &'static Tool> {
-    [video::TOOLS, audio::TOOLS, image::TOOLS, pdf::TOOLS, download::TOOLS, developer::TOOLS].into_iter().flatten()
+    [video::TOOLS, audio::TOOLS, speech::TOOLS, image::TOOLS, smart::TOOLS, pdf::TOOLS, download::TOOLS, developer::TOOLS].into_iter().flatten()
 }
 
 pub fn find(id: &str) -> Option<&'static Tool> {
@@ -20,6 +22,12 @@ pub fn find(id: &str) -> Option<&'static Tool> {
 /// The extension of a path in lower case, without the dot.
 fn extension(path: &std::path::Path) -> String {
     path.extension().unwrap_or_default().to_string_lossy().to_lowercase()
+}
+
+/// How many threads AI models get. More than the real cores only slows them down.
+fn threads() -> usize {
+    let all = std::thread::available_parallelism().map_or(4, |n| n.get());
+    (all / 2).clamp(all.min(4), 8)
 }
 
 /// "4.2 MB"

@@ -4105,5 +4105,255 @@
     "files": [
       "pdfium/libcxxabi/LICENSE.TXT"
     ]
+  },
+  {
+    "engine": "whisper",
+    "name": "whisper.cpp and ggml",
+    "version": "1.9.6 (b5907)",
+    "license": "MIT",
+    "source": "https://github.com/ggml-org/whisper.cpp/tree/b5907",
+    "files": [
+      "whisper/whisper.cpp/LICENSE"
+    ]
+  },
+  {
+    "engine": "whisper",
+    "name": "miniaudio",
+    "version": "0.11.24",
+    "license": "Unlicense OR MIT-0",
+    "source": "https://github.com/mackron/miniaudio/tree/0.11.24",
+    "files": [
+      "whisper/miniaudio/LICENSE"
+    ]
+  },
+  {
+    "engine": "whisper",
+    "name": "stb_vorbis",
+    "version": "1.22",
+    "license": "MIT OR Unlicense",
+    "source": "https://github.com/nothings/stb/blob/master/stb_vorbis.c",
+    "files": [
+      "whisper/stb_vorbis/LICENSE"
+    ]
+  },
+  {
+    "engine": "whisper",
+    "name": "llamafile (tinyBLAS)",
+    "version": "in whisper.cpp b5907",
+    "license": "MIT",
+    "source": "https://github.com/ggml-org/whisper.cpp/tree/b5907/ggml/src/ggml-cpu/llamafile",
+    "files": [
+      "whisper/llamafile/LICENSE"
+    ]
+  },
+  {
+    "engine": "whisper",
+    "name": "Whisper speech models by OpenAI, converted for whisper.cpp (downloaded on first use)",
+    "version": "base, small and large-v3-turbo",
+    "license": "MIT",
+    "source": "https://huggingface.co/ggerganov/whisper.cpp/tree/5359861c739e955e79d9a303bcbc70fb988958b1",
+    "files": [
+      "whisper/openai-whisper/LICENSE"
+    ]
+  },
+  {
+    "engine": "openmp",
+    "name": "Microsoft OpenMP runtime (vcomp140)",
+    "version": "14.52.37029.0",
+    "license": "LicenseRef-Microsoft-Visual-C++-Runtime",
+    "source": "https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist",
+    "files": [],
+    "missing": "Microsoft proprietary terms, no text shipped: https://visualstudio.microsoft.com/license-terms/vs2022-cruntime/ and https://learn.microsoft.com/cpp/windows/redistributing-visual-cpp-files"
+  },
+  {
+    "engine": "silero-vad",
+    "name": "Silero VAD, converted for whisper.cpp",
+    "version": "6.2.0",
+    "license": "MIT",
+    "source": "https://huggingface.co/ggml-org/whisper-vad/tree/9ffd54a1e1ee413ddf265af9913beaf518d1639b",
+    "files": [
+      "silero-vad/silero-vad/LICENSE"
+    ]
+  },
+  {
+    "engine": "onnxruntime",
+    "name": "ONNX Runtime",
+    "version": "1.28.3",
+    "license": "MIT",
+    "source": "https://github.com/microsoft/onnxruntime/tree/v1.28.3",
+    "files": [
+      "onnxruntime/onnxruntime/LICENSE",
+      "onnxruntime/onnxruntime/ThirdPartyNotices.txt"
+    ]
+  },
+  {
+    "engine": "onnxruntime",
+    "name": "Abseil",
+    "version": "20250814.0",
+    "license": "Apache-2.0",
+    "source": "https://github.com/abseil/abseil-cpp/tree/20250814.0",
+    "files": [
+      "onnxruntime/onnxruntime/ThirdPartyNotices.txt"
+    ]
+  },
+  {
+    "engine": "onnxruntime",
+    "name": "Boost.Mp11",
+    "version": "1.82.0",
+    "license": "BSL-1.0",
+    "source": "https://github.com/boostorg/mp11/tree/boost-1.82.0",
+    "files": [
+      "onnxruntime/onnxruntime/ThirdPartyNotices.txt"
+    ]
+  },
+  {
+    "engine": "onnxruntime",
+    "name": "cpuinfo",
+    "version": "4628dc060ce4e82345dc166bbac875609db4ff69",
+    "license": "BSD-2-Clause",
+    "source": "https://github.com/pytorch/cpuinfo/tree/4628dc060ce4e82345dc166bbac875609db4ff69",
+    "files": [
+      "onnxruntime/onnxruntime/ThirdPartyNotices.txt"
+    ]
+  },
+  {
+    "engine": "onnxruntime",
+    "name": "date",
+    "version": "3.0.1",
+    "license": "MIT",
+    "source": "https://github.com/HowardHinnant/date/tree/v3.0.1",
+    "files": [
+      "onnxruntime/onnxruntime/ThirdPartyNotices.txt"
+    ]
+  },
+  {
+    "engine": "onnxruntime",
+    "name": "Eigen",
+    "version": "1d8b82b0740839c0de7f1242a3585e3390ff5f33",
+    "license": "MPL-2.0",
+    "source": "https://github.com/eigen-mirror/eigen/tree/1d8b82b0740839c0de7f1242a3585e3390ff5f33",
+    "files": [
+      "onnxruntime/onnxruntime/ThirdPartyNotices.txt"
+    ]
+  },
+  {
+    "engine": "onnxruntime",
+    "name": "FlatBuffers",
+    "version": "23.5.26",
+    "license": "Apache-2.0",
+    "source": "https://github.com/google/flatbuffers/tree/v23.5.26",
+    "files": [
+      "onnxruntime/onnxruntime/ThirdPartyNotices.txt"
+    ]
+  },
+  {
+    "engine": "onnxruntime",
+    "name": "Guidelines Support Library",
+    "version": "4.2.1",
+    "license": "MIT",
+    "source": "https://github.com/microsoft/GSL/tree/v4.2.1",
+    "files": [
+      "onnxruntime/onnxruntime/ThirdPartyNotices.txt"
+    ]
+  },
+  {
+    "engine": "onnxruntime",
+    "name": "JSON for Modern C++",
+    "version": "3.11.3",
+    "license": "MIT",
+    "source": "https://github.com/nlohmann/json/tree/v3.11.3",
+    "files": [
+      "onnxruntime/onnxruntime/ThirdPartyNotices.txt"
+    ]
+  },
+  {
+    "engine": "onnxruntime",
+    "name": "KleidiAI (ARM only)",
+    "version": "1.20.0",
+    "license": "Apache-2.0 AND BSD-3-Clause",
+    "source": "https://github.com/ARM-software/kleidiai/tree/v1.20.0",
+    "files": [
+      "onnxruntime/onnxruntime/ThirdPartyNotices.txt"
+    ]
+  },
+  {
+    "engine": "onnxruntime",
+    "name": "ONNX",
+    "version": "1.22.0",
+    "license": "Apache-2.0",
+    "source": "https://github.com/onnx/onnx/tree/v1.22.0",
+    "files": [
+      "onnxruntime/onnxruntime/ThirdPartyNotices.txt"
+    ]
+  },
+  {
+    "engine": "onnxruntime",
+    "name": "Protocol Buffers",
+    "version": "21.12",
+    "license": "BSD-3-Clause",
+    "source": "https://github.com/protocolbuffers/protobuf/tree/v21.12",
+    "files": [
+      "onnxruntime/onnxruntime/ThirdPartyNotices.txt"
+    ]
+  },
+  {
+    "engine": "onnxruntime",
+    "name": "RE2",
+    "version": "2024-07-02",
+    "license": "BSD-3-Clause",
+    "source": "https://github.com/google/re2/tree/2024-07-02",
+    "files": [
+      "onnxruntime/onnxruntime/ThirdPartyNotices.txt"
+    ]
+  },
+  {
+    "engine": "onnxruntime",
+    "name": "SafeInt",
+    "version": "3.0.28",
+    "license": "MIT",
+    "source": "https://github.com/dcleblanc/SafeInt/tree/3.0.28",
+    "files": [
+      "onnxruntime/onnxruntime/ThirdPartyNotices.txt"
+    ]
+  },
+  {
+    "engine": "onnxruntime",
+    "name": "Windows Implementation Libraries",
+    "version": "1.0.250325.1",
+    "license": "MIT",
+    "source": "https://github.com/microsoft/wil/tree/v1.0.250325.1",
+    "files": [
+      "onnxruntime/onnxruntime/ThirdPartyNotices.txt"
+    ]
+  },
+  {
+    "engine": "onnxruntime",
+    "name": "BiRefNet lite, model for Remove background (downloaded on first use)",
+    "version": "ZhengPeng7/BiRefNet_lite, converted to ONNX",
+    "license": "MIT",
+    "source": "https://huggingface.co/ipsilondev/birefnet-lite-onnx/tree/e6406f47d3833a4c613b754a7ed7ede358860ab0",
+    "files": [
+      "onnxruntime/birefnet/LICENSE"
+    ]
+  },
+  {
+    "engine": "yunet",
+    "name": "YuNet",
+    "version": "2026may",
+    "license": "MIT",
+    "source": "https://github.com/opencv/opencv_zoo/tree/48b10fa505aeb51fbd127fc60a5c660040e823b7/models/face_detection_yunet",
+    "files": [
+      "yunet/yunet/LICENSE"
+    ]
+  },
+  {
+    "engine": "real-esrgan",
+    "name": "Real-ESRGAN, model realesr-general-x4v3, converted to ONNX",
+    "version": "0.2.5.0",
+    "license": "BSD-3-Clause",
+    "source": "https://github.com/xinntao/Real-ESRGAN/tree/v0.2.5.0",
+    "files": [
+      "real-esrgan/real-esrgan/LICENSE"
+    ]
   }
 ]

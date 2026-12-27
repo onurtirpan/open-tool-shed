@@ -148,9 +148,9 @@ const lines = [
   "",
   "Open Tool Shed is delivered together with the programs and libraries below. Each stays under its own license. The numbers in brackets point to the full license texts at the end.",
   "",
-  "## Programs",
+  "## Programs and models",
   "",
-  "These are separate programs. Open Tool Shed starts them and reads their output. They are unmodified copies of the builds their projects or packagers publish. See SOURCE-CODE.md for how to get their source code.",
+  "These are separate programs, libraries and AI models. Open Tool Shed starts or loads them. They are unmodified copies of the builds their projects or packagers publish. The models marked \"downloaded on first use\" are not in the installer. See SOURCE-CODE.md for how to get their source code.",
   "",
 ];
 for (const engine of json("engines.lock.json").engines) {
