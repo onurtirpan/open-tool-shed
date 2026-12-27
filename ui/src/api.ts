@@ -83,6 +83,8 @@ export const api = {
   setMenu: (wanted: boolean) => invoke<void>("set_menu", { wanted }),
   openedFiles: () => invoke<string[]>("opened_files"),
   assistantsAsked: () => invoke<void>("assistants_asked"),
+  donationWays: () => invoke<string[]>("donation_ways"),
+  donate: (way: string) => invoke<void>("donate", { way }),
   quit: () => invoke<void>("quit"),
 };
 

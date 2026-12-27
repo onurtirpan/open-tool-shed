@@ -61,6 +61,8 @@ fn main() {
             commands::set_menu,
             commands::opened_files,
             commands::assistants_asked,
+            commands::donation_ways,
+            commands::donate,
             commands::quit,
         ])
         .setup(|app| {

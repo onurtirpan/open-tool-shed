@@ -1,9 +1,10 @@
 import { listen } from "@tauri-apps/api/event";
 import { getCurrentWebview } from "@tauri-apps/api/webview";
-import { ListChecks, Search, Settings as Gear } from "lucide-react";
+import { Heart, ListChecks, Search, Settings as Gear } from "lucide-react";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { accepts, api, failure, fileName, isFinished, reasonAgainst, type Category, type Hit, type Job, type Limit, type Tool } from "./api";
 import { saveLook, saveUsed, savedLook } from "./goals";
+import { Donate } from "./Donate";
 import { Home } from "./Home";
 import { Jobs } from "./Jobs";
 import { Settings } from "./Settings";
@@ -35,6 +36,7 @@ export function App() {
   const [dragging, setDragging] = useState(false);
   const [closing, setClosing] = useState(false);
   const [welcome, setWelcome] = useState(false);
+  const [donating, setDonating] = useState(false);
   const [problem, setProblem] = useState("");
   const searchBox = useRef<HTMLInputElement>(null);
 
@@ -169,14 +171,14 @@ export function App() {
       if (event.ctrlKey && event.key.toLowerCase() === "k") {
         event.preventDefault();
         searchBox.current?.select();
-      } else if (event.key === "Escape" && !closing && !welcome) {
+      } else if (event.key === "Escape" && !closing && !welcome && !donating) {
         setSearch("");
         go({ name: "board" });
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [go, closing, welcome]);
+  }, [go, closing, welcome, donating]);
 
   const running = jobs.filter((job) => !isFinished(job)).length;
   const searching = search.trim() !== "";
@@ -219,6 +221,9 @@ export function App() {
         <NavItem active={page.name === "settings"} onClick={() => (setSearch(""), go({ name: "settings" }))}>
           <Gear size={16} aria-hidden /> Settings
         </NavItem>
+        <NavItem active={false} onClick={() => setDonating(true)}>
+          <Heart size={16} className="heart" aria-hidden /> Donate
+        </NavItem>
       </nav>
 
       <main className={onWall ? "wall" : "bench"}>
@@ -256,6 +261,8 @@ export function App() {
       </main>
 
       {dragging && <div className="drop-hint">{tool ? `Drop to use with ${tool.name}` : "Drop to see what you can do with it"}</div>}
+
+      {donating && !closing && <Donate onClose={() => setDonating(false)} />}
 
       {welcome && !closing && <Welcome onClose={() => setWelcome(false)} />}
 

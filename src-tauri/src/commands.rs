@@ -171,6 +171,21 @@ pub fn open_third_party_licenses(shed: State<Shed>) -> Result<()> {
     Ok(())
 }
 
+/// Ways to donate: the text of the button and where it leads. Also in README.md and .github/FUNDING.yml.
+const DONATIONS: &[(&str, &str)] = &[("GitHub Sponsors", "https://github.com/sponsors/onurtirpan")];
+
+#[tauri::command]
+pub fn donation_ways() -> Vec<&'static str> {
+    DONATIONS.iter().map(|(name, _)| *name).collect()
+}
+
+/// Takes a name and not an address, so the interface can't open any other page.
+#[tauri::command]
+pub fn donate(way: &str) -> Result<()> {
+    let (_, page) = DONATIONS.iter().find(|(name, _)| *name == way).ok_or_else(|| Error::new("Unknown way to donate."))?;
+    explorer(&format!("\"{page}\""))
+}
+
 #[tauri::command]
 pub fn quit(app: AppHandle) {
     app.exit(0);

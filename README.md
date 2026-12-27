@@ -2,6 +2,8 @@
 
 79 file tools for Windows in one app: video, audio, images, PDF, downloads and developer helpers. Everything runs on your PC. No account, no ads, no tracking, no price.
 
+**[Download](https://github.com/onurtirpan/open-tool-shed/releases/latest)** · **[Donate](https://github.com/sponsors/onurtirpan)** if it saves you time. Every tool stays free either way.
+
 ## Pick your own view
 
 Switch at the top right. The app remembers your choice.
@@ -85,6 +87,12 @@ Still, keep backups. The software comes without any warranty.
 The source code is open to everyone. Because selling is not allowed, this is not an "open source" license as the Open Source Initiative defines the term; the exact word is *source-available*.
 
 The programs and libraries inside keep their own licenses, listed in [THIRD-PARTY.md](licenses/THIRD-PARTY.md). [SOURCE-CODE.md](licenses/SOURCE-CODE.md) says where to get their source code.
+
+## Support the project
+
+Open Tool Shed is free and has no ads. If you want to give something back, you can do it once or monthly, with any amount: https://github.com/sponsors/onurtirpan
+
+Donations are voluntary. They never unlock a tool or an update.
 
 ## Build it yourself
 
