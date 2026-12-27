@@ -2,8 +2,6 @@
 
 79 file tools for Windows in one app: video, audio, images, PDF, downloads and developer helpers. Everything runs on your PC. No account, no ads, no tracking, no price.
 
-![The start screen: drop a file, or pick a tool](docs/start.png)
-
 ## Pick your own view
 
 Switch at the top right. The app remembers your choice.
