@@ -16,7 +16,7 @@ The search understands what you mean: "youtube" finds the video downloader, "mak
 
 ## Your language
 
-English, 中文, हिन्दी, Español, العربية, Français, Português, Русский, Deutsch, 日本語 and Türkçe. Switch with the button next to Settings. The search knows your language too. The translations were made with AI, so tell us if something sounds wrong.
+English, 中文, हिन्दी, Español, العربية, Français, Português, Русский, Deutsch, 日本語 and Türkçe. Switch with the button next to Settings (from the version after 0.1.1 on). The search knows your language too. The translations were made with AI, so tell us if something sounds wrong.
 
 ## The tools
 
