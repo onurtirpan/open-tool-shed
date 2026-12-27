@@ -44,7 +44,7 @@ const NEEDS: &[Need] = &[
     Need { tool: "transcribe", choice: Some(("quality", "small")), uses_gb: 1.2, memory_gb: 3.5, model: Some(&speech::SMALL), ..NOTHING },
     Need { tool: "transcribe", choice: Some(("quality", "turbo")), uses_gb: 1.5, memory_gb: 5.5, threads: 4, model: Some(&speech::TURBO), ..NOTHING },
     Need { tool: "remove-background", uses_gb: 1.6, memory_gb: 5.5, model: Some(&smart::CUT_OUT), ..NOTHING },
-    Need { tool: "enlarge-images", uses_gb: 0.5, memory_gb: 2.5, threads: 4, ..NOTHING },
+    Need { tool: "enlarge-images", uses_gb: 0.5, memory_gb: 2.5, ..NOTHING },
     Need { tool: "compress-video", choice: Some(("engine", "gpu")), graphics_card: true, ..NOTHING },
 ];
 
@@ -203,7 +203,7 @@ mod tests {
         let small = blocked(Machine { memory_gb: 3.9, ..NORMAL }, None);
         assert_eq!(small, [("transcribe", Some("turbo")), ("remove-background", None)]);
         let slow = blocked(Machine { threads: 2, ..NORMAL }, None);
-        assert_eq!(slow, [("transcribe", Some("turbo")), ("enlarge-images", None)]);
+        assert_eq!(slow, [("transcribe", Some("turbo"))]);
         assert_eq!(blocked(Machine { arm: true, ..NORMAL }, None), [("transcribe", None)]);
         assert!(blocked(Machine { arm: true, windows_build: 26_100, ..NORMAL }, None).is_empty());
         assert_eq!(blocked(NORMAL, Some(100_000_000)), [("transcribe", Some("small")), ("transcribe", Some("turbo"))]);
