@@ -1,5 +1,7 @@
 //! Finds tools the way people ask for them: "youtube", "make a photo smaller", "compres vidoe".
 
+use std::collections::HashMap;
+
 use serde::Serialize;
 
 use crate::tool::Tool;
@@ -105,8 +107,12 @@ pub struct Hit {
     pub likely: bool,
 }
 
-/// The best tools for these words, best first. No words, no tools.
-pub fn search(query: &str) -> Vec<Hit> {
+/// Name, description and likely words of tools in the language of the interface, by id.
+pub type Names = HashMap<String, [String; 3]>;
+
+/// The best tools for these words, best first. No words, no tools. English always works, other
+/// languages need their `names`.
+pub fn search(query: &str, names: &Names) -> Vec<Hit> {
     let lower = query.to_lowercase();
     // A pasted address says "link", its letters don't say anything.
     let is_link = |part: &str| part.contains("://") || part.starts_with("www.");
@@ -124,7 +130,7 @@ pub fn search(query: &str) -> Vec<Hit> {
     let rate = |forgiving: bool| -> Vec<(usize, u32, bool, &'static str)> {
         tools::all()
             .filter_map(|tool| {
-                let texts = Texts::of(tool);
+                let texts = Texts::of(tool, names.get(tool.id));
                 let points: Vec<_> = telling.iter().map(|word| texts.points(word, forgiving)).collect();
                 let found = points.iter().filter(|(points, _)| *points > 0).count();
                 // "Text tools": the filler word still tells it apart from the other tools for text.
@@ -154,10 +160,15 @@ struct Texts {
 }
 
 impl Texts {
-    fn of(tool: &Tool) -> Self {
+    fn of(tool: &Tool, local: Option<&[String; 3]>) -> Self {
+        let [name, about, words] = local.map_or([""; 3], |texts| texts.each_ref().map(String::as_str));
         let stems = |text: &str| split(&text.to_lowercase()).map(stem).collect();
         let likely = LIKELY.iter().find(|(id, _)| *id == tool.id).map_or("", |(_, words)| words);
-        Self { name: stems(&format!("{} {} {:?}", tool.name, tool.id, tool.category)), likely: stems(likely), about: stems(tool.about) }
+        Self {
+            name: stems(&format!("{name} {} {} {:?}", tool.name, tool.id, tool.category)),
+            likely: stems(&format!("{words} {likely}")),
+            about: stems(&format!("{about} {}", tool.about)),
+        }
     }
 
     /// How well a word fits, and whether it is really written in the name or description.
@@ -187,7 +198,8 @@ impl Texts {
 }
 
 fn split(text: &str) -> impl Iterator<Item = &str> {
-    text.split(|c: char| !c.is_alphanumeric()).filter(|word| !word.is_empty())
+    // Two signs of Hindi are not letters, but part of the word.
+    text.split(|c: char| !c.is_alphanumeric() && !matches!(c, '\u{93c}' | '\u{94d}')).filter(|word| !word.is_empty())
 }
 
 /// "cropping", "cropped" and "crop" are the same word here. The result is not always a real word.
@@ -223,6 +235,10 @@ fn is_typo(word: &str, known: &str) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn search(query: &str) -> Vec<Hit> {
+        super::search(query, &Names::new())
+    }
 
     fn first(query: &str) -> &'static str {
         search(query).first().map_or("nothing", |hit| hit.tool)
@@ -294,5 +310,41 @@ mod tests {
         // Literal finds come first.
         let hits = search("mp3");
         assert!(hits.is_sorted_by_key(|hit| hit.likely), "{hits:?}");
+    }
+
+    #[test]
+    fn knows_the_language_of_the_interface() {
+        let names = Names::from([
+            ("compress-video".into(), ["videoyu sikistir", "bir videoyu cok daha kucuk yap", "kucult boyut whatsapp"].map(String::from)),
+            ("compress-pdf".into(), ["pdf sikistir", "bir pdf yi kucult", "boyut azalt"].map(String::from)),
+            ("trim-video".into(), [" 剪  辑  视  频 ", "", " 剪  短 "].map(String::from)),
+        ]);
+        assert_eq!(super::search("videoyu kucult", &names)[0].tool, "compress-video");
+        assert_eq!(super::search("pdf boyut", &names)[0].tool, "compress-pdf");
+        assert_eq!(super::search(" 视  频  剪 ", &names)[0].tool, "trim-video");
+        // English still works.
+        assert_eq!(super::search("youtube", &names)[0].tool, "download-video");
+    }
+
+    #[test]
+    fn every_translated_tool_is_found_by_its_name() {
+        // Like `simplify` in ui/src/language.ts: Chinese and Japanese are searched letter by letter.
+        let simplify = |text: &str| -> String {
+            text.to_lowercase().chars().flat_map(|c| if ('\u{3040}'..='\u{9fff}').contains(&c) { vec![' ', c, ' '] } else { vec![c] }).collect()
+        };
+        let folder = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../ui/src/lang");
+        for file in std::fs::read_dir(folder).unwrap() {
+            let path = file.unwrap().path();
+            let language: serde_json::Value = serde_json::from_slice(&std::fs::read(&path).unwrap()).unwrap();
+            let text = |english: &str| simplify(language["texts"][english].as_str().unwrap_or(english));
+            let names: Names = tools::all()
+                .map(|tool| (tool.id.into(), [text(tool.name), text(tool.about), simplify(language["words"][tool.id].as_str().unwrap())]))
+                .collect();
+            for tool in tools::all() {
+                let hits = super::search(&names[tool.id][0], &names);
+                assert!(hits.iter().take(3).any(|hit| hit.tool == tool.id), "{}: {}: {hits:?}", path.display(), names[tool.id][0]);
+            }
+            assert_eq!(super::search("youtube", &names)[0].tool, "download-video", "{}", path.display());
+        }
     }
 }

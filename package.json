@@ -11,7 +11,8 @@
     "engines": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/fetch-engines.ps1",
     "notices": "node scripts/build-licenses.mjs",
     "installer": "tauri build",
-    "check": "tsc -p ui && cargo fmt --check && cargo clippy --workspace --all-targets && cargo test --workspace"
+    "languages": "node scripts/languages.mjs",
+    "check": "tsc -p ui && node scripts/languages.mjs && cargo fmt --check && cargo clippy --workspace --all-targets && cargo test --workspace"
   },
   "dependencies": {
     "@tauri-apps/api": "2.13.0",

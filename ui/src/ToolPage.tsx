@@ -4,6 +4,7 @@ import { useState } from "react";
 import { api, failure, fileName, type Field, type Limit, type Tool, type Value, type Values } from "./api";
 import { FieldInput } from "./FieldInput";
 import { ToolIcon } from "./icons";
+import { t } from "./language";
 
 type Props = {
   tool: Tool;
@@ -43,7 +44,7 @@ export function ToolPage({ tool, limits, link, files, setFiles, addFiles, onStar
   };
 
   const browse = async () => {
-    const filters = takesFiles && input.extensions.length > 0 ? [{ name: "Files for this tool", extensions: input.extensions }] : [];
+    const filters = takesFiles && input.extensions.length > 0 ? [{ name: t("Files for this tool"), extensions: input.extensions }] : [];
     const chosen = await open({ multiple: true, filters });
     if (chosen) addFiles(chosen);
   };
@@ -75,8 +76,8 @@ export function ToolPage({ tool, limits, link, files, setFiles, addFiles, onStar
       <header className="title">
         <ToolIcon tool={tool} size={34} />
         <div>
-          <h1>{tool.name}</h1>
-          <p>{tool.about}</p>
+          <h1>{t(tool.name)}</h1>
+          <p>{t(tool.about)}</p>
         </div>
       </header>
 
@@ -84,32 +85,32 @@ export function ToolPage({ tool, limits, link, files, setFiles, addFiles, onStar
         <ol className={input.kind === "allFiles" ? "files numbered" : "files"}>
           {files.map((file, i) => (
             <li key={file}>
-              <span title={file}>{fileName(file)}</span>
+              <span title={file} dir="auto">{fileName(file)}</span>
               {input.kind === "allFiles" && (
                 <>
-                  <IconButton label={`Move ${fileName(file)} up`} disabled={i === 0} onClick={() => move(i, i - 1)} icon={<ArrowUp size={16} />} />
+                  <IconButton label={t("Move {file} up", { file: fileName(file) })} disabled={i === 0} onClick={() => move(i, i - 1)} icon={<ArrowUp size={16} />} />
                   <IconButton
-                    label={`Move ${fileName(file)} down`}
+                    label={t("Move {file} down", { file: fileName(file) })}
                     disabled={i === files.length - 1}
                     onClick={() => move(i, i + 1)}
                     icon={<ArrowDown size={16} />}
                   />
                 </>
               )}
-              <IconButton label={`Take ${fileName(file)} off the list`} onClick={() => setFiles(files.filter((f) => f !== file))} icon={<X size={16} />} />
+              <IconButton label={t("Take {file} off the list", { file: fileName(file) })} onClick={() => setFiles(files.filter((f) => f !== file))} icon={<X size={16} />} />
             </li>
           ))}
         </ol>
       )}
       {takesFiles && (
         <button type="button" className={files.length > 0 ? "add" : "add empty"} onClick={() => void browse()}>
-          <Plus size={18} aria-hidden /> {files.length > 0 ? "Add more files" : "Choose files, or drop them here"}
+          <Plus size={18} aria-hidden /> {files.length > 0 ? t("Add more files") : t("Choose files, or drop them here")}
         </button>
       )}
       {input.kind === "text" && (
         <label className="field wide">
-          <span>{input.label}</span>
-          <textarea value={text} rows={tool.category === "download" ? 1 : 8} spellCheck={false} autoFocus onChange={(e) => setText(e.target.value)} />
+          <span>{t(input.label)}</span>
+          <textarea value={text} rows={tool.category === "download" ? 1 : 8} spellCheck={false} dir="auto" autoFocus onChange={(e) => setText(e.target.value)} />
         </label>
       )}
 
@@ -126,11 +127,11 @@ export function ToolPage({ tool, limits, link, files, setFiles, addFiles, onStar
 
       {problem && (
         <p className="problem" role="alert">
-          {problem}
+          {t(problem)}
         </p>
       )}
       <button className="primary" disabled={!ready}>
-        {tool.name}
+        {t(tool.name)}
       </button>
     </form>
   );

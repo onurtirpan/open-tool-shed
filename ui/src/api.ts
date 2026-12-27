@@ -61,7 +61,7 @@ export type Engine = { name: string; version: string; license: string; source: s
 
 export const api = {
   tools: () => invoke<Tool[]>("tools"),
-  search: (query: string) => invoke<Hit[]>("search", { query }),
+  search: (query: string, names: Record<string, string[]>) => invoke<Hit[]>("search", { query, names }),
   limits: (graphics: boolean) => invoke<Limit[]>("limits", { graphics }),
   addJob: (tool: string, inputs: string[], text: string, values: Values) =>
     invoke<Job[]>("add_job", { request: { tool, inputs, text, values } }),

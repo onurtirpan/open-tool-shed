@@ -7,6 +7,7 @@
   --ink: light-dark(#15241c, #e5efe9);
   --soft: light-dark(#4c6156, #9fb5a9);
   --line: light-dark(#bccbc2, #3a4e44);
+  --edge: 4px;
   --paint: #1c4a39;
   --on-paint: #e9f3ee;
   --tape: #f5b700;
@@ -14,6 +15,10 @@
   --bad: light-dark(#a3231f, #ff9d94);
   --sign: Bahnschrift, "Segoe UI Variable Display", "Segoe UI", sans-serif;
   font: 15px/1.45 "Segoe UI Variable Text", "Segoe UI", sans-serif;
+}
+
+[dir="rtl"] {
+  --edge: -4px;
 }
 
 * {
@@ -137,7 +142,7 @@ small {
 .side button {
   border-color: transparent;
   background: none;
-  text-align: left;
+  text-align: start;
 }
 
 .brand {
@@ -184,7 +189,38 @@ small {
 
 .nav[aria-current] {
   background: #ffffff1f;
-  box-shadow: inset 4px 0 var(--tape);
+  box-shadow: inset var(--edge) 0 var(--tape);
+}
+
+.pair {
+  display: flex;
+}
+
+.pair .nav {
+  flex: 1;
+}
+
+.language {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  border-radius: 6px;
+}
+
+.language:hover {
+  background: #ffffff14;
+}
+
+.language:focus-within {
+  outline: 3px solid var(--tape);
+}
+
+/* Lies invisibly over the icon, so a click opens the list of Windows. */
+.language select {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
 }
 
 .heart {
@@ -204,7 +240,7 @@ small {
 }
 
 .count {
-  margin-left: auto;
+  margin-inline-start: auto;
   padding: 0 8px;
   border-radius: 9px;
   background: var(--tape);
@@ -247,7 +283,7 @@ main {
 
 .wall h1 {
   flex: none;
-  margin-right: auto;
+  margin-inline-end: auto;
   padding: 2px 8px;
   background: var(--wall);
 }
@@ -299,7 +335,7 @@ main {
   padding: 9px 12px;
   border-color: transparent;
   background: none;
-  text-align: left;
+  text-align: start;
 }
 
 .line svg {
@@ -328,7 +364,7 @@ main {
 }
 
 .line.active {
-  box-shadow: inset 4px 0 var(--tape);
+  box-shadow: inset var(--edge) 0 var(--tape);
 }
 
 .line:disabled {
@@ -364,7 +400,7 @@ main {
   padding: 3px 8px;
   border-color: transparent;
   background: none;
-  text-align: left;
+  text-align: start;
 }
 
 .index button:hover:enabled {
@@ -394,7 +430,7 @@ main {
   background: none;
   color: var(--soft);
   font: 600 clamp(15px, 1.7vw, 18px)/1.25 var(--sign);
-  text-align: left;
+  text-align: start;
 }
 
 .goal-list button:hover {
@@ -403,7 +439,7 @@ main {
 
 .goal-list [aria-current] {
   background: var(--wall);
-  box-shadow: inset 4px 0 var(--tape);
+  box-shadow: inset var(--edge) 0 var(--tape);
   color: var(--ink);
 }
 
@@ -483,7 +519,7 @@ main {
 .note {
   margin-bottom: 18px;
   padding: 10px 14px;
-  border-left: 4px solid var(--tape);
+  border-inline-start: 4px solid var(--tape);
   background: var(--panel);
 }
 
@@ -693,9 +729,10 @@ table {
 
 th,
 td {
-  padding: 6px 12px 6px 0;
+  padding: 6px 0;
+  padding-inline-end: 12px;
   border-bottom: 1px solid var(--line);
-  text-align: left;
+  text-align: start;
 }
 
 .bad {
@@ -770,7 +807,7 @@ code {
   flex: 1;
   min-width: 0;
   overflow: hidden;
-  text-align: left;
+  text-align: start;
   text-overflow: ellipsis;
   white-space: nowrap;
 }

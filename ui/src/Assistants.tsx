@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { api, failure, type Assistant, type Integrations } from "./api";
+import { t } from "./language";
 
 /** One row per assistant. Every tick takes effect right away, and taking it off undoes it. */
 export function Assistants() {
@@ -52,7 +53,7 @@ export function Assistants() {
     </label>
   );
 
-  if (!state) return <p className="soft">{problem || "Looking for assistants"}</p>;
+  if (!state) return <p className="soft">{problem ? t(problem) : t("Looking for assistants")}</p>;
   return (
     <div className="assistants">
       {state.assistants.map((assistant) => (
@@ -60,24 +61,24 @@ export function Assistants() {
           <strong>{assistant.name}</strong>
           {assistant.found || assistant.skill || assistant.mcp ? (
             <>
-              {box(assistant, "skill", "Skill")}
-              {box(assistant, "mcp", "MCP server")}
-              {busy === assistant.name && <span className="soft">Setting up</span>}
+              {box(assistant, "skill", t("Skill"))}
+              {box(assistant, "mcp", t("MCP server"))}
+              {busy === assistant.name && <span className="soft">{t("Setting up")}</span>}
             </>
           ) : (
-            <span className="soft">not found on this PC</span>
+            <span className="soft">{t("not found on this PC")}</span>
           )}
         </div>
       ))}
       <div className="row">
-        <strong>Any other</strong>
-        <span className="grow">Paste the instructions into it, and it adds the tools to itself.</span>
+        <strong>{t("Any other")}</strong>
+        <span className="grow">{t("Paste the instructions into it, and it adds the tools to itself.")}</span>
         <button type="button" onClick={() => void copyInstructions()}>
-          {copied ? "Copied" : "Copy instructions"}
+          {copied ? t("Copied") : t("Copy instructions")}
         </button>
       </div>
       <div className="row">
-        <strong>Terminal</strong>
+        <strong>{t("Terminal")}</strong>
         <label className="check">
           <input
             type="checkbox"
@@ -85,11 +86,11 @@ export function Assistants() {
             disabled={busy !== ""}
             onChange={(event) => void change("terminal", () => api.setTerminal(event.target.checked))}
           />
-          The command <code>ots</code> works everywhere
+          {t("The command “ots” works everywhere")}
         </label>
       </div>
       <div className="row">
-        <strong>Right-click</strong>
+        <strong>{t("Right-click")}</strong>
         <label className="check">
           <input
             type="checkbox"
@@ -97,13 +98,12 @@ export function Assistants() {
             disabled={busy !== ""}
             onChange={(event) => void change("menu", () => api.setMenu(event.target.checked))}
           />
-          Open Tool Shed in the menu of every file
+          {t("Open Tool Shed in the menu of every file")}
         </label>
       </div>
-      {problem && <p className="problem">{problem}</p>}
+      {problem && <p className="problem">{t(problem)}</p>}
       <p className="soft">
-        A skill teaches the assistant the <code>ots</code> command and is enough for most people. An MCP server gives it the tools directly. Start the
-        assistant again afterwards.
+        {t("A skill teaches the assistant the “ots” command and is enough for most people. An MCP server gives it the tools directly. Start the assistant again afterwards.")}
       </p>
     </div>
   );
@@ -117,14 +117,14 @@ export function Welcome({ onClose }: { onClose: () => void }) {
   };
   return (
     <dialog className="welcome" ref={(d) => void (d && !d.open && d.showModal())} onClose={close}>
-      <h2>Use the tools from your AI assistant too?</h2>
-      <p>Then you can say “make this video small enough for email” and it uses Open Tool Shed on your PC. Nothing is changed unless you tick it.</p>
+      <h2>{t("Use the tools from your AI assistant too?")}</h2>
+      <p>{t("Then you can say “make this video small enough for email” and it uses Open Tool Shed on your PC. Nothing is changed unless you tick it.")}</p>
       <Assistants />
       <div className="row">
         <button className="primary" autoFocus onClick={(event) => event.currentTarget.closest("dialog")?.close()}>
-          Done
+          {t("Done")}
         </button>
-        <span className="soft">You can change this in Settings.</span>
+        <span className="soft">{t("You can change this in Settings.")}</span>
       </div>
     </dialog>
   );

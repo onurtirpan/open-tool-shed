@@ -22,3 +22,5 @@ jobs:
       - run: cargo fmt --check
       - run: cargo clippy --workspace --all-targets --profile ci
       - run: cargo test --workspace --profile ci
+      - run: node scripts/languages.mjs
+        env: { OTS: target/ci/ots.exe }

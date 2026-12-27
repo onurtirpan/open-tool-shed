@@ -193,7 +193,7 @@ pub fn search(words: &str) -> Vec<&'static Tool> {
     if words.trim().is_empty() {
         return tools::all().collect();
     }
-    ots_core::search::search(words).into_iter().filter_map(|hit| tools::find(hit.tool)).collect()
+    ots_core::search::search(words, &Default::default()).into_iter().filter_map(|hit| tools::find(hit.tool)).collect()
 }
 
 fn list(args: &[&str]) -> Result<()> {

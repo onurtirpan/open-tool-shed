@@ -27,6 +27,14 @@ That is all. The interface, the `ots` command and the MCP server show it by them
 
 Try it without the app: `cargo run -p open-tool-shed --bin ots -- <tool id> <file> --option value`
 
+## Languages
+
+The app is written in English, and the English text is the key of every translation in `ui/src/lang/`. In the interface, write `t("Your text")`. Messages from Rust need nothing: they are found in the source code, with `{1}`, `{2}` for the parts that change.
+
+- `pnpm languages` lists what is missing or no longer used. Texts without a translation stay English.
+- To add a language: translate what `node scripts/languages.mjs --texts` prints into `ui/src/lang/<code>.json`, and add it to `LANGUAGES` in `ui/src/language.ts`. `words` are what people type in the search.
+- The `ots` command and the texts for AI assistants stay English.
+
 ## Rules for tools
 
 - Get result files from `ctx.output(...)` and finish with `commit()`. Never write to the input.

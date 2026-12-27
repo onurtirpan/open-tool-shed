@@ -5,6 +5,7 @@ import { fileName, reasonAgainst, type Category, type Limit, type Tool } from ".
 import { CATEGORIES } from "./App";
 import { byGoal, quickPicks, type Look } from "./goals";
 import { ToolIcon } from "./icons";
+import { mark, t } from "./language";
 import { ToolRow, ToolRows } from "./ToolRow";
 
 type Props = {
@@ -21,46 +22,48 @@ type Props = {
 };
 
 const LOOKS: [Look, string, typeof Plus][] = [
-  ["start", "Start", FolderOpen],
-  ["goals", "Goals", ListTodo],
-  ["wall", "Wall", Grid2x2],
+  ["start", mark("Start"), FolderOpen],
+  ["goals", mark("Goals"), ListTodo],
+  ["wall", mark("Wall"), Grid2x2],
 ];
 
 /** The home screen in three looks: begin with a file, with a goal, or with the tool. */
 export function Home(props: Props) {
   const { look, setLook, tools, files, category, onClearFiles } = props;
-  const what = files.length === 1 ? fileName(files[0]!) : `${files.length} files`;
+  const what = files.length === 1 ? fileName(files[0]!) : t("{n} files", { n: files.length });
   const name = CATEGORIES.find(([id]) => id === category)?.[1];
-  const title = look === "goals" ? "I want to" : files.length > 0 ? "What should happen with it?" : (name ?? (look === "start" ? "What do you want to work on?" : "All tools"));
+  const title = look === "goals" ? t("I want to") : files.length > 0 ? t("What should happen with it?") : name ? t(name) : look === "start" ? t("What do you want to work on?") : t("All tools");
   const View = { start: Start, goals: Goals, wall: Wall }[look];
   return (
     <div className="home">
       <header className="row">
         <h1>{title}</h1>
-        <div className="looks" role="group" aria-label="Look of this screen">
+        <div className="looks" role="group" aria-label={t("Look of this screen")}>
           {LOOKS.map(([id, label, Icon]) => (
             <button key={id} aria-pressed={look === id} onClick={() => setLook(id)}>
-              <Icon size={16} aria-hidden /> {label}
+              <Icon size={16} aria-hidden /> {t(label)}
             </button>
           ))}
         </div>
       </header>
       {files.length > 0 && (
         <div className="note row">
-          <span>{what}</span>
-          <button onClick={onClearFiles}>Cancel</button>
+          <bdi>{what}</bdi>
+          <button onClick={onClearFiles}>{t("Cancel")}</button>
         </div>
       )}
-      {files.length > 0 && tools.length === 0 ? <p>No tool can take these files together. Try them one kind at a time.</p> : <View {...props} />}
+      {files.length > 0 && tools.length === 0 ? <p>{t("No tool can take these files together. Try them one kind at a time.")}</p> : <View {...props} />}
     </div>
   );
 }
+
+const capital = (text: string) => text.charAt(0).toLocaleUpperCase(document.documentElement.lang) + text.slice(1);
 
 function Start({ tools, limits, files, category, onPick, onFiles }: Props) {
   if (files.length > 0 || category) {
     return byGoal(tools).map((goal) => (
       <section key={goal.name}>
-        <h2>{goal.name[0]!.toUpperCase() + goal.name.slice(1)}</h2>
+        <h2>{capital(t(goal.name))}</h2>
         <ToolRows tools={goal.tools} limits={limits} onPick={onPick} />
       </section>
     ));
@@ -74,27 +77,27 @@ function Start({ tools, limits, files, category, onPick, onFiles }: Props) {
       <button className="add empty" onClick={() => void browse()}>
         <Plus size={20} aria-hidden />
         <span>
-          Choose files, or drop them here
-          <small>You then see only the tools that fit. Have a link? Paste it into the search.</small>
+          {t("Choose files, or drop them here")}
+          <small>{t("You then see only the tools that fit. Have a link? Paste it into the search.")}</small>
         </span>
       </button>
       <section>
-        <h2>Quick picks</h2>
+        <h2>{t("Quick picks")}</h2>
         <ToolRows tools={quickPicks(tools)} limits={limits} onPick={onPick} />
       </section>
       <section>
-        <h2>All tools</h2>
+        <h2>{t("All tools")}</h2>
         <div className="index">
           {CATEGORIES.map(([id, name]) => (
             <div key={id}>
-              <h3>{name}</h3>
+              <h3>{t(name)}</h3>
               {tools
                 .filter((tool) => tool.category === id)
                 .map((tool) => {
                   const reason = reasonAgainst(tool, limits);
                   return (
-                    <button key={tool.id} title={reason ?? tool.about} disabled={!!reason} onClick={() => onPick(tool.id)}>
-                      {tool.name}
+                    <button key={tool.id} title={t(reason ?? tool.about)} disabled={!!reason} onClick={() => onPick(tool.id)}>
+                      {t(tool.name)}
                     </button>
                   );
                 })}
@@ -116,7 +119,7 @@ function Goals({ tools, limits, onPick }: Props) {
       <div className="goal-list">
         {goals.map((g) => (
           <button key={g.name} aria-current={g === goal ? "true" : undefined} onClick={() => setChosen(g.name)}>
-            {g.name}
+            {t(g.name)}
           </button>
         ))}
       </div>
@@ -136,15 +139,15 @@ function Wall({ tools, limits, category, onPick }: Props) {
     return (
       group.length > 0 && (
         <section key={id}>
-          {!category && <h2 className="sign">{name}</h2>}
+          {!category && <h2 className="sign">{t(name)}</h2>}
           <div className="tags">
             {group.map((tool) => {
               const reason = reasonAgainst(tool, limits);
               return (
-                <button key={tool.id} className="tag" title={reason ?? tool.about} disabled={!!reason} onClick={() => onPick(tool.id)}>
+                <button key={tool.id} className="tag" title={t(reason ?? tool.about)} disabled={!!reason} onClick={() => onPick(tool.id)}>
                   <ToolIcon tool={tool} size={26} />
-                  <span>{tool.name}</span>
-                  {reason && <small>{reason}</small>}
+                  <span>{t(tool.name)}</span>
+                  {reason && <small>{t(reason)}</small>}
                 </button>
               );
             })}

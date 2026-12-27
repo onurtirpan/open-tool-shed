@@ -1,6 +1,7 @@
 import { open } from "@tauri-apps/plugin-dialog";
 import { useId, useState } from "react";
 import { fileName, type Field, type Limit, type Value } from "./api";
+import { t } from "./language";
 
 type Props = { field: Field; limits: Limit[]; value: Value; onChange: (value: Value) => void };
 
@@ -11,20 +12,20 @@ export function FieldInput({ field, limits, value, onChange }: Props) {
       <div className="field">
         <label className="check">
           <input type="checkbox" checked={value === true} onChange={(e) => onChange(e.target.checked)} />
-          {field.label}
+          {t(field.label)}
         </label>
-        {field.help && <small>{field.help}</small>}
+        {field.help && <small>{t(field.help)}</small>}
       </div>
     );
   }
   return (
     <div className="field">
-      <label htmlFor={id}>{field.label}</label>
+      <label htmlFor={id}>{t(field.label)}</label>
       <Control id={id} field={field} limits={limits} value={value} onChange={onChange} />
-      {field.help && <small>{field.help}</small>}
+      {field.help && <small>{t(field.help)}</small>}
       {limits.map(({ choice, reason }) => (
         <small key={reason}>
-          Not on this PC: {field.type === "choice" && field.options.find(([key]) => key === choice?.[1])?.[1]}. {reason}
+          {t("Not on this PC: {option}.", { option: t((field.type === "choice" && field.options.find(([key]) => key === choice?.[1])?.[1]) || "") })} {t(reason)}
         </small>
       ))}
     </div>
@@ -38,7 +39,7 @@ function Control({ id, field, limits, value, onChange }: Props & { id: string })
         <select id={id} value={String(value)} onChange={(e) => onChange(e.target.value)}>
           {field.options.map(([key, label]) => (
             <option key={key} value={key} disabled={limits.some((limit) => limit.choice?.[1] === key)}>
-              {label}
+              {t(label)}
             </option>
           ))}
         </select>
@@ -51,7 +52,7 @@ function Control({ id, field, limits, value, onChange }: Props & { id: string })
       return <PasswordInput id={id} value={String(value)} onChange={onChange} />;
     case "text":
     case "time":
-      return <input id={id} value={String(value)} placeholder={field.placeholder} spellCheck={false} onChange={(e) => onChange(e.target.value)} />;
+      return <input id={id} value={String(value)} placeholder={t(field.placeholder)} dir="auto" spellCheck={false} onChange={(e) => onChange(e.target.value)} />;
     default:
       return null;
   }
@@ -75,24 +76,24 @@ function NumberInput({ id, field, value, onChange }: Omit<Props, "limits"> & { i
           if (!Number.isNaN(e.target.valueAsNumber)) onChange(e.target.valueAsNumber);
         }}
       />
-      {field.unit}
+      {t(field.unit)}
     </span>
   );
 }
 
 function FileInput({ id, extensions, value, onChange }: { id: string; extensions: string[]; value: string; onChange: (value: string) => void }) {
   const choose = async () => {
-    const file = await open({ filters: [{ name: "Files for this option", extensions }] });
+    const file = await open({ filters: [{ name: t("Files for this option"), extensions }] });
     if (file) onChange(file);
   };
   return (
     <span className="number">
       <button id={id} type="button" className="choose" title={value} onClick={() => void choose()}>
-        {value ? fileName(value) : "Choose a file"}
+        {value ? fileName(value) : t("Choose a file")}
       </button>
       {value && (
         <button type="button" onClick={() => onChange("")}>
-          Clear
+          {t("Clear")}
         </button>
       )}
     </span>
@@ -105,7 +106,7 @@ function PasswordInput({ id, value, onChange }: { id: string; value: string; onC
     <span className="number">
       <input id={id} type={visible ? "text" : "password"} required autoComplete="off" value={value} onChange={(e) => onChange(e.target.value)} />
       <button type="button" onClick={() => setVisible(!visible)}>
-        {visible ? "Hide" : "Show"}
+        {visible ? t("Hide") : t("Show")}
       </button>
     </span>
   );

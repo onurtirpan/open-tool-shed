@@ -14,6 +14,10 @@ Switch at the top right. The app remembers your choice.
 
 The search understands what you mean: "youtube" finds the video downloader, "make a photo smaller" finds Compress images, and typos are fine. You can also paste a link into it.
 
+## Your language
+
+English, 中文, हिन्दी, Español, العربية, Français, Português, Русский, Deutsch, 日本語 and Türkçe. Switch with the button next to Settings. The search knows your language too. The translations were made with AI, so tell us if something sounds wrong.
+
 ## The tools
 
 | | |

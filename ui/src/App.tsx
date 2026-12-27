@@ -1,11 +1,12 @@
 import { listen } from "@tauri-apps/api/event";
 import { getCurrentWebview } from "@tauri-apps/api/webview";
-import { Heart, ListChecks, Search, Settings as Gear } from "lucide-react";
+import { Heart, Languages, ListChecks, Search, Settings as Gear } from "lucide-react";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { accepts, api, failure, fileName, isFinished, reasonAgainst, type Category, type Hit, type Job, type Limit, type Tool } from "./api";
 import { saveLook, saveUsed, savedLook } from "./goals";
 import { Donate } from "./Donate";
 import { Home } from "./Home";
+import { LANGUAGES, loadLanguage, localNames, mark, savedLanguage, simplify, t, type Language } from "./language";
 import { Jobs } from "./Jobs";
 import { Settings } from "./Settings";
 import { ToolPage } from "./ToolPage";
@@ -13,12 +14,12 @@ import { Results } from "./ToolRow";
 import { Welcome } from "./Assistants";
 
 export const CATEGORIES: [Category, string][] = [
-  ["video", "Video"],
-  ["audio", "Audio"],
-  ["images", "Images"],
-  ["pdf", "PDF"],
-  ["download", "Download"],
-  ["developer", "Developer"],
+  ["video", mark("Video")],
+  ["audio", mark("Audio")],
+  ["images", mark("Images")],
+  ["pdf", mark("PDF")],
+  ["download", mark("Download")],
+  ["developer", mark("Developer")],
 ];
 
 type Page = { name: "board"; category?: Category } | { name: "tool"; id: string; link: string } | { name: "jobs" } | { name: "settings" };
@@ -32,6 +33,8 @@ export function App() {
   const [hits, setHits] = useState<Hit[]>([]);
   const [active, setActive] = useState(0);
   const [look, setLook] = useState(savedLook);
+  // The texts are already loaded when this changes. Setting it draws everything again.
+  const [language, setLanguage] = useState(savedLanguage);
   const [files, setFiles] = useState<string[]>([]);
   const [dragging, setDragging] = useState(false);
   const [closing, setClosing] = useState(false);
@@ -75,7 +78,7 @@ export function App() {
       if (tool) {
         const good = paths.filter((path) => accepts(tool, [path]));
         const bad = paths.filter((path) => !good.includes(path));
-        setProblem(bad.length > 0 ? `${bad.map(fileName).join(", ")} can't be used with ${tool.name}.` : "");
+        setProblem(bad.length > 0 ? t("{files} can't be used with {tool}.", { files: bad.map(fileName).join(", "), tool: t(tool.name) }) : "");
         setFiles((old) => [...old, ...good.filter((path) => !old.includes(path))]);
       } else {
         setProblem("");
@@ -143,16 +146,21 @@ export function App() {
 
   useEffect(() => {
     let current = true;
-    void api.search(search).then((found) => {
+    void api.search(simplify(search), localNames(tools)).then((found) => {
       // A slower answer to an older search doesn't count any more.
       if (current) (setHits(found), setActive(0));
     });
     return () => void (current = false);
-  }, [search]);
+  }, [search, tools, language]);
   const results = (likely: boolean) =>
     hits.filter((hit) => hit.likely === likely).flatMap((hit) => tools.find((t) => t.id === hit.tool && (files.length === 0 || accepts(t, files))) ?? []);
   const [found, likely] = [results(false), results(true)];
   const usable = [...found, ...likely].filter((t) => !reasonAgainst(t, limits));
+
+  const changeLanguage = async (next: Language) => {
+    await loadLanguage(next);
+    setLanguage(next);
+  };
 
   const onSearchKey = (event: React.KeyboardEvent) => {
     const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
@@ -195,15 +203,15 @@ export function App() {
           <input
             ref={searchBox}
             value={search}
-            placeholder="Find a tool"
-            aria-label="Find a tool"
-            title="Say what you want to do, or paste a link (Ctrl+K)"
+            placeholder={t("Find a tool")}
+            aria-label={t("Find a tool")}
+            title={t("Say what you want to do, or paste a link (Ctrl+K)")}
             onChange={(e) => setSearch(e.target.value)}
             onKeyDown={onSearchKey}
           />
         </label>
         <NavItem active={page.name === "board" && !page.category} onClick={() => go({ name: "board" })}>
-          Home
+          {t("Home")}
         </NavItem>
         {CATEGORIES.map(([id, name]) => (
           <NavItem
@@ -211,25 +219,37 @@ export function App() {
             active={(page.name === "board" && page.category === id) || tool?.category === id}
             onClick={() => (setSearch(""), go({ name: "board", category: id }))}
           >
-            {name}
+            {t(name)}
           </NavItem>
         ))}
         <div className="spring" />
         <NavItem active={page.name === "jobs"} onClick={() => (setSearch(""), go({ name: "jobs" }))}>
-          <ListChecks size={16} aria-hidden /> Jobs {running > 0 && <span className="count">{running}</span>}
+          <ListChecks size={16} aria-hidden /> {t("Jobs")} {running > 0 && <span className="count">{running}</span>}
         </NavItem>
-        <NavItem active={page.name === "settings"} onClick={() => (setSearch(""), go({ name: "settings" }))}>
-          <Gear size={16} aria-hidden /> Settings
-        </NavItem>
+        <div className="pair">
+          <NavItem active={page.name === "settings"} onClick={() => (setSearch(""), go({ name: "settings" }))}>
+            <Gear size={16} aria-hidden /> {t("Settings")}
+          </NavItem>
+          <label className="language" title={t("Language")}>
+            <Languages size={18} aria-hidden />
+            <select aria-label={t("Language")} value={language} onChange={(e) => void changeLanguage(e.target.value as Language)}>
+              {LANGUAGES.map(([code, name]) => (
+                <option key={code} value={code}>
+                  {name}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
         <NavItem active={false} onClick={() => setDonating(true)}>
-          <Heart size={16} className="heart" aria-hidden /> Donate
+          <Heart size={16} className="heart" aria-hidden /> {t("Donate")}
         </NavItem>
       </nav>
 
       <main className={onWall ? "wall" : "bench"}>
         {problem && (
           <p className="problem" role="alert">
-            {problem}
+            {t(problem)}
           </p>
         )}
         {searching ? (
@@ -249,18 +269,18 @@ export function App() {
         ) : page.name === "settings" ? (
           <Settings />
         ) : page.name === "jobs" ? (
-          <Jobs title="Jobs" jobs={jobs} tools={tools} onClear={() => api.clearJobs().then(reloadJobs)} />
+          <Jobs title={t("Jobs")} jobs={jobs} tools={tools} onClear={() => api.clearJobs().then(reloadJobs)} />
         ) : (
           tool && (
             <>
               <ToolPage key={tool.id} tool={tool} limits={limits.filter((limit) => limit.tool === tool.id)} link={page.name === "tool" ? page.link : ""} files={files} setFiles={setFiles} addFiles={addFiles} onStarted={() => (saveUsed(tool.id), void reloadJobs())} />
-              <Jobs title="Results" jobs={jobs.filter((job) => job.tool === tool.id)} tools={tools} />
+              <Jobs title={t("Results")} jobs={jobs.filter((job) => job.tool === tool.id)} tools={tools} />
             </>
           )
         )}
       </main>
 
-      {dragging && <div className="drop-hint">{tool ? `Drop to use with ${tool.name}` : "Drop to see what you can do with it"}</div>}
+      {dragging && <div className="drop-hint">{tool ? t("Drop to use with {tool}", { tool: t(tool.name) }) : t("Drop to see what you can do with it")}</div>}
 
       {donating && !closing && <Donate onClose={() => setDonating(false)} />}
 
@@ -268,13 +288,13 @@ export function App() {
 
       {closing && (
         <dialog ref={(d) => void (d && !d.open && d.showModal())} onClose={() => setClosing(false)}>
-          <h2>Stop running jobs?</h2>
-          <p>Closing now stops them. Unfinished results are removed and your original files stay as they are.</p>
+          <h2>{t("Stop running jobs?")}</h2>
+          <p>{t("Closing now stops them. Unfinished results are removed and your original files stay as they are.")}</p>
           <div className="row">
             <button className="primary" autoFocus onClick={() => setClosing(false)}>
-              Keep working
+              {t("Keep working")}
             </button>
-            <button onClick={() => api.quit()}>Stop and close</button>
+            <button onClick={() => api.quit()}>{t("Stop and close")}</button>
           </div>
         </dialog>
       )}

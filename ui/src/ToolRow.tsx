@@ -1,5 +1,6 @@
 import { reasonAgainst, type Limit, type Tool } from "./api";
 import { ToolIcon } from "./icons";
+import { t } from "./language";
 
 type RowProps = { tool: Tool; limits: Limit[]; active?: boolean; onPick: (id: string) => void };
 
@@ -15,8 +16,8 @@ export function ToolRow({ tool, limits, active, onPick }: RowProps) {
     >
       <ToolIcon tool={tool} size={22} />
       <span>
-        <strong>{tool.name}</strong>
-        <small>{reason ?? tool.about}</small>
+        <strong>{t(tool.name)}</strong>
+        <small>{t(reason ?? tool.about)}</small>
       </span>
     </button>
   );
@@ -49,9 +50,9 @@ export function Results({ found, likely, active, limits, onPick }: ResultsProps)
     );
   return (
     <div className="home">
-      {list("Found", found)}
-      {list(found.length > 0 ? "Also likely" : "Likely what you need", likely)}
-      {found.length + likely.length === 0 && <p>No tool fits that. Say what you want to do, like “smaller video”, “join pdf” or “youtube”.</p>}
+      {list(t("Found"), found)}
+      {list(found.length > 0 ? t("Also likely") : t("Likely what you need"), likely)}
+      {found.length + likely.length === 0 && <p>{t("No tool fits that. Say what you want to do, like “smaller video”, “join pdf” or “youtube”.")}</p>}
     </div>
   );
 }
