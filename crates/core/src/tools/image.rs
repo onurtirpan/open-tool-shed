@@ -15,8 +15,8 @@ use crate::args;
 use crate::ctx::Ctx;
 use crate::error::OrFail;
 use crate::output::Pending;
-use crate::tool::{Category, Field, Input, Outcome, Tool, choice, number, text};
-use crate::{Error, Result};
+use crate::tool::{Category, Field, Input, Outcome, Tool, choice, number};
+use crate::{Error, Result, ocr};
 
 mod combine;
 mod frame;
@@ -147,8 +147,7 @@ pub const TOOLS: &[Tool] = &[
         "Text from images",
         "Read the text in a photo or screenshot with the text recognition built into Windows.",
         FILES,
-        &[text("language", "Language", "", "Automatic")
-            .help("A code like en, tr or de. Windows needs that language installed. Empty uses your Windows languages.")],
+        &[ocr::LANGUAGE],
         read_text,
     ),
 ];
@@ -412,7 +411,7 @@ fn to_webp(ctx: &Ctx, picture: &Picture, quality: u8) -> Result<Vec<u8>> {
 }
 
 /// JPG and BMP have no transparency. White looks right on almost everything.
-fn on_white(image: &DynamicImage) -> DynamicImage {
+pub fn on_white(image: &DynamicImage) -> DynamicImage {
     if !image.color().has_alpha() {
         return DynamicImage::ImageRgb8(image.to_rgb8());
     }
@@ -681,7 +680,7 @@ fn jpeg_length(bytes: &[u8]) -> Option<usize> {
     }
 }
 
-fn clean_jpeg(bytes: &[u8], orientation: Orientation) -> Result<Vec<u8>> {
+pub fn clean_jpeg(bytes: &[u8], orientation: Orientation) -> Result<Vec<u8>> {
     use img_parts::jpeg::{Jpeg, JpegSegment, markers};
     let end = jpeg_length(bytes).unwrap_or(bytes.len());
     let mut jpeg = Jpeg::from_bytes(bytes[..end].to_vec().into()).or_fail(UNREADABLE)?;
@@ -768,46 +767,11 @@ fn to_gif(ctx: &Ctx) -> Result<Outcome> {
 
 fn read_text(ctx: &Ctx) -> Result<Outcome> {
     let picture = open(ctx, ctx.input())?;
-    let text = recognize(&picture.image, ctx.values.str("language"))?;
+    let text = ocr::recognize(&on_white(&picture.image), ctx.values.str("language"))?.text();
     if text.trim().is_empty() {
         return Ok(Outcome::note("No text was found in this picture."));
     }
     let out: Pending = ctx.output(ctx.input(), "text", "txt")?;
     std::fs::write(&out.path, &text)?;
     Ok(Outcome { files: vec![out.commit()?], text: Some(text), ..Outcome::default() })
-}
-
-fn recognize(image: &DynamicImage, language: &str) -> Result<String> {
-    use windows::Globalization::Language;
-    use windows::Graphics::Imaging::{BitmapPixelFormat, SoftwareBitmap};
-    use windows::Media::Ocr::OcrEngine;
-    use windows::Storage::Streams::DataWriter;
-    const FAILED: &str = "The text recognition of Windows could not read this picture.";
-
-    let engine = if language.is_empty() {
-        OcrEngine::TryCreateFromUserProfileLanguages()
-    } else {
-        Language::CreateLanguage(&language.into()).and_then(|l| OcrEngine::TryCreateFromLanguage(&l))
-    };
-    let engine = engine.map_err(|e| {
-        let installed: Vec<String> = OcrEngine::AvailableRecognizerLanguages()
-            .map(|list| list.into_iter().filter_map(|l| Some(l.LanguageTag().ok()?.to_string())).collect())
-            .unwrap_or_default();
-        let hint = if installed.is_empty() { "none".into() } else { installed.join(", ") };
-        Error::new(format!("Windows can't read this language yet. Add it in Windows Settings under Time & language. Installed now: {hint}."))
-            .detail(e)
-    })?;
-    let limit = OcrEngine::MaxImageDimension().unwrap_or(2600);
-    let image = on_white(image);
-    let image = if image.width().max(image.height()) > limit { image.resize(limit, limit, Resample::Triangle) } else { image };
-    let gray = image.to_luma8();
-    let read = || -> windows::core::Result<String> {
-        let writer = DataWriter::new()?;
-        writer.WriteBytes(gray.as_raw())?;
-        let bitmap =
-            SoftwareBitmap::CreateCopyFromBuffer(&writer.DetachBuffer()?, BitmapPixelFormat::Gray8, gray.width() as i32, gray.height() as i32)?;
-        let lines = engine.RecognizeAsync(&bitmap)?.join()?.Lines()?;
-        Ok(lines.into_iter().filter_map(|line| Some(line.Text().ok()?.to_string())).collect::<Vec<_>>().join("\n"))
-    };
-    read().or_fail(FAILED)
 }
