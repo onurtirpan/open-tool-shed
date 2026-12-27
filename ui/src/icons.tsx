@@ -14,7 +14,7 @@ const TOOLS: Record<string, LucideIcon> = {
   "merge-videos": Merge, "rotate-video": RotateCw, "mute-video": VolumeX, "reverse-video": Rewind, "change-video-speed": FastForward,
   "video-to-gif": Film, "extract-audio": FileAudio, "extract-frames": Images, "media-info": Info,
   "add-subtitles": Subtitles, "add-music": Music4, "watermark-video": Stamp, "stabilize-video": Vibrate, "contact-sheet": Grid3x3,
-  "split-video": Clapperboard, "cut-silence": MicOff, transcribe: Mic,
+  "split-video": Clapperboard, "cut-silence": MicOff, "cut-silence-video": MicOff, transcribe: Mic,
   "convert-audio": RefreshCw, "trim-audio": Scissors, "merge-audio": Merge, "clean-up-audio": AudioLines, "normalize-volume": AudioWaveform,
   "change-volume": Volume2, "change-audio-speed": Gauge,
   "compress-images": Shrink, "convert-images": RefreshCw, "resize-images": Maximize2, "crop-images": Crop, "rotate-images": FlipHorizontal2,
