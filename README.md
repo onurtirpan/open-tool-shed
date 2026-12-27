@@ -1,0 +1,85 @@
+# Open Tool Shed
+
+48 file tools for Windows in one app: video, audio, images, PDF, downloads and developer helpers. Everything runs on your PC. No account, no ads, no tracking, no price.
+
+| | |
+|---|---|
+| **Video** | compress, convert, trim, resize, crop, merge, rotate, mute, reverse, change speed, GIF, extract audio, extract frames, media info |
+| **Audio** | convert, trim, merge, clean up, normalize, change volume, change speed |
+| **Images** | compress, convert (also iPhone HEIC), resize, crop, rotate, remove metadata, images to GIF, text from images |
+| **PDF** | merge, split, compress, rotate, remove pages, add and remove password, watermark, page numbers, images to PDF, PDF to images, extract text |
+| **Download** | save a video from a link |
+| **Developer** | QR code, JSON, Base64, checksums, UUIDs, URL encoding |
+
+## Install
+
+Download the installer from https://github.com/onurtirpan/open-tool-shed/releases and open it. It needs no administrator rights and brings everything it needs.
+
+| Your PC | Installer |
+|---|---|
+| Windows 10 or 11, 64-bit | `x64`, tested on Windows 10 21H2 and Windows 11 22H2 |
+| Windows 11 on ARM | `arm64`, tested on every release before it is published |
+| 32-bit Windows, Windows 8 and older | not supported |
+
+Windows may say "Windows protected your PC", because the installer is not signed yet. Compare its checksum with `SHA256SUMS.txt` on the releases page, then click **More info** and **Run anyway**.
+
+## From the terminal and AI assistants
+
+The same tools work as a command. Turn it on in Settings under "AI assistants and terminal", then open a new terminal:
+
+```
+ots /help
+ots tools pdf
+ots compress-video /help
+ots compress-video trip.mp4 --mode size --megabytes 10
+```
+
+Scripts and other programs can add `--json`, or send whole requests as JSON to `ots run`.
+
+**Claude Code and Codex** can use the tools too. At the first start the app asks whether you want that, and for which of them. Nothing is set up unless you tick it. You can change it later in Settings or with `ots agents`:
+
+| Choice | What it does |
+|---|---|
+| Skill | One file that teaches the assistant the `ots` command. Enough for most people. |
+| MCP server | Gives the assistant the tools directly. |
+
+**Any other AI assistant** can add the tools to itself: press "Copy instructions" in Settings, or run `ots agents instructions`, and paste the text into it.
+
+Uninstalling the app takes the skill and the MCP server out of Claude Code and Codex again.
+
+## What you can rely on
+
+- **Originals are never changed or replaced.** Results get their own name. If that name is taken, a number is added.
+- **No half-finished files.** A result only gets its real name when it is complete. Cancelling, crashes and power cuts leave nothing behind.
+- **One bad file can't take the app down.** Every job runs in its own process.
+- **It stays offline**, except when you download a video or update the downloader.
+- **You can check it.** Each bundled program is pinned by checksum in `engines.lock.json`, and Settings shows whether the installed files are intact.
+
+Still, keep backups. The software comes without any warranty.
+
+## License
+
+[Open Tool Shed License 1.0](LICENSE.md). In short:
+
+- Use it for free, privately and at work.
+- Don't sell it.
+- If you improve it, publish your improvement under the same license.
+- It comes as is. Nobody is liable.
+
+The source code is open to everyone. Because selling is not allowed, this is not an "open source" license as the Open Source Initiative defines the term; the exact word is *source-available*.
+
+The programs and libraries inside keep their own licenses, listed in [THIRD-PARTY.md](licenses/THIRD-PARTY.md). [SOURCE-CODE.md](licenses/SOURCE-CODE.md) says where to get their source code.
+
+## Build it yourself
+
+You need [Rust](https://rustup.rs), [Node.js](https://nodejs.org) 22 or newer, [pnpm](https://pnpm.io) and the Visual Studio Build Tools with "Desktop development with C++".
+
+```
+pnpm install
+pnpm engines      # downloads FFmpeg and the others, checks their checksums
+pnpm dev          # runs the app
+pnpm check        # types, formatting, lints and all tests
+pnpm installer    # makes the installer in target/release/bundle/nsis
+```
+
+[CONTRIBUTING.md](CONTRIBUTING.md) explains how the code is organized and how to add a tool.

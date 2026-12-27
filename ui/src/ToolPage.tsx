@@ -1,0 +1,134 @@
+import { open } from "@tauri-apps/plugin-dialog";
+import { ArrowDown, ArrowUp, Plus, X } from "lucide-react";
+import { useState } from "react";
+import { api, failure, fileName, type Field, type Tool, type Value, type Values } from "./api";
+import { FieldInput } from "./FieldInput";
+import { ToolIcon } from "./icons";
+
+type Props = {
+  tool: Tool;
+  files: string[];
+  setFiles: (files: string[]) => void;
+  addFiles: (files: string[]) => void;
+  onStarted: () => void;
+};
+
+/** Options stay as they were when you come back to a tool. Passwords don't. */
+const remembered = new Map<string, Values>();
+
+const defaultOf = (field: Field): Value => ("default" in field ? field.default : "");
+
+export function ToolPage({ tool, files, setFiles, addFiles, onStarted }: Props) {
+  const [values, setValues] = useState<Values>(
+    () => remembered.get(tool.id) ?? Object.fromEntries(tool.fields.map((field) => [field.key, defaultOf(field)])),
+  );
+  const [text, setText] = useState("");
+  const [problem, setProblem] = useState("");
+  const { input } = tool;
+  const takesFiles = input.kind === "eachFile" || input.kind === "allFiles";
+  const ready = takesFiles ? files.length >= (input.kind === "allFiles" ? input.min : 1) : input.kind === "none" || text.trim() !== "";
+
+  const change = (key: string, value: Value) => {
+    const next = { ...values, [key]: value };
+    setValues(next);
+    remembered.set(tool.id, Object.fromEntries(tool.fields.map((f) => [f.key, f.type === "password" ? "" : next[f.key]!])));
+  };
+
+  const browse = async () => {
+    const filters = takesFiles && input.extensions.length > 0 ? [{ name: "Files for this tool", extensions: input.extensions }] : [];
+    const chosen = await open({ multiple: true, filters });
+    if (chosen) addFiles(chosen);
+  };
+
+  const start = async () => {
+    try {
+      setProblem("");
+      await api.addJob(tool.id, takesFiles ? files : [], text, values);
+      if (takesFiles) setFiles([]);
+      onStarted();
+    } catch (error) {
+      setProblem(failure(error).message);
+    }
+  };
+
+  const move = (from: number, to: number) => {
+    const next = [...files];
+    next.splice(to, 0, ...next.splice(from, 1));
+    setFiles(next);
+  };
+
+  return (
+    <form
+      onSubmit={(event) => {
+        event.preventDefault();
+        void start();
+      }}
+    >
+      <header className="title">
+        <ToolIcon tool={tool} size={34} />
+        <div>
+          <h1>{tool.name}</h1>
+          <p>{tool.about}</p>
+        </div>
+      </header>
+
+      {takesFiles && files.length > 0 && (
+        <ol className={input.kind === "allFiles" ? "files numbered" : "files"}>
+          {files.map((file, i) => (
+            <li key={file}>
+              <span title={file}>{fileName(file)}</span>
+              {input.kind === "allFiles" && (
+                <>
+                  <IconButton label={`Move ${fileName(file)} up`} disabled={i === 0} onClick={() => move(i, i - 1)} icon={<ArrowUp size={16} />} />
+                  <IconButton
+                    label={`Move ${fileName(file)} down`}
+                    disabled={i === files.length - 1}
+                    onClick={() => move(i, i + 1)}
+                    icon={<ArrowDown size={16} />}
+                  />
+                </>
+              )}
+              <IconButton label={`Take ${fileName(file)} off the list`} onClick={() => setFiles(files.filter((f) => f !== file))} icon={<X size={16} />} />
+            </li>
+          ))}
+        </ol>
+      )}
+      {takesFiles && (
+        <button type="button" className={files.length > 0 ? "add" : "add empty"} onClick={() => void browse()}>
+          <Plus size={18} aria-hidden /> {files.length > 0 ? "Add more files" : "Choose files, or drop them here"}
+        </button>
+      )}
+      {input.kind === "text" && (
+        <label className="field wide">
+          <span>{input.label}</span>
+          <textarea value={text} rows={tool.category === "download" ? 1 : 8} spellCheck={false} autoFocus onChange={(e) => setText(e.target.value)} />
+        </label>
+      )}
+
+      <div className="fields">
+        {tool.fields
+          .filter((field) => !field.when || field.when[1].includes(String(values[field.when[0]])))
+          .map((field) => (
+            <FieldInput key={field.key} field={field} value={values[field.key]!} onChange={(value) => change(field.key, value)} />
+          ))}
+      </div>
+
+      {problem && (
+        <p className="problem" role="alert">
+          {problem}
+        </p>
+      )}
+      <button className="primary" disabled={!ready}>
+        {tool.name}
+      </button>
+    </form>
+  );
+}
+
+function IconButton({ label, icon, ...rest }: { label: string; icon: React.ReactNode; disabled?: boolean; onClick: () => void }) {
+  return (
+    <button type="button" className="icon" aria-label={label} title={label} {...rest}>
+      {icon}
+    </button>
+  );
+}

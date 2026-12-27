@@ -1,0 +1,3 @@
+* text=auto eol=lf
+# License texts stay exactly as their authors published them.
+licenses/engines/** -text

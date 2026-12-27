@@ -1,0 +1,4109 @@
+[
+  {
+    "engine": "ffmpeg",
+    "name": "FFmpeg",
+    "version": "n9.1-7-gb19b76de55",
+    "license": "GPL-3.0-or-later",
+    "source": "https://github.com/FFmpeg/FFmpeg/tree/b19b76de5528db185d0887a931957afbb16d3194",
+    "files": [
+      "ffmpeg/ffmpeg/LICENSE.md",
+      "ffmpeg/ffmpeg/COPYING.GPLv3",
+      "ffmpeg/ffmpeg/COPYING.GPLv2",
+      "ffmpeg/ffmpeg/COPYING.LGPLv3",
+      "ffmpeg/ffmpeg/COPYING.LGPLv2.1",
+      "ffmpeg/ffmpeg/CREDITS",
+      "ffmpeg/ffmpeg/LICENSE.txt"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "FFmpeg source files with their own notices",
+    "version": "n9.1-7-gb19b76de55",
+    "license": "IJG AND MIT AND BSD-2-Clause AND BSD-3-Clause AND ISC AND Zlib AND BSL-1.0",
+    "source": "https://github.com/FFmpeg/FFmpeg/tree/b19b76de5528db185d0887a931957afbb16d3194",
+    "files": [
+      "ffmpeg/ffmpeg-file-notices/libavcodec__aacsbr_fixed.c.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavcodec__aarch64__fdctdsp_neon.S.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavcodec__ac3dec_fixed.c.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavcodec__aom_film_grain_template.c.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavcodec__cinepakenc.c.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavcodec__faandct.c.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavcodec__ilbcdata.h.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavcodec__ilbcdec.c.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavcodec__interplayacm.c.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavcodec__j2kenc.c.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavcodec__jfdctfst.c.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavcodec__jfdctint_template.c.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavcodec__jpeg2000htdec.c.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavcodec__jrevdct.c.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavcodec__nellymoser.c.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavcodec__nellymoser.h.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavcodec__nellymoserdec.c.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavcodec__speexdata.h.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavcodec__speexdec.c.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavcodec__texturedsp.c.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavcodec__texturedspenc.c.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavcodec__vvc__itx_1d.c.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavcodec__x86__vc1dsp_init.c.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavcodec__x86__vc1dsp_mmx.c.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavcodec__zerocodec.c.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavdevice__openal-dec.c.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavfilter__af_arnndn.c.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavfilter__af_deesser.c.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavfilter__af_hdcd.c.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavfilter__cuda__vector_helpers.cuh.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavfilter__ebur128.c.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavfilter__edge_template.c.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavfilter__gblur.h.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavfilter__median.h.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavfilter__median_template.c.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavfilter__opencl__deshake.cl.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavfilter__vf_avgblur.c.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavfilter__vf_bilateral.c.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavfilter__vf_bm3d.c.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavfilter__vf_colorspace_cuda.c.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavfilter__vf_colorspace_cuda.cu.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavfilter__vf_deband.c.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavfilter__vf_deshake_opencl.c.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavfilter__vf_gblur.c.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavfilter__vf_gblur_init.h.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavfilter__vf_hqx.c.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavfilter__vf_median.c.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavfilter__vf_morpho.c.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavfilter__vf_scale_cuda.c.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavfilter__vf_scale_cuda.cu.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavfilter__vf_scale_cuda.h.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavfilter__vf_thumbnail_cuda.c.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavfilter__vf_thumbnail_cuda.cu.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavformat__aadec.c.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavformat__imf.h.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavformat__imf_cpl.c.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavformat__imfdec.c.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavformat__oggdec.c.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavformat__oggdec.h.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavformat__oggparseogm.c.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavformat__oggparsespeex.c.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavformat__oggparsetheora.c.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavformat__oggparsevorbis.c.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavutil__adler32.c.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavutil__avsscanf.c.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavutil__fixed_dsp.c.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavutil__fixed_dsp.h.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavutil__mathematics.c.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavutil__softfloat_tables.h.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavutil__uuid.c.notice.txt",
+      "ffmpeg/ffmpeg-file-notices/libavutil__x86__x86inc.asm.notice.txt"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "mingw-w64 runtime and winpthreads",
+    "version": "41eb042358a52011b35350392130dcdc94a8ead8",
+    "license": "ZPL-2.1 AND MIT AND BSD-3-Clause AND LicenseRef-MinGW-w64-runtime",
+    "source": "https://sourceforge.net/p/mingw-w64/mingw-w64/ci/41eb042358a52011b35350392130dcdc94a8ead8/tree/",
+    "files": [
+      "ffmpeg/mingw-w64/COPYING",
+      "ffmpeg/mingw-w64/COPYING.MinGW-w64-runtime__COPYING.MinGW-w64-runtime.txt",
+      "ffmpeg/mingw-w64/mingw-w64-libraries__winpthreads__COPYING",
+      "ffmpeg/mingw-w64/AUTHORS"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "mingw-std-threads",
+    "version": "c931bac289dd431f1dd30fc4a5d1a7be36668073",
+    "license": "BSD-2-Clause",
+    "source": "https://github.com/meganz/mingw-std-threads/tree/c931bac289dd431f1dd30fc4a5d1a7be36668073",
+    "files": [
+      "ffmpeg/mingw-std-threads/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "GCC runtime libraries (libgcc, libstdc++, libgomp)",
+    "version": "releases/gcc-16.2.0",
+    "license": "GPL-3.0-or-later WITH GCC-exception-3.1",
+    "source": "https://github.com/gcc-mirror/gcc/tree/releases/gcc-16.2.0",
+    "files": [
+      "ffmpeg/gcc-runtime/COPYING.RUNTIME",
+      "ffmpeg/gcc-runtime/COPYING3"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "LLVM runtime libraries (compiler-rt, libc++, libc++abi, libunwind; arm64 build)",
+    "version": "23.1.5 (392dfff97d29b59d77e5cac6d4b6ef2585fe7117)",
+    "license": "(Apache-2.0 WITH LLVM-exception) AND NCSA AND MIT",
+    "source": "https://github.com/llvm/llvm-project/tree/392dfff97d29b59d77e5cac6d4b6ef2585fe7117",
+    "files": [
+      "ffmpeg/llvm-runtime/compiler-rt__LICENSE.TXT",
+      "ffmpeg/llvm-runtime/libcxx__LICENSE.TXT",
+      "ffmpeg/llvm-runtime/libcxxabi__LICENSE.TXT",
+      "ffmpeg/llvm-runtime/libunwind__LICENSE.TXT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "Rust standard library",
+    "version": "1.100.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://github.com/rust-lang/rust/tree/1.100.0",
+    "files": [
+      "ffmpeg/rust-std/COPYRIGHT",
+      "ffmpeg/rust-std/LICENSE-MIT",
+      "ffmpeg/rust-std/LICENSE-APACHE",
+      "ffmpeg/rust-std/COPYRIGHT-library.html"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "libiconv",
+    "version": "baaba39736e3b498e1597bf0e5e899b1f753fb01",
+    "license": "LGPL-2.1-or-later",
+    "source": "https://cgit.git.savannah.gnu.org/cgit/libiconv.git/tree/?id=baaba39736e3b498e1597bf0e5e899b1f753fb01",
+    "files": [
+      "ffmpeg/libiconv/COPYING.LIB",
+      "ffmpeg/libiconv/libcharset__COPYING.LIB"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "zlib",
+    "version": "99623ef7097352da7993ba614161fd6a311e046e",
+    "license": "Zlib",
+    "source": "https://github.com/madler/zlib/tree/99623ef7097352da7993ba614161fd6a311e046e",
+    "files": [
+      "ffmpeg/zlib/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "FFTW",
+    "version": "a7b679c528330cf6258253d6dcf5ec90552e6c93",
+    "license": "GPL-2.0-or-later",
+    "source": "https://github.com/FFTW/fftw3/tree/a7b679c528330cf6258253d6dcf5ec90552e6c93",
+    "files": [
+      "ffmpeg/fftw/COPYING",
+      "ffmpeg/fftw/COPYRIGHT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "fribidi",
+    "version": "15393e4937aa95bcf865d92143735746aeb654fa",
+    "license": "LGPL-2.1-or-later",
+    "source": "https://github.com/fribidi/fribidi/tree/15393e4937aa95bcf865d92143735746aeb654fa",
+    "files": [
+      "ffmpeg/fribidi/COPYING"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "GMP",
+    "version": "f9095918ead819c0a2340232891b5acac24b8085",
+    "license": "LGPL-3.0-or-later OR GPL-2.0-or-later",
+    "source": "https://github.com/BtbN/gmplib/tree/f9095918ead819c0a2340232891b5acac24b8085",
+    "files": [
+      "ffmpeg/gmp/COPYING.LESSERv3",
+      "ffmpeg/gmp/COPYINGv2",
+      "ffmpeg/gmp/COPYINGv3"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "libogg",
+    "version": "06a5e0262cdc28aa4ae6797627a783b5010440f0",
+    "license": "BSD-3-Clause",
+    "source": "https://github.com/xiph/ogg/tree/06a5e0262cdc28aa4ae6797627a783b5010440f0",
+    "files": [
+      "ffmpeg/libogg/COPYING"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "libvorbis",
+    "version": "1b75110b5a2754ba1931d82dd83cb822b266a21d",
+    "license": "BSD-3-Clause",
+    "source": "https://github.com/xiph/vorbis/tree/1b75110b5a2754ba1931d82dd83cb822b266a21d",
+    "files": [
+      "ffmpeg/libvorbis/COPYING"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "libpng",
+    "version": "5408ee7a2e56555cc4b0acc4051ae241fee38cf3",
+    "license": "libpng-2.0",
+    "source": "https://github.com/glennrp/libpng/tree/5408ee7a2e56555cc4b0acc4051ae241fee38cf3",
+    "files": [
+      "ffmpeg/libpng/LICENSE.md",
+      "ffmpeg/libpng/LICENSES__MIT.txt",
+      "ffmpeg/libpng/LICENSES__MIT-0.txt"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "libxml2",
+    "version": "21c8223ac091b81d5914c52eb20b1b063e29cb92",
+    "license": "MIT",
+    "source": "https://github.com/GNOME/libxml2/tree/21c8223ac091b81d5914c52eb20b1b063e29cb92",
+    "files": [
+      "ffmpeg/libxml2/Copyright"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "OpenSSL",
+    "version": "openssl-3.6.5",
+    "license": "Apache-2.0",
+    "source": "https://github.com/openssl/openssl/tree/openssl-3.6.5",
+    "files": [
+      "ffmpeg/openssl/LICENSE.txt"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "XZ Utils (liblzma)",
+    "version": "f54febc540607b3bdee0a0e6793355df2a7e9f61",
+    "license": "0BSD",
+    "source": "https://github.com/tukaani-project/xz/tree/f54febc540607b3bdee0a0e6793355df2a7e9f61",
+    "files": [
+      "ffmpeg/xz/COPYING",
+      "ffmpeg/xz/COPYING.0BSD"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "brotli",
+    "version": "3dce8720b74194027c7b4cf42dee5bd159786df5",
+    "license": "MIT",
+    "source": "https://github.com/google/brotli/tree/3dce8720b74194027c7b4cf42dee5bd159786df5",
+    "files": [
+      "ffmpeg/brotli/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "FreeType",
+    "version": "dbb00e529e69a2be629a9ef98498e4f9b188aab1",
+    "license": "FTL OR GPL-2.0-or-later",
+    "source": "https://gitlab.freedesktop.org/freetype/freetype/-/tree/dbb00e529e69a2be629a9ef98498e4f9b188aab1",
+    "files": [
+      "ffmpeg/freetype/LICENSE.TXT",
+      "ffmpeg/freetype/docs__FTL.TXT",
+      "ffmpeg/freetype/docs__GPLv2.TXT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "fontconfig",
+    "version": "bb21be622280981392c0335fc22202fbba46d247",
+    "license": "HPND AND MIT AND Unicode-DFS-2016",
+    "source": "https://gitlab.freedesktop.org/fontconfig/fontconfig/-/tree/bb21be622280981392c0335fc22202fbba46d247",
+    "files": [
+      "ffmpeg/fontconfig/COPYING"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "HarfBuzz",
+    "version": "8f1a4e0634a35182e5dd04401edcf57acf5eb12e",
+    "license": "MIT-Modern-Variant AND MIT",
+    "source": "https://github.com/harfbuzz/harfbuzz/tree/8f1a4e0634a35182e5dd04401edcf57acf5eb12e",
+    "files": [
+      "ffmpeg/harfbuzz/COPYING",
+      "ffmpeg/harfbuzz/src__ms-use__COPYING"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "Little CMS",
+    "version": "ed288c301bd85eaabcb9e1ae0f73540c5f129e1e",
+    "license": "MIT",
+    "source": "https://github.com/mm2/Little-CMS/tree/ed288c301bd85eaabcb9e1ae0f73540c5f129e1e",
+    "files": [
+      "ffmpeg/lcms2/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "libffi",
+    "version": "de7afe7aa9e8ab7ac36429428a7222caae1e7988",
+    "license": "MIT",
+    "source": "https://github.com/libffi/libffi/tree/de7afe7aa9e8ab7ac36429428a7222caae1e7988",
+    "files": [
+      "ffmpeg/libffi/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "libsamplerate",
+    "version": "0844c208f683527c08ea8a80acc13b398aa9c8bf",
+    "license": "BSD-2-Clause",
+    "source": "https://github.com/libsndfile/libsamplerate/tree/0844c208f683527c08ea8a80acc13b398aa9c8bf",
+    "files": [
+      "ffmpeg/libsamplerate/COPYING"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "libudfread",
+    "version": "b0bc6957e7e07d5f35391f210596d9eb71cffdd9",
+    "license": "LGPL-2.1-or-later",
+    "source": "https://code.videolan.org/videolan/libudfread/-/tree/b0bc6957e7e07d5f35391f210596d9eb71cffdd9",
+    "files": [
+      "ffmpeg/libudfread/COPYING"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "libunibreak",
+    "version": "ff24f284a567a006c183b3507b6c650d6ec68b94",
+    "license": "Zlib",
+    "source": "https://github.com/adah1972/libunibreak/tree/ff24f284a567a006c183b3507b6c650d6ec68b94",
+    "files": [
+      "ffmpeg/libunibreak/LICENCE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "OpenCL Headers",
+    "version": "82f60316cc142e7b21dc1d8983b26de18858fbd9",
+    "license": "Apache-2.0",
+    "source": "https://github.com/KhronosGroup/OpenCL-Headers/tree/82f60316cc142e7b21dc1d8983b26de18858fbd9",
+    "files": [
+      "ffmpeg/opencl-headers/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "OpenCL ICD Loader",
+    "version": "d0be526adb156de7f701024acc811182c984d4c5",
+    "license": "Apache-2.0",
+    "source": "https://github.com/KhronosGroup/OpenCL-ICD-Loader/tree/d0be526adb156de7f701024acc811182c984d4c5",
+    "files": [
+      "ffmpeg/opencl-icd-loader/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "PCRE2",
+    "version": "49d26bca00694ae940adde6d8bd056d8bfc168fa",
+    "license": "BSD-3-Clause WITH PCRE2-exception",
+    "source": "https://github.com/PCRE2Project/pcre2/tree/49d26bca00694ae940adde6d8bd056d8bfc168fa",
+    "files": [
+      "ffmpeg/pcre2/LICENCE.md"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "SLJIT (in PCRE2)",
+    "version": "23d64b71b8f5fa51d774a01459770f7e1b68d371",
+    "license": "BSD-2-Clause",
+    "source": "https://github.com/zherczeg/sljit/tree/23d64b71b8f5fa51d774a01459770f7e1b68d371",
+    "files": [
+      "ffmpeg/sljit/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "pixman",
+    "version": "b88b92e512a33a222e08352e87ff90a57d33c7b5",
+    "license": "MIT",
+    "source": "https://gitlab.freedesktop.org/pixman/pixman/-/tree/b88b92e512a33a222e08352e87ff90a57d33c7b5",
+    "files": [
+      "ffmpeg/pixman/COPYING"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "VMAF",
+    "version": "cf677baaa039723876fff8c2677164f25102e684",
+    "license": "BSD-2-Clause-Patent AND BSD-2-Clause",
+    "source": "https://github.com/Netflix/vmaf/tree/cf677baaa039723876fff8c2677164f25102e684",
+    "files": [
+      "ffmpeg/vmaf/LICENSE",
+      "ffmpeg/vmaf/libvmaf__src__feature__third_party__xiph__psnr_hvs.c.notice.txt"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "LIBSVM (in VMAF)",
+    "version": "3.24",
+    "license": "BSD-3-Clause",
+    "source": "https://github.com/cjlin1/libsvm/tree/v324",
+    "files": [
+      "ffmpeg/libsvm/COPYRIGHT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "pdjson (in VMAF)",
+    "version": "cf677baaa039723876fff8c2677164f25102e684",
+    "license": "Unlicense",
+    "source": "https://github.com/Netflix/vmaf/tree/cf677baaa039723876fff8c2677164f25102e684/libvmaf/src/pdjson.c",
+    "files": [
+      "ffmpeg/pdjson/UNLICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "xxHash",
+    "version": "2ec67caeb18ec15ae60c0853174331089acddfc0",
+    "license": "BSD-2-Clause",
+    "source": "https://github.com/Cyan4973/xxHash/tree/2ec67caeb18ec15ae60c0853174331089acddfc0",
+    "files": [
+      "ffmpeg/xxhash/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "zstd",
+    "version": "de6359d7ea2949afa1407ed2fc2423777ebf1e23",
+    "license": "BSD-3-Clause OR GPL-2.0-only",
+    "source": "https://github.com/facebook/zstd/tree/de6359d7ea2949afa1407ed2fc2423777ebf1e23",
+    "files": [
+      "ffmpeg/zstd/LICENSE",
+      "ffmpeg/zstd/COPYING"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "Vulkan Headers",
+    "version": "v1.4.368",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://github.com/KhronosGroup/Vulkan-Headers/tree/v1.4.368",
+    "files": [
+      "ffmpeg/vulkan-headers/LICENSE.md",
+      "ffmpeg/vulkan-headers/LICENSES__Apache-2.0.txt",
+      "ffmpeg/vulkan-headers/LICENSES__MIT.txt"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "Vulkan Shim Loader",
+    "version": "65b3936528cd92eb4ea3de485d03f858a3850484",
+    "license": "MIT",
+    "source": "https://github.com/BtbN/Vulkan-Shim-Loader/tree/65b3936528cd92eb4ea3de485d03f858a3850484",
+    "files": [
+      "ffmpeg/vulkan-shim-loader/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "shaderc",
+    "version": "05814952134d09f8b54ae925afe578fc341cf6c1",
+    "license": "Apache-2.0",
+    "source": "https://github.com/google/shaderc/tree/05814952134d09f8b54ae925afe578fc341cf6c1",
+    "files": [
+      "ffmpeg/shaderc/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "glslang",
+    "version": "385445a87d21d7a5c7bee2f7bef8a87850f6bf28",
+    "license": "BSD-3-Clause AND BSD-2-Clause AND MIT AND Apache-2.0 AND (GPL-3.0-or-later WITH Bison-exception-2.2)",
+    "source": "https://github.com/KhronosGroup/glslang/tree/385445a87d21d7a5c7bee2f7bef8a87850f6bf28",
+    "files": [
+      "ffmpeg/glslang/LICENSE.txt"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "SPIRV-Tools",
+    "version": "45d4e0402a9900af83e97fe8ed6786f4c33bf65c",
+    "license": "Apache-2.0",
+    "source": "https://github.com/KhronosGroup/SPIRV-Tools/tree/45d4e0402a9900af83e97fe8ed6786f4c33bf65c",
+    "files": [
+      "ffmpeg/spirv-tools/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "SPIRV-Headers",
+    "version": "5c6004e758e0c80185ef2cee93ae5c10fa342a5b",
+    "license": "MIT",
+    "source": "https://github.com/KhronosGroup/SPIRV-Headers/tree/5c6004e758e0c80185ef2cee93ae5c10fa342a5b",
+    "files": [
+      "ffmpeg/spirv-headers/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "SPIRV-Cross",
+    "version": "57e4efcc84112abcd426dc5ec248b5339bee04f2",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://github.com/KhronosGroup/SPIRV-Cross/tree/57e4efcc84112abcd426dc5ec248b5339bee04f2",
+    "files": [
+      "ffmpeg/spirv-cross/LICENSE",
+      "ffmpeg/spirv-cross/LICENSES__MIT.txt"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "AMF headers",
+    "version": "57ee0cfb0e1a08d9041f77435653794c1b012be0",
+    "license": "MIT",
+    "source": "https://github.com/GPUOpen-LibrariesAndSDKs/AMF/tree/57ee0cfb0e1a08d9041f77435653794c1b012be0",
+    "files": [
+      "ffmpeg/amf/LICENSE.txt"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "libaom",
+    "version": "aac27b8f291ed449fac576bcce0ad0ca189be851",
+    "license": "BSD-2-Clause AND LicenseRef-AOM-Patent-License-1.0 AND BSD-3-Clause AND ISC",
+    "source": "https://aomedia.googlesource.com/aom/+/aac27b8f291ed449fac576bcce0ad0ca189be851",
+    "files": [
+      "ffmpeg/libaom/LICENSE",
+      "ffmpeg/libaom/PATENTS",
+      "ffmpeg/libaom/third_party__fastfeat__LICENSE",
+      "ffmpeg/libaom/third_party__x86inc__LICENSE",
+      "ffmpeg/libaom/third_party__highway__LICENSE-BSD3"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "AviSynth+ headers",
+    "version": "5da089a5889a69ebacc25139c7718b4ab12f3cfb",
+    "license": "GPL-2.0-or-later WITH LicenseRef-AviSynth-exception",
+    "source": "https://github.com/AviSynth/AviSynthPlus/tree/5da089a5889a69ebacc25139c7718b4ab12f3cfb",
+    "files": [
+      "ffmpeg/avisynth/avs_core__include__avisynth_c.h.notice.txt"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "Chromaprint",
+    "version": "3b38c100022bdfb49be7797c4828a476f1621d55",
+    "license": "LGPL-2.1-or-later AND MIT",
+    "source": "https://github.com/acoustid/chromaprint/tree/3b38c100022bdfb49be7797c4828a476f1621d55",
+    "files": [
+      "ffmpeg/chromaprint/LICENSE.md",
+      "ffmpeg/chromaprint/COPYING.LGPLv2.1"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "KISS FFT (in Chromaprint)",
+    "version": "3b38c100022bdfb49be7797c4828a476f1621d55",
+    "license": "BSD-3-Clause",
+    "source": "https://github.com/acoustid/chromaprint/tree/3b38c100022bdfb49be7797c4828a476f1621d55/src/3rdparty/kissfft",
+    "files": [
+      "ffmpeg/kissfft/src__3rdparty__kissfft__COPYING",
+      "ffmpeg/kissfft/src__3rdparty__kissfft__LICENSES__BSD-3-Clause"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "dav1d",
+    "version": "6c7bee685677fd997a431302be4fea8ea4017606",
+    "license": "BSD-2-Clause",
+    "source": "https://code.videolan.org/videolan/dav1d/-/tree/6c7bee685677fd997a431302be4fea8ea4017606",
+    "files": [
+      "ffmpeg/dav1d/COPYING"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "davs2",
+    "version": "b41cf117452e2d73d827f02d3e30aa20f1c721ac",
+    "license": "GPL-2.0-or-later",
+    "source": "https://github.com/pkuvcl/davs2/tree/b41cf117452e2d73d827f02d3e30aa20f1c721ac",
+    "files": [
+      "ffmpeg/davs2/COPYING"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "libdvdcss",
+    "version": "811ce97a1d4d1c9d936f4b2707f533a9ef768251",
+    "license": "GPL-2.0-or-later",
+    "source": "https://code.videolan.org/videolan/libdvdcss/-/tree/811ce97a1d4d1c9d936f4b2707f533a9ef768251",
+    "files": [
+      "ffmpeg/libdvdcss/COPYING"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "libdvdread",
+    "version": "0f30df53125b564ef45903714403ce0a1e6c5e9e",
+    "license": "GPL-2.0-or-later",
+    "source": "https://code.videolan.org/videolan/libdvdread/-/tree/0f30df53125b564ef45903714403ce0a1e6c5e9e",
+    "files": [
+      "ffmpeg/libdvdread/COPYING"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "libdvdnav",
+    "version": "8147ccd35e5aae4afdd21171cf7b6b4d8f179d28",
+    "license": "GPL-2.0-or-later",
+    "source": "https://code.videolan.org/videolan/libdvdnav/-/tree/8147ccd35e5aae4afdd21171cf7b6b4d8f179d28",
+    "files": [
+      "ffmpeg/libdvdnav/COPYING"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "NVIDIA codec headers",
+    "version": "f2053071ea93137255b6dcf42e9b4c9e0965a44e",
+    "license": "MIT",
+    "source": "https://github.com/FFmpeg/nv-codec-headers/tree/f2053071ea93137255b6dcf42e9b4c9e0965a44e",
+    "files": [
+      "ffmpeg/nv-codec-headers/include__ffnvcodec__dynlink_cuda.h.notice.txt",
+      "ffmpeg/nv-codec-headers/include__ffnvcodec__dynlink_cuviddec.h.notice.txt",
+      "ffmpeg/nv-codec-headers/include__ffnvcodec__dynlink_loader.h.notice.txt",
+      "ffmpeg/nv-codec-headers/include__ffnvcodec__dynlink_nvcuvid.h.notice.txt",
+      "ffmpeg/nv-codec-headers/include__ffnvcodec__nvEncodeAPI.h.notice.txt"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "frei0r header",
+    "version": "f09dad3aeb8160244febac49589e47a1513549d4",
+    "license": "GPL-2.0-or-later",
+    "source": "https://github.com/dyne/frei0r/tree/f09dad3aeb8160244febac49589e47a1513549d4",
+    "files": [
+      "ffmpeg/frei0r/COPYING"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "Game_Music_Emu",
+    "version": "8238afd9503a59ffcec0e2685584d5ce819ad7c6",
+    "license": "LGPL-2.1-or-later AND MIT",
+    "source": "https://github.com/libgme/game-music-emu/tree/8238afd9503a59ffcec0e2685584d5ce819ad7c6",
+    "files": [
+      "ffmpeg/game_music_emu/license.txt",
+      "ffmpeg/game_music_emu/gme__ext__LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "kvazaar",
+    "version": "ec7562da7f5971f9fa3f984db358371e74bf3c7d",
+    "license": "BSD-3-Clause AND ISC",
+    "source": "https://github.com/ultravideo/kvazaar/tree/ec7562da7f5971f9fa3f984db358371e74bf3c7d",
+    "files": [
+      "ffmpeg/kvazaar/LICENSE",
+      "ffmpeg/kvazaar/src__threadwrapper__LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "LCEVCdec",
+    "version": "e295d8438ba554bc541fb269baa9cbd567b626a8",
+    "license": "BSD-3-Clause-Clear",
+    "source": "https://github.com/v-novaltd/LCEVCdec/tree/e295d8438ba554bc541fb269baa9cbd567b626a8",
+    "files": [
+      "ffmpeg/lcevcdec/LICENSE.md",
+      "ffmpeg/lcevcdec/COPYING"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "aribb24",
+    "version": "5e9be272f96e00f15a2f3c5f8ba7e124862aec38",
+    "license": "LGPL-3.0-or-later",
+    "source": "https://github.com/nkoriyama/aribb24/tree/5e9be272f96e00f15a2f3c5f8ba7e124862aec38",
+    "files": [
+      "ffmpeg/aribb24/COPYING"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "libaribcaption",
+    "version": "d59c9d6403645dd7e8098b02b887a6723b15259b",
+    "license": "MIT",
+    "source": "https://github.com/xqq/libaribcaption/tree/d59c9d6403645dd7e8098b02b887a6723b15259b",
+    "files": [
+      "ffmpeg/libaribcaption/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "libass",
+    "version": "21b5a54fceff49c126c201d4b51c6445287a5072",
+    "license": "ISC",
+    "source": "https://github.com/libass/libass/tree/21b5a54fceff49c126c201d4b51c6445287a5072",
+    "files": [
+      "ffmpeg/libass/COPYING"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "libbluray",
+    "version": "4613535451af402c6d72665e8cd88be1b29c9158",
+    "license": "LGPL-2.1-or-later",
+    "source": "https://code.videolan.org/videolan/libbluray/-/tree/4613535451af402c6d72665e8cd88be1b29c9158",
+    "files": [
+      "ffmpeg/libbluray/COPYING"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "libpsl",
+    "version": "88331dae18f1824ab033f7e77880cf65814fc21a",
+    "license": "MIT AND BSD-3-Clause",
+    "source": "https://github.com/rockdaboot/libpsl/tree/88331dae18f1824ab033f7e77880cf65814fc21a",
+    "files": [
+      "ffmpeg/libpsl/LICENSE",
+      "ffmpeg/libpsl/COPYING",
+      "ffmpeg/libpsl/src__LICENSE.chromium"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "Public Suffix List (in libpsl)",
+    "version": "ee4f2faaca9387a7cf3d433e68484b82c9542543",
+    "license": "MPL-2.0",
+    "source": "https://github.com/publicsuffix/list/tree/ee4f2faaca9387a7cf3d433e68484b82c9542543",
+    "files": [
+      "ffmpeg/public-suffix-list/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "nghttp2",
+    "version": "c785bf23f9d77966085ae1b32717f3e8c8d12090",
+    "license": "MIT",
+    "source": "https://github.com/nghttp2/nghttp2/tree/c785bf23f9d77966085ae1b32717f3e8c8d12090",
+    "files": [
+      "ffmpeg/nghttp2/COPYING",
+      "ffmpeg/nghttp2/lib__sfparse.c.notice.txt"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "nghttp3",
+    "version": "e06a63ac6a0267149b480cd7fe04c8ea9a366d9e",
+    "license": "MIT",
+    "source": "https://github.com/ngtcp2/nghttp3/tree/e06a63ac6a0267149b480cd7fe04c8ea9a366d9e",
+    "files": [
+      "ffmpeg/nghttp3/COPYING"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "sfparse (in nghttp3)",
+    "version": "4b313cfd2e1b389ae632b36dcd50402307289af2",
+    "license": "MIT",
+    "source": "https://github.com/ngtcp2/sfparse/tree/4b313cfd2e1b389ae632b36dcd50402307289af2",
+    "files": [
+      "ffmpeg/sfparse/COPYING"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "ngtcp2",
+    "version": "9595a0dda7990b95cc2ff728d2524d7db0a8b7f3",
+    "license": "MIT",
+    "source": "https://github.com/ngtcp2/ngtcp2/tree/9595a0dda7990b95cc2ff728d2524d7db0a8b7f3",
+    "files": [
+      "ffmpeg/ngtcp2/COPYING"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "curl",
+    "version": "d999cc6c6bb1f73ca60593355e522f97240317ad",
+    "license": "curl AND ISC",
+    "source": "https://github.com/curl/curl/tree/d999cc6c6bb1f73ca60593355e522f97240317ad",
+    "files": [
+      "ffmpeg/curl/COPYING",
+      "ffmpeg/curl/LICENSES__ISC.txt",
+      "ffmpeg/curl/lib__curlx__inet_ntop.c.notice.txt"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "libjxl",
+    "version": "a14f4e0ff32c07cbd19eae144c850e8bbfee2261",
+    "license": "BSD-3-Clause",
+    "source": "https://github.com/libjxl/libjxl/tree/a14f4e0ff32c07cbd19eae144c850e8bbfee2261",
+    "files": [
+      "ffmpeg/libjxl/LICENSE",
+      "ffmpeg/libjxl/PATENTS"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "Highway",
+    "version": "457c891775a7397bdb0376bb1031e6e027af1c48",
+    "license": "Apache-2.0 OR BSD-3-Clause",
+    "source": "https://github.com/google/highway/tree/457c891775a7397bdb0376bb1031e6e027af1c48",
+    "files": [
+      "ffmpeg/highway/LICENSE",
+      "ffmpeg/highway/LICENSE-BSD3"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "LAME",
+    "version": "r7153",
+    "license": "LGPL-2.0-or-later",
+    "source": "https://svn.code.sf.net/p/lame/svn/trunk/lame/?p=7153",
+    "files": [
+      "ffmpeg/lame/COPYING",
+      "ffmpeg/lame/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "Opus",
+    "version": "f1afc4222aff7c5456d27581ec618ae64158fbe1",
+    "license": "BSD-3-Clause",
+    "source": "https://github.com/xiph/opus/tree/f1afc4222aff7c5456d27581ec618ae64158fbe1",
+    "files": [
+      "ffmpeg/opus/COPYING",
+      "ffmpeg/opus/LICENSE_PLEASE_READ.txt"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "libplacebo",
+    "version": "e608e5b799b6515af2689fddbbed66ffae7b724c",
+    "license": "LGPL-2.1-or-later",
+    "source": "https://code.videolan.org/videolan/libplacebo/-/tree/e608e5b799b6515af2689fddbbed66ffae7b724c",
+    "files": [
+      "ffmpeg/libplacebo/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "fast_float",
+    "version": "97b54ca9e75f5303507699d27c6b4f4efe4641a1",
+    "license": "MIT OR Apache-2.0 OR BSL-1.0",
+    "source": "https://github.com/fastfloat/fast_float/tree/97b54ca9e75f5303507699d27c6b4f4efe4641a1",
+    "files": [
+      "ffmpeg/fast_float/LICENSE-MIT",
+      "ffmpeg/fast_float/LICENSE-APACHE",
+      "ffmpeg/fast_float/LICENSE-BOOST"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "glad",
+    "version": "73db193f853e2ee079bf3ca8a64aa2eaf6459043",
+    "license": "MIT AND Apache-2.0",
+    "source": "https://github.com/Dav1dde/glad/tree/73db193f853e2ee079bf3ca8a64aa2eaf6459043",
+    "files": [
+      "ffmpeg/glad/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "Mbed TLS",
+    "version": "v4.3.0",
+    "license": "Apache-2.0 OR GPL-2.0-or-later",
+    "source": "https://github.com/ARMmbed/mbedtls/tree/v4.3.0",
+    "files": [
+      "ffmpeg/mbed-tls/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "TF-PSA-Crypto",
+    "version": "1161f3fc92b07e4d9f88a80ea735891de20308a7",
+    "license": "Apache-2.0 OR GPL-2.0-or-later",
+    "source": "https://github.com/Mbed-TLS/TF-PSA-Crypto/tree/1161f3fc92b07e4d9f88a80ea735891de20308a7",
+    "files": [
+      "ffmpeg/tf-psa-crypto/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "librist",
+    "version": "a911bee8904d88beb1ccd3349ff9a3de1cadc1a6",
+    "license": "BSD-2-Clause",
+    "source": "https://code.videolan.org/rist/librist/-/tree/a911bee8904d88beb1ccd3349ff9a3de1cadc1a6",
+    "files": [
+      "ffmpeg/librist/COPYING"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "cJSON (in librist)",
+    "version": "a911bee8904d88beb1ccd3349ff9a3de1cadc1a6",
+    "license": "MIT",
+    "source": "https://code.videolan.org/rist/librist/-/tree/a911bee8904d88beb1ccd3349ff9a3de1cadc1a6/contrib/contrib_cJSON",
+    "files": [
+      "ffmpeg/cjson/contrib__contrib_cJSON__cjson__cJSON.c.notice.txt"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "LZ4 (in librist)",
+    "version": "a911bee8904d88beb1ccd3349ff9a3de1cadc1a6",
+    "license": "BSD-2-Clause",
+    "source": "https://code.videolan.org/rist/librist/-/tree/a911bee8904d88beb1ccd3349ff9a3de1cadc1a6/contrib/lz4",
+    "files": [
+      "ffmpeg/lz4/contrib__lz4__lz4.c.notice.txt"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "GLib",
+    "version": "5cf924587ed152260d85c6ca8733546bcad5ee42",
+    "license": "LGPL-2.1-or-later",
+    "source": "https://github.com/GNOME/glib/tree/5cf924587ed152260d85c6ca8733546bcad5ee42",
+    "files": [
+      "ffmpeg/glib/COPYING",
+      "ffmpeg/glib/LICENSES__LGPL-2.1-or-later.txt",
+      "ffmpeg/glib/LICENSES__MIT.txt",
+      "ffmpeg/glib/LICENSES__CC0-1.0.txt",
+      "ffmpeg/glib/LICENSES__Apache-2.0.txt",
+      "ffmpeg/glib/LICENSES__LLVM-exception.txt",
+      "ffmpeg/glib/LICENSES__AFL-2.0.txt",
+      "ffmpeg/glib/LICENSES__MPL-1.1.txt"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "GVDB (in GLib)",
+    "version": "93b9891602b0428e1303ba6e94b46de6a11314f8",
+    "license": "LGPL-2.1-or-later",
+    "source": "https://gitlab.gnome.org/GNOME/gvdb/-/tree/93b9891602b0428e1303ba6e94b46de6a11314f8",
+    "files": [
+      "ffmpeg/gvdb/COPYING",
+      "ffmpeg/gvdb/LICENSES__LGPL-2.1-or-later.txt"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "proxy-libintl (in GLib)",
+    "version": "0.5",
+    "license": "LGPL-2.0-or-later",
+    "source": "https://github.com/frida/proxy-libintl/tree/0.5",
+    "files": [
+      "ffmpeg/proxy-libintl/COPYING"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "cairo",
+    "version": "07adef44b00a9765e9bdb92c4e6f3772debc83c2",
+    "license": "LGPL-2.1-only OR MPL-1.1",
+    "source": "https://gitlab.freedesktop.org/cairo/cairo/-/tree/07adef44b00a9765e9bdb92c4e6f3772debc83c2",
+    "files": [
+      "ffmpeg/cairo/COPYING",
+      "ffmpeg/cairo/COPYING-LGPL-2.1",
+      "ffmpeg/cairo/COPYING-MPL-1.1"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "Pango",
+    "version": "6bd640fdbdfe4d751cc17e0fff25caa6a372d303",
+    "license": "LGPL-2.0-or-later",
+    "source": "https://github.com/GNOME/pango/tree/6bd640fdbdfe4d751cc17e0fff25caa6a372d303",
+    "files": [
+      "ffmpeg/pango/COPYING"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "librsvg",
+    "version": "a6ab2529560de5e17551a9ca3ed9e8a9b9bc9a2e",
+    "license": "LGPL-2.1-or-later",
+    "source": "https://github.com/GNOME/librsvg/tree/a6ab2529560de5e17551a9ca3ed9e8a9b9bc9a2e",
+    "files": [
+      "ffmpeg/librsvg/COPYING.LIB"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "libssh",
+    "version": "5138d46fd3b844d525b05938bf55a6d0d924c8d2",
+    "license": "LGPL-2.1-or-later AND BSD-2-Clause AND BSD-3-Clause AND ISC AND MIT",
+    "source": "https://gitlab.com/libssh/libssh-mirror/-/tree/5138d46fd3b844d525b05938bf55a6d0d924c8d2",
+    "files": [
+      "ffmpeg/libssh/COPYING",
+      "ffmpeg/libssh/src__external__bcrypt_pbkdf.c.notice.txt",
+      "ffmpeg/libssh/src__external__blowfish.c.notice.txt",
+      "ffmpeg/libssh/src__external__libcrux_mlkem768_sha3.c.notice.txt",
+      "ffmpeg/libssh/src__external__sntrup761.c.notice.txt"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "libtheora",
+    "version": "28fd5ec77f0ad0e07a371cef1047828116f6bd8a",
+    "license": "BSD-3-Clause",
+    "source": "https://github.com/xiph/theora/tree/28fd5ec77f0ad0e07a371cef1047828116f6bd8a",
+    "files": [
+      "ffmpeg/libtheora/COPYING",
+      "ffmpeg/libtheora/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "libvpx",
+    "version": "7e000a41a7727d5b9477dbbe5727431560d6a16c",
+    "license": "BSD-3-Clause AND ISC",
+    "source": "https://chromium.googlesource.com/webm/libvpx/+/7e000a41a7727d5b9477dbbe5727431560d6a16c",
+    "files": [
+      "ffmpeg/libvpx/LICENSE",
+      "ffmpeg/libvpx/PATENTS",
+      "ffmpeg/libvpx/third_party__x86inc__LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "libwebp",
+    "version": "67b8354c37d21f36d6d5cdd027ca0bcf94d3243d",
+    "license": "BSD-3-Clause",
+    "source": "https://chromium.googlesource.com/webm/libwebp/+/67b8354c37d21f36d6d5cdd027ca0bcf94d3243d",
+    "files": [
+      "ffmpeg/libwebp/COPYING",
+      "ffmpeg/libwebp/PATENTS"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "ZeroMQ",
+    "version": "46493370217ac135246617fa2f6ac819d8b61bfc",
+    "license": "MPL-2.0",
+    "source": "https://github.com/zeromq/libzmq/tree/46493370217ac135246617fa2f6ac819d8b61bfc",
+    "files": [
+      "ffmpeg/zeromq/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "wepoll (in ZeroMQ)",
+    "version": "46493370217ac135246617fa2f6ac819d8b61bfc",
+    "license": "BSD-2-Clause",
+    "source": "https://github.com/zeromq/libzmq/tree/46493370217ac135246617fa2f6ac819d8b61bfc/external/wepoll",
+    "files": [
+      "ffmpeg/wepoll/external__wepoll__license.txt"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "LV2",
+    "version": "3c57dae600a5ad8d05acd53ee3490f7d91cb7be6",
+    "license": "ISC AND 0BSD",
+    "source": "https://github.com/lv2/lv2/tree/3c57dae600a5ad8d05acd53ee3490f7d91cb7be6",
+    "files": [
+      "ffmpeg/lv2/COPYING",
+      "ffmpeg/lv2/LICENSES__ISC.txt",
+      "ffmpeg/lv2/LICENSES__0BSD.txt"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "serd",
+    "version": "b621b0bc790d1e8102d3138ead16b974ddda8432",
+    "license": "ISC AND BSD-3-Clause AND 0BSD",
+    "source": "https://github.com/drobilla/serd/tree/b621b0bc790d1e8102d3138ead16b974ddda8432",
+    "files": [
+      "ffmpeg/serd/COPYING",
+      "ffmpeg/serd/LICENSES__ISC.txt",
+      "ffmpeg/serd/LICENSES__BSD-3-Clause.txt",
+      "ffmpeg/serd/LICENSES__0BSD.txt"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "sord",
+    "version": "4b5232bb91e7f2f1b84df384494d073fabbcd312",
+    "license": "ISC AND BSD-3-Clause AND 0BSD",
+    "source": "https://github.com/drobilla/sord/tree/4b5232bb91e7f2f1b84df384494d073fabbcd312",
+    "files": [
+      "ffmpeg/sord/COPYING",
+      "ffmpeg/sord/LICENSES__ISC.txt",
+      "ffmpeg/sord/LICENSES__BSD-3-Clause.txt",
+      "ffmpeg/sord/LICENSES__0BSD.txt"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "zix",
+    "version": "17d632393f5addb6fa24dda2927b96515407cca7",
+    "license": "ISC AND 0BSD",
+    "source": "https://github.com/drobilla/zix/tree/17d632393f5addb6fa24dda2927b96515407cca7",
+    "files": [
+      "ffmpeg/zix/COPYING",
+      "ffmpeg/zix/LICENSES__ISC.txt",
+      "ffmpeg/zix/LICENSES__0BSD.txt"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "sratom",
+    "version": "9e8ee84eed502e6030ce8bb49694fd28542b08fc",
+    "license": "ISC AND 0BSD",
+    "source": "https://github.com/lv2/sratom/tree/9e8ee84eed502e6030ce8bb49694fd28542b08fc",
+    "files": [
+      "ffmpeg/sratom/COPYING",
+      "ffmpeg/sratom/LICENSES__ISC.txt",
+      "ffmpeg/sratom/LICENSES__0BSD.txt"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "lilv",
+    "version": "4b8f30055fa5cb4134a2eb45fc1555bc04289314",
+    "license": "ISC AND 0BSD",
+    "source": "https://github.com/lv2/lilv/tree/4b8f30055fa5cb4134a2eb45fc1555bc04289314",
+    "files": [
+      "ffmpeg/lilv/COPYING",
+      "ffmpeg/lilv/LICENSES__ISC.txt",
+      "ffmpeg/lilv/LICENSES__0BSD.txt"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "Intel VPL dispatcher",
+    "version": "412c5cffe3022d5ebb8a955c3b30afe7bd2e3929",
+    "license": "MIT",
+    "source": "https://github.com/intel/libvpl/tree/412c5cffe3022d5ebb8a955c3b30afe7bd2e3929",
+    "files": [
+      "ffmpeg/libvpl/LICENSE",
+      "ffmpeg/libvpl/third-party-programs.txt"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "OpenAL Soft",
+    "version": "0609c8df5848040a13d67d790ac65ed95fad265f",
+    "license": "LGPL-2.0-or-later AND BSD-3-Clause AND Apache-2.0 AND MIT",
+    "source": "https://github.com/kcat/openal-soft/tree/0609c8df5848040a13d67d790ac65ed95fad265f",
+    "files": [
+      "ffmpeg/openal-soft/COPYING",
+      "ffmpeg/openal-soft/LICENSE.BSD-3-Clause.txt",
+      "ffmpeg/openal-soft/LICENSE.Apache-2.0.txt",
+      "ffmpeg/openal-soft/core__bs2b.cpp.notice.txt"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "PFFFT (in OpenAL Soft)",
+    "version": "0609c8df5848040a13d67d790ac65ed95fad265f",
+    "license": "LicenseRef-FFTPACK",
+    "source": "https://github.com/kcat/openal-soft/tree/0609c8df5848040a13d67d790ac65ed95fad265f/LICENSE-pffft",
+    "files": [
+      "ffmpeg/pffft/LICENSE-pffft"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "fmt (in OpenAL Soft)",
+    "version": "11.2.0",
+    "license": "MIT",
+    "source": "https://github.com/kcat/openal-soft/tree/0609c8df5848040a13d67d790ac65ed95fad265f/fmt-11.2.0",
+    "files": [
+      "ffmpeg/fmt/fmt-11.2.0__LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "Microsoft GSL (in OpenAL Soft)",
+    "version": "0609c8df5848040a13d67d790ac65ed95fad265f",
+    "license": "MIT",
+    "source": "https://github.com/kcat/openal-soft/tree/0609c8df5848040a13d67d790ac65ed95fad265f/gsl",
+    "files": [
+      "ffmpeg/gsl/gsl__LICENSE",
+      "ffmpeg/gsl/gsl__ThirdPartyNotices.txt"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "OpenAPV",
+    "version": "3f0291391dbb1fbc27229b2543aad4ce778b0d72",
+    "license": "BSD-3-Clause",
+    "source": "https://github.com/AcademySoftwareFoundation/openapv/tree/3f0291391dbb1fbc27229b2543aad4ce778b0d72",
+    "files": [
+      "ffmpeg/openapv/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "opencore-amr",
+    "version": "7dba8c32238418ce0b316a852b2224df586ca896",
+    "license": "Apache-2.0",
+    "source": "https://sourceforge.net/p/opencore-amr/code/ci/7dba8c32238418ce0b316a852b2224df586ca896/tree/",
+    "files": [
+      "ffmpeg/opencore-amr/LICENSE",
+      "ffmpeg/opencore-amr/opencore__NOTICE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "OpenH264",
+    "version": "1bca62311e447fd9c39fc93de2c4b96cd5ce971c",
+    "license": "BSD-2-Clause",
+    "source": "https://github.com/cisco/openh264/tree/1bca62311e447fd9c39fc93de2c4b96cd5ce971c",
+    "files": [
+      "ffmpeg/openh264/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "OpenJPEG",
+    "version": "8314119b067c0fc77834731168daaebd379fdb12",
+    "license": "BSD-2-Clause",
+    "source": "https://github.com/uclouvain/openjpeg/tree/8314119b067c0fc77834731168daaebd379fdb12",
+    "files": [
+      "ffmpeg/openjpeg/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "libopenmpt",
+    "version": "ad7ba02b3fd1212e65cca02c41476af4368491ce",
+    "license": "BSD-3-Clause",
+    "source": "https://github.com/OpenMPT/openmpt/tree/ad7ba02b3fd1212e65cca02c41476af4368491ce",
+    "files": [
+      "ffmpeg/libopenmpt/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "minimp3 (in libopenmpt)",
+    "version": "ad7ba02b3fd1212e65cca02c41476af4368491ce",
+    "license": "CC0-1.0",
+    "source": "https://github.com/OpenMPT/openmpt/tree/ad7ba02b3fd1212e65cca02c41476af4368491ce/include/minimp3",
+    "files": [
+      "ffmpeg/minimp3/include__minimp3__LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "rav1e",
+    "version": "31435de9d76fddd38f6dcc31d4014574cebb2092",
+    "license": "BSD-2-Clause AND LicenseRef-AOM-Patent-License-1.0",
+    "source": "https://github.com/xiph/rav1e/tree/31435de9d76fddd38f6dcc31d4014574cebb2092",
+    "files": [
+      "ffmpeg/rav1e/LICENSE",
+      "ffmpeg/rav1e/PATENTS"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "Rubber Band Library",
+    "version": "e4296ac80b1170018a110bc326fd0d45a0eb27d6",
+    "license": "GPL-2.0-or-later",
+    "source": "https://github.com/breakfastquay/rubberband/tree/e4296ac80b1170018a110bc326fd0d45a0eb27d6",
+    "files": [
+      "ffmpeg/rubberband/COPYING"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "snappy",
+    "version": "946606459314e55d029c85f9a8c46f8809467f0f",
+    "license": "BSD-3-Clause",
+    "source": "https://github.com/google/snappy/tree/946606459314e55d029c85f9a8c46f8809467f0f",
+    "files": [
+      "ffmpeg/snappy/COPYING"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "SoX Resampler library (libsoxr)",
+    "version": "945b592b70470e29f917f4de89b4281fbbd540c0",
+    "license": "LGPL-2.1-or-later AND LicenseRef-FFTPACK",
+    "source": "https://sourceforge.net/p/soxr/code/ci/945b592b70470e29f917f4de89b4281fbbd540c0/tree/",
+    "files": [
+      "ffmpeg/soxr/LICENCE",
+      "ffmpeg/soxr/COPYING.LGPL",
+      "ffmpeg/soxr/src__pffft.c.notice.txt"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "SRT",
+    "version": "23af65f7dafb0f65b80312b859f80aeece557924",
+    "license": "MPL-2.0",
+    "source": "https://github.com/Haivision/srt/tree/23af65f7dafb0f65b80312b859f80aeece557924",
+    "files": [
+      "ffmpeg/srt/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "SVT-AV1",
+    "version": "5fdf6b2f373bd96256bb6b45f892077b1b4431d9",
+    "license": "BSD-3-Clause-Clear AND BSD-2-Clause AND BSD-3-Clause AND MIT AND LicenseRef-AOM-Patent-License-1.0",
+    "source": "https://github.com/AOMediaCodec/SVT-AV1/tree/5fdf6b2f373bd96256bb6b45f892077b1b4431d9",
+    "files": [
+      "ffmpeg/svt-av1/LICENSE.md",
+      "ffmpeg/svt-av1/LICENSE-BSD2.md",
+      "ffmpeg/svt-av1/PATENTS.md",
+      "ffmpeg/svt-av1/third_party__fastfeat__LICENSE",
+      "ffmpeg/svt-av1/third_party__safestringlib__LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "TwoLAME",
+    "version": "6fced852d4d5cfad58cf9dbe3ea619b08e87d398",
+    "license": "LGPL-2.1-or-later",
+    "source": "https://github.com/njh/twolame/tree/6fced852d4d5cfad58cf9dbe3ea619b08e87d398",
+    "files": [
+      "ffmpeg/twolame/COPYING"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "uavs3d",
+    "version": "0e20d2c291853f196c68922a264bcd8471d75b68",
+    "license": "BSD-3-Clause",
+    "source": "https://github.com/uavs3/uavs3d/tree/0e20d2c291853f196c68922a264bcd8471d75b68",
+    "files": [
+      "ffmpeg/uavs3d/COPYING"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "libva",
+    "version": "f052e984e0c8bf10784198cc311b23c567b1367f",
+    "license": "MIT",
+    "source": "https://github.com/intel/libva/tree/f052e984e0c8bf10784198cc311b23c567b1367f",
+    "files": [
+      "ffmpeg/libva/COPYING"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "VapourSynth headers",
+    "version": "R82",
+    "license": "LGPL-2.1-or-later",
+    "source": "https://github.com/vapoursynth/vapoursynth/tree/R82",
+    "files": [
+      "ffmpeg/vapoursynth/COPYING.LESSER",
+      "ffmpeg/vapoursynth/include__VapourSynth4.h.notice.txt"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "vid.stab",
+    "version": "e2445c4081658318223762a696eb1c645c2d7168",
+    "license": "LGPL-2.1-or-later",
+    "source": "https://github.com/georgmartius/vid.stab/tree/e2445c4081658318223762a696eb1c645c2d7168",
+    "files": [
+      "ffmpeg/vid.stab/LICENSE",
+      "ffmpeg/vid.stab/COPYING.LESSER"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "VVenC",
+    "version": "7804c92e133983e5d81c88d0ae642201d73ee457",
+    "license": "BSD-3-Clause-Clear AND BSD-3-Clause",
+    "source": "https://github.com/fraunhoferhhi/vvenc/tree/7804c92e133983e5d81c88d0ae642201d73ee457",
+    "files": [
+      "ffmpeg/vvenc/LICENSE.txt",
+      "ffmpeg/vvenc/thirdparty__VTM_license.txt"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "JSON for Modern C++ (in VVenC)",
+    "version": "7804c92e133983e5d81c88d0ae642201d73ee457",
+    "license": "MIT",
+    "source": "https://github.com/fraunhoferhhi/vvenc/tree/7804c92e133983e5d81c88d0ae642201d73ee457/thirdparty/nlohmann_json",
+    "files": [
+      "ffmpeg/nlohmann-json/thirdparty__nlohmann_json__LICENSE.MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "SIMDe (in VVenC)",
+    "version": "7804c92e133983e5d81c88d0ae642201d73ee457",
+    "license": "MIT",
+    "source": "https://github.com/fraunhoferhhi/vvenc/tree/7804c92e133983e5d81c88d0ae642201d73ee457/thirdparty/simde",
+    "files": [
+      "ffmpeg/simde/thirdparty__simde__COPYING"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "x264",
+    "version": "0480cb05fa188d37ae87e8f4fd8f1aea3711f7ee",
+    "license": "GPL-2.0-or-later",
+    "source": "https://code.videolan.org/videolan/x264/-/tree/0480cb05fa188d37ae87e8f4fd8f1aea3711f7ee",
+    "files": [
+      "ffmpeg/x264/COPYING"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "x265",
+    "version": "217c4f9b88a06513afb7ea44d55b832d6618f80c",
+    "license": "GPL-2.0-or-later",
+    "source": "https://github.com/Multicorewareinc/x265/tree/217c4f9b88a06513afb7ea44d55b832d6618f80c",
+    "files": [
+      "ffmpeg/x265/COPYING"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "HDR10+ code and json11 (in x265)",
+    "version": "217c4f9b88a06513afb7ea44d55b832d6618f80c",
+    "license": "GPL-2.0-or-later AND MIT",
+    "source": "https://github.com/Multicorewareinc/x265/tree/217c4f9b88a06513afb7ea44d55b832d6618f80c/source/dynamicHDR10",
+    "files": [
+      "ffmpeg/x265-dynamichdr10/source__dynamicHDR10__LICENSE.txt",
+      "ffmpeg/x265-dynamichdr10/source__dynamicHDR10__json11__LICENSE.txt"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "xavs2",
+    "version": "eae1e8b9d12468059bdd7dee893508e470fa83d8",
+    "license": "GPL-2.0-or-later",
+    "source": "https://github.com/pkuvcl/xavs2/tree/eae1e8b9d12468059bdd7dee893508e470fa83d8",
+    "files": [
+      "ffmpeg/xavs2/COPYING"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "Xvid",
+    "version": "r2204",
+    "license": "GPL-2.0-or-later",
+    "source": "https://svn.xvid.org/trunk/xvidcore/?p=2204",
+    "files": [
+      "ffmpeg/xvid/LICENSE",
+      "ffmpeg/xvid/AUTHORS"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "zimg",
+    "version": "67e0603271c080e22c8429856dd4a8a56587e61e",
+    "license": "WTFPL",
+    "source": "https://github.com/sekrit-twc/zimg/tree/67e0603271c080e22c8429856dd4a8a56587e61e",
+    "files": [
+      "ffmpeg/zimg/COPYING"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "graphengine (in zimg)",
+    "version": "cb5b2ce13384ec2491f0c37256ea210034799f69",
+    "license": "WTFPL",
+    "source": "https://github.com/sekrit-twc/graphengine/tree/cb5b2ce13384ec2491f0c37256ea210034799f69",
+    "files": [
+      "ffmpeg/graphengine/COPYING"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "adler2 (Rust crate)",
+    "version": "2.0.1",
+    "license": "0BSD OR MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/adler2/2.0.1",
+    "files": [
+      "ffmpeg/rust-crates/adler2-2.0.1/LICENSE-0BSD",
+      "ffmpeg/rust-crates/adler2-2.0.1/LICENSE-APACHE",
+      "ffmpeg/rust-crates/adler2-2.0.1/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "ahash (Rust crate)",
+    "version": "0.8.12",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/ahash/0.8.12",
+    "files": [
+      "ffmpeg/rust-crates/ahash-0.8.12/LICENSE-APACHE",
+      "ffmpeg/rust-crates/ahash-0.8.12/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "aho-corasick (Rust crate)",
+    "version": "1.1.5",
+    "license": "Unlicense OR MIT",
+    "source": "https://crates.io/crates/aho-corasick/1.1.5",
+    "files": [
+      "ffmpeg/rust-crates/aho-corasick-1.1.5/COPYING",
+      "ffmpeg/rust-crates/aho-corasick-1.1.5/LICENSE-MIT",
+      "ffmpeg/rust-crates/aho-corasick-1.1.5/UNLICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "aligned (Rust crate)",
+    "version": "0.4.2",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/aligned/0.4.2",
+    "files": [
+      "ffmpeg/rust-crates/aligned-0.4.2/LICENSE-APACHE",
+      "ffmpeg/rust-crates/aligned-0.4.2/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "aligned-vec (Rust crate)",
+    "version": "0.6.4",
+    "license": "MIT",
+    "source": "https://crates.io/crates/aligned-vec/0.6.4",
+    "files": [
+      "ffmpeg/rust-crates/aligned-vec-0.6.4/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "anyhow (Rust crate)",
+    "version": "1.0.98",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/anyhow/1.0.98",
+    "files": [
+      "ffmpeg/rust-crates/anyhow-1.0.98/LICENSE-APACHE",
+      "ffmpeg/rust-crates/anyhow-1.0.98/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "approx (Rust crate)",
+    "version": "0.5.1",
+    "license": "Apache-2.0",
+    "source": "https://crates.io/crates/approx/0.5.1",
+    "files": [
+      "ffmpeg/rust-crates/approx-0.5.1/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "arrayvec (Rust crate)",
+    "version": "0.7.6",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/arrayvec/0.7.6",
+    "files": [
+      "ffmpeg/rust-crates/arrayvec-0.7.6/LICENSE-APACHE",
+      "ffmpeg/rust-crates/arrayvec-0.7.6/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "as-slice (Rust crate)",
+    "version": "0.2.1",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/as-slice/0.2.1",
+    "files": [
+      "ffmpeg/rust-crates/as-slice-0.2.1/LICENSE-APACHE",
+      "ffmpeg/rust-crates/as-slice-0.2.1/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "av-data (Rust crate)",
+    "version": "0.4.4",
+    "license": "MIT",
+    "source": "https://crates.io/crates/av-data/0.4.4",
+    "files": [
+      "ffmpeg/rust-crates/av-data-0.4.4/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "av-scenechange (Rust crate)",
+    "version": "0.14.1",
+    "license": "MIT",
+    "source": "https://crates.io/crates/av-scenechange/0.14.1",
+    "files": [
+      "ffmpeg/rust-crates/av-scenechange-0.14.1/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "av1-grain (Rust crate)",
+    "version": "0.2.4",
+    "license": "BSD-2-Clause",
+    "source": "https://crates.io/crates/av1-grain/0.2.4",
+    "files": [
+      "ffmpeg/rust-crates/av1-grain-0.2.4/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "bitflags (Rust crate)",
+    "version": "2.13.2",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/bitflags/2.13.2",
+    "files": [
+      "ffmpeg/rust-crates/bitflags-2.13.2/LICENSE-APACHE",
+      "ffmpeg/rust-crates/bitflags-2.13.2/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "bitreader (Rust crate)",
+    "version": "0.3.11",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/bitreader/0.3.11",
+    "files": [
+      "ffmpeg/rust-crates/bitreader-0.3.11/LICENSE-APACHE",
+      "ffmpeg/rust-crates/bitreader-0.3.11/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "bitstream-io (Rust crate)",
+    "version": "4.2.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/bitstream-io/4.2.0",
+    "files": [
+      "ffmpeg/rust-crates/bitstream-io-4.2.0/LICENSE-APACHE",
+      "ffmpeg/rust-crates/bitstream-io-4.2.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "byte-slice-cast (Rust crate)",
+    "version": "1.2.3",
+    "license": "MIT",
+    "source": "https://crates.io/crates/byte-slice-cast/1.2.3",
+    "files": [
+      "ffmpeg/rust-crates/byte-slice-cast-1.2.3/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "bytemuck (Rust crate)",
+    "version": "1.25.2",
+    "license": "Zlib OR Apache-2.0 OR MIT",
+    "source": "https://crates.io/crates/bytemuck/1.25.2",
+    "files": [
+      "ffmpeg/rust-crates/bytemuck-1.25.2/LICENSE-APACHE",
+      "ffmpeg/rust-crates/bytemuck-1.25.2/LICENSE-MIT",
+      "ffmpeg/rust-crates/bytemuck-1.25.2/LICENSE-ZLIB"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "byteorder (Rust crate)",
+    "version": "1.5.0",
+    "license": "Unlicense OR MIT",
+    "source": "https://crates.io/crates/byteorder/1.5.0",
+    "files": [
+      "ffmpeg/rust-crates/byteorder-1.5.0/COPYING",
+      "ffmpeg/rust-crates/byteorder-1.5.0/LICENSE-MIT",
+      "ffmpeg/rust-crates/byteorder-1.5.0/UNLICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "byteorder-lite (Rust crate)",
+    "version": "0.1.0",
+    "license": "Unlicense OR MIT",
+    "source": "https://crates.io/crates/byteorder-lite/0.1.0",
+    "files": [
+      "ffmpeg/rust-crates/byteorder-lite-0.1.0/LICENSE-MIT",
+      "ffmpeg/rust-crates/byteorder-lite-0.1.0/UNLICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "bytes (Rust crate)",
+    "version": "1.12.1",
+    "license": "MIT",
+    "source": "https://crates.io/crates/bytes/1.12.1",
+    "files": [
+      "ffmpeg/rust-crates/bytes-1.12.1/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "cairo-rs (Rust crate)",
+    "version": "0.22.9",
+    "license": "MIT",
+    "source": "https://crates.io/crates/cairo-rs/0.22.9",
+    "files": [
+      "ffmpeg/rust-crates/cairo-rs-0.22.9/COPYRIGHT",
+      "ffmpeg/rust-crates/cairo-rs-0.22.9/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "cairo-sys-rs (Rust crate)",
+    "version": "0.22.9",
+    "license": "MIT",
+    "source": "https://crates.io/crates/cairo-sys-rs/0.22.9",
+    "files": [
+      "ffmpeg/rust-crates/cairo-sys-rs-0.22.9/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "cast (Rust crate)",
+    "version": "0.3.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/cast/0.3.0",
+    "files": [
+      "ffmpeg/rust-crates/cast-0.3.0/LICENSE-APACHE",
+      "ffmpeg/rust-crates/cast-0.3.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "cfg-if (Rust crate)",
+    "version": "1.0.1",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/cfg-if/1.0.1",
+    "files": [
+      "ffmpeg/rust-crates/cfg-if-1.0.1/LICENSE-APACHE",
+      "ffmpeg/rust-crates/cfg-if-1.0.1/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "cfg-if (Rust crate)",
+    "version": "1.0.5",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/cfg-if/1.0.5",
+    "files": [
+      "ffmpeg/rust-crates/cfg-if-1.0.5/LICENSE-APACHE",
+      "ffmpeg/rust-crates/cfg-if-1.0.5/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "color_quant (Rust crate)",
+    "version": "1.1.0",
+    "license": "MIT",
+    "source": "https://crates.io/crates/color_quant/1.1.0",
+    "files": [
+      "ffmpeg/rust-crates/color_quant-1.1.0/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "core2 (Rust crate)",
+    "version": "0.4.0",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://crates.io/crates/core2/0.4.0",
+    "files": [
+      "ffmpeg/rust-crates/core2-0.4.0/LICENSE-APACHE",
+      "ffmpeg/rust-crates/core2-0.4.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "core_detect (Rust crate)",
+    "version": "1.0.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/core_detect/1.0.0",
+    "files": [
+      "ffmpeg/rust-crates/core_detect-1.0.0/LICENSE-APACHE",
+      "ffmpeg/rust-crates/core_detect-1.0.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "crc32fast (Rust crate)",
+    "version": "1.5.3",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/crc32fast/1.5.3",
+    "files": [
+      "ffmpeg/rust-crates/crc32fast-1.5.3/LICENSE-APACHE",
+      "ffmpeg/rust-crates/crc32fast-1.5.3/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "crossbeam-deque (Rust crate)",
+    "version": "0.8.6",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/crossbeam-deque/0.8.6",
+    "files": [
+      "ffmpeg/rust-crates/crossbeam-deque-0.8.6/LICENSE-APACHE",
+      "ffmpeg/rust-crates/crossbeam-deque-0.8.6/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "crossbeam-deque (Rust crate)",
+    "version": "0.8.8",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/crossbeam-deque/0.8.8",
+    "files": [
+      "ffmpeg/rust-crates/crossbeam-deque-0.8.8/LICENSE-APACHE",
+      "ffmpeg/rust-crates/crossbeam-deque-0.8.8/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "crossbeam-epoch (Rust crate)",
+    "version": "0.9.18",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/crossbeam-epoch/0.9.18",
+    "files": [
+      "ffmpeg/rust-crates/crossbeam-epoch-0.9.18/LICENSE-APACHE",
+      "ffmpeg/rust-crates/crossbeam-epoch-0.9.18/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "crossbeam-epoch (Rust crate)",
+    "version": "0.9.21",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/crossbeam-epoch/0.9.21",
+    "files": [
+      "ffmpeg/rust-crates/crossbeam-epoch-0.9.21/LICENSE-APACHE",
+      "ffmpeg/rust-crates/crossbeam-epoch-0.9.21/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "crossbeam-utils (Rust crate)",
+    "version": "0.8.21",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/crossbeam-utils/0.8.21",
+    "files": [
+      "ffmpeg/rust-crates/crossbeam-utils-0.8.21/LICENSE-APACHE",
+      "ffmpeg/rust-crates/crossbeam-utils-0.8.21/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "crossbeam-utils (Rust crate)",
+    "version": "0.8.23",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/crossbeam-utils/0.8.23",
+    "files": [
+      "ffmpeg/rust-crates/crossbeam-utils-0.8.23/LICENSE-APACHE",
+      "ffmpeg/rust-crates/crossbeam-utils-0.8.23/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "cssparser (Rust crate)",
+    "version": "0.37.0",
+    "license": "MPL-2.0",
+    "source": "https://crates.io/crates/cssparser/0.37.0",
+    "files": [
+      "ffmpeg/rust-crates/cssparser-0.37.0/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "cssparser-color (Rust crate)",
+    "version": "0.5.0",
+    "license": "MPL-2.0",
+    "source": "https://crates.io/crates/cssparser-color/0.5.0",
+    "files": [
+      "ffmpeg/rust-crates/cssparser-color-0.5.0/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "data-url (Rust crate)",
+    "version": "0.3.2",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/data-url/0.3.2",
+    "files": [
+      "ffmpeg/rust-crates/data-url-0.3.2/LICENSE-APACHE",
+      "ffmpeg/rust-crates/data-url-0.3.2/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "dav1d (Rust crate)",
+    "version": "0.11.1",
+    "license": "MIT",
+    "source": "https://crates.io/crates/dav1d/0.11.1",
+    "files": [
+      "ffmpeg/rust-crates/dav1d-0.11.1/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "dav1d-sys (Rust crate)",
+    "version": "0.8.3",
+    "license": "MIT",
+    "source": "https://crates.io/crates/dav1d-sys/0.8.3",
+    "files": [
+      "ffmpeg/rust-crates/dav1d-sys-0.8.3/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "derive_more (Rust crate)",
+    "version": "2.1.1",
+    "license": "MIT",
+    "source": "https://crates.io/crates/derive_more/2.1.1",
+    "files": [
+      "ffmpeg/rust-crates/derive_more-2.1.1/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "dtoa (Rust crate)",
+    "version": "1.0.11",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/dtoa/1.0.11",
+    "files": [
+      "ffmpeg/rust-crates/dtoa-1.0.11/LICENSE-APACHE",
+      "ffmpeg/rust-crates/dtoa-1.0.11/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "dtoa-short (Rust crate)",
+    "version": "0.3.5",
+    "license": "MPL-2.0",
+    "source": "https://crates.io/crates/dtoa-short/0.3.5",
+    "files": [
+      "ffmpeg/rust-crates/dtoa-short-0.3.5/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "either (Rust crate)",
+    "version": "1.15.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/either/1.15.0",
+    "files": [
+      "ffmpeg/rust-crates/either-1.15.0/LICENSE-APACHE",
+      "ffmpeg/rust-crates/either-1.15.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "either (Rust crate)",
+    "version": "1.19.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/either/1.19.0",
+    "files": [
+      "ffmpeg/rust-crates/either-1.19.0/LICENSE-APACHE",
+      "ffmpeg/rust-crates/either-1.19.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "encoding_rs (Rust crate)",
+    "version": "0.8.42",
+    "license": "(Apache-2.0 OR MIT) AND BSD-3-Clause",
+    "source": "https://crates.io/crates/encoding_rs/0.8.42",
+    "files": [
+      "ffmpeg/rust-crates/encoding_rs-0.8.42/COPYRIGHT",
+      "ffmpeg/rust-crates/encoding_rs-0.8.42/LICENSE-APACHE",
+      "ffmpeg/rust-crates/encoding_rs-0.8.42/LICENSE-MIT",
+      "ffmpeg/rust-crates/encoding_rs-0.8.42/LICENSE-WHATWG"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "equator (Rust crate)",
+    "version": "0.4.2",
+    "license": "MIT",
+    "source": "https://crates.io/crates/equator/0.4.2",
+    "files": [
+      "ffmpeg/rust-crates/equator-0.4.2/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "fallible_collections (Rust crate)",
+    "version": "0.4.9",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/fallible_collections/0.4.9",
+    "files": [
+      "ffmpeg/rust-crates/fallible_collections-0.4.9/LICENSE-APACHE",
+      "ffmpeg/rust-crates/fallible_collections-0.4.9/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "fdeflate (Rust crate)",
+    "version": "0.3.7",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/fdeflate/0.3.7",
+    "files": [
+      "ffmpeg/rust-crates/fdeflate-0.3.7/LICENSE-APACHE",
+      "ffmpeg/rust-crates/fdeflate-0.3.7/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "flate2 (Rust crate)",
+    "version": "1.1.10",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/flate2/1.1.10",
+    "files": [
+      "ffmpeg/rust-crates/flate2-1.1.10/LICENSE-APACHE",
+      "ffmpeg/rust-crates/flate2-1.1.10/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "float-cmp (Rust crate)",
+    "version": "0.10.0",
+    "license": "MIT",
+    "source": "https://crates.io/crates/float-cmp/0.10.0",
+    "files": [
+      "ffmpeg/rust-crates/float-cmp-0.10.0/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "form_urlencoded (Rust crate)",
+    "version": "1.2.2",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/form_urlencoded/1.2.2",
+    "files": [
+      "ffmpeg/rust-crates/form_urlencoded-1.2.2/LICENSE-APACHE",
+      "ffmpeg/rust-crates/form_urlencoded-1.2.2/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "futures-channel (Rust crate)",
+    "version": "0.3.34",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/futures-channel/0.3.34",
+    "files": [
+      "ffmpeg/rust-crates/futures-channel-0.3.34/LICENSE-APACHE",
+      "ffmpeg/rust-crates/futures-channel-0.3.34/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "futures-core (Rust crate)",
+    "version": "0.3.34",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/futures-core/0.3.34",
+    "files": [
+      "ffmpeg/rust-crates/futures-core-0.3.34/LICENSE-APACHE",
+      "ffmpeg/rust-crates/futures-core-0.3.34/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "futures-executor (Rust crate)",
+    "version": "0.3.34",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/futures-executor/0.3.34",
+    "files": [
+      "ffmpeg/rust-crates/futures-executor-0.3.34/LICENSE-APACHE",
+      "ffmpeg/rust-crates/futures-executor-0.3.34/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "futures-io (Rust crate)",
+    "version": "0.3.34",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/futures-io/0.3.34",
+    "files": [
+      "ffmpeg/rust-crates/futures-io-0.3.34/LICENSE-APACHE",
+      "ffmpeg/rust-crates/futures-io-0.3.34/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "futures-task (Rust crate)",
+    "version": "0.3.34",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/futures-task/0.3.34",
+    "files": [
+      "ffmpeg/rust-crates/futures-task-0.3.34/LICENSE-APACHE",
+      "ffmpeg/rust-crates/futures-task-0.3.34/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "futures-util (Rust crate)",
+    "version": "0.3.34",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/futures-util/0.3.34",
+    "files": [
+      "ffmpeg/rust-crates/futures-util-0.3.34/LICENSE-APACHE",
+      "ffmpeg/rust-crates/futures-util-0.3.34/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "gif (Rust crate)",
+    "version": "0.14.2",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/gif/0.14.2",
+    "files": [
+      "ffmpeg/rust-crates/gif-0.14.2/LICENSE-APACHE",
+      "ffmpeg/rust-crates/gif-0.14.2/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "gio (Rust crate)",
+    "version": "0.22.10",
+    "license": "MIT",
+    "source": "https://crates.io/crates/gio/0.22.10",
+    "files": [
+      "ffmpeg/rust-crates/gio-0.22.10/COPYRIGHT",
+      "ffmpeg/rust-crates/gio-0.22.10/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "gio-sys (Rust crate)",
+    "version": "0.22.9",
+    "license": "MIT",
+    "source": "https://crates.io/crates/gio-sys/0.22.9",
+    "files": [
+      "ffmpeg/rust-crates/gio-sys-0.22.9/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "glib (Rust crate)",
+    "version": "0.22.10",
+    "license": "MIT",
+    "source": "https://crates.io/crates/glib/0.22.10",
+    "files": [
+      "ffmpeg/rust-crates/glib-0.22.10/COPYRIGHT",
+      "ffmpeg/rust-crates/glib-0.22.10/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "glib-sys (Rust crate)",
+    "version": "0.22.9",
+    "license": "MIT",
+    "source": "https://crates.io/crates/glib-sys/0.22.9",
+    "files": [
+      "ffmpeg/rust-crates/glib-sys-0.22.9/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "gobject-sys (Rust crate)",
+    "version": "0.22.9",
+    "license": "MIT",
+    "source": "https://crates.io/crates/gobject-sys/0.22.9",
+    "files": [
+      "ffmpeg/rust-crates/gobject-sys-0.22.9/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "hashbrown (Rust crate)",
+    "version": "0.13.2",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/hashbrown/0.13.2",
+    "files": [
+      "ffmpeg/rust-crates/hashbrown-0.13.2/LICENSE-APACHE",
+      "ffmpeg/rust-crates/hashbrown-0.13.2/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "icu_collections (Rust crate)",
+    "version": "2.4.0",
+    "license": "Unicode-3.0",
+    "source": "https://crates.io/crates/icu_collections/2.4.0",
+    "files": [
+      "ffmpeg/rust-crates/icu_collections-2.4.0/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "icu_locale_core (Rust crate)",
+    "version": "2.4.0",
+    "license": "Unicode-3.0",
+    "source": "https://crates.io/crates/icu_locale_core/2.4.0",
+    "files": [
+      "ffmpeg/rust-crates/icu_locale_core-2.4.0/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "icu_normalizer (Rust crate)",
+    "version": "2.4.0",
+    "license": "Unicode-3.0",
+    "source": "https://crates.io/crates/icu_normalizer/2.4.0",
+    "files": [
+      "ffmpeg/rust-crates/icu_normalizer-2.4.0/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "icu_normalizer_data (Rust crate)",
+    "version": "2.4.0",
+    "license": "Unicode-3.0",
+    "source": "https://crates.io/crates/icu_normalizer_data/2.4.0",
+    "files": [
+      "ffmpeg/rust-crates/icu_normalizer_data-2.4.0/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "icu_properties (Rust crate)",
+    "version": "2.4.0",
+    "license": "Unicode-3.0",
+    "source": "https://crates.io/crates/icu_properties/2.4.0",
+    "files": [
+      "ffmpeg/rust-crates/icu_properties-2.4.0/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "icu_properties_data (Rust crate)",
+    "version": "2.4.0",
+    "license": "Unicode-3.0",
+    "source": "https://crates.io/crates/icu_properties_data/2.4.0",
+    "files": [
+      "ffmpeg/rust-crates/icu_properties_data-2.4.0/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "icu_provider (Rust crate)",
+    "version": "2.4.0",
+    "license": "Unicode-3.0",
+    "source": "https://crates.io/crates/icu_provider/2.4.0",
+    "files": [
+      "ffmpeg/rust-crates/icu_provider-2.4.0/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "idna (Rust crate)",
+    "version": "1.1.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/idna/1.1.0",
+    "files": [
+      "ffmpeg/rust-crates/idna-1.1.0/LICENSE-APACHE",
+      "ffmpeg/rust-crates/idna-1.1.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "idna_adapter (Rust crate)",
+    "version": "1.2.2",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://crates.io/crates/idna_adapter/1.2.2",
+    "files": [
+      "ffmpeg/rust-crates/idna_adapter-1.2.2/LICENSE-APACHE",
+      "ffmpeg/rust-crates/idna_adapter-1.2.2/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "image (Rust crate)",
+    "version": "0.25.10",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/image/0.25.10",
+    "files": [
+      "ffmpeg/rust-crates/image-0.25.10/LICENSE-APACHE",
+      "ffmpeg/rust-crates/image-0.25.10/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "image-webp (Rust crate)",
+    "version": "0.2.4",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/image-webp/0.2.4",
+    "files": [
+      "ffmpeg/rust-crates/image-webp-0.2.4/LICENSE-APACHE",
+      "ffmpeg/rust-crates/image-webp-0.2.4/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "itertools (Rust crate)",
+    "version": "0.14.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/itertools/0.14.0",
+    "files": [
+      "ffmpeg/rust-crates/itertools-0.14.0/LICENSE-APACHE",
+      "ffmpeg/rust-crates/itertools-0.14.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "itertools (Rust crate)",
+    "version": "0.15.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/itertools/0.15.0",
+    "files": [
+      "ffmpeg/rust-crates/itertools-0.15.0/LICENSE-APACHE",
+      "ffmpeg/rust-crates/itertools-0.15.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "itoa (Rust crate)",
+    "version": "1.0.18",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/itoa/1.0.18",
+    "files": [
+      "ffmpeg/rust-crates/itoa-1.0.18/LICENSE-APACHE",
+      "ffmpeg/rust-crates/itoa-1.0.18/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "language-tags (Rust crate)",
+    "version": "0.3.2",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/language-tags/0.3.2",
+    "files": [
+      "ffmpeg/rust-crates/language-tags-0.3.2/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "lazy_static (Rust crate)",
+    "version": "1.5.1",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/lazy_static/1.5.1",
+    "files": [
+      "ffmpeg/rust-crates/lazy_static-1.5.1/LICENSE-APACHE",
+      "ffmpeg/rust-crates/lazy_static-1.5.1/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "libc (Rust crate)",
+    "version": "0.2.172",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/libc/0.2.172",
+    "files": [
+      "ffmpeg/rust-crates/libc-0.2.172/LICENSE-APACHE",
+      "ffmpeg/rust-crates/libc-0.2.172/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "libc (Rust crate)",
+    "version": "0.2.191",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/libc/0.2.191",
+    "files": [
+      "ffmpeg/rust-crates/libc-0.2.191/LICENSE-APACHE",
+      "ffmpeg/rust-crates/libc-0.2.191/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "litemap (Rust crate)",
+    "version": "0.8.3",
+    "license": "Unicode-3.0",
+    "source": "https://crates.io/crates/litemap/0.8.3",
+    "files": [
+      "ffmpeg/rust-crates/litemap-0.8.3/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "locale_config (Rust crate)",
+    "version": "0.3.0",
+    "license": "MIT",
+    "source": "https://crates.io/crates/locale_config/0.3.0",
+    "files": [
+      "ffmpeg/rust-crates/locale_config-0.3.0/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "lock_api (Rust crate)",
+    "version": "0.4.14",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/lock_api/0.4.14",
+    "files": [
+      "ffmpeg/rust-crates/lock_api-0.4.14/LICENSE-APACHE",
+      "ffmpeg/rust-crates/lock_api-0.4.14/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "log (Rust crate)",
+    "version": "0.4.34",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/log/0.4.34",
+    "files": [
+      "ffmpeg/rust-crates/log-0.4.34/LICENSE-APACHE",
+      "ffmpeg/rust-crates/log-0.4.34/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "markup5ever (Rust crate)",
+    "version": "0.39.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/markup5ever/0.39.0",
+    "files": [
+      "ffmpeg/rust-crates/markup5ever-0.39.0/LICENSE-APACHE",
+      "ffmpeg/rust-crates/markup5ever-0.39.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "matrixmultiply (Rust crate)",
+    "version": "0.3.11",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/matrixmultiply/0.3.11",
+    "files": [
+      "ffmpeg/rust-crates/matrixmultiply-0.3.11/LICENSE-APACHE",
+      "ffmpeg/rust-crates/matrixmultiply-0.3.11/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "maybe-rayon (Rust crate)",
+    "version": "0.1.1",
+    "license": "MIT",
+    "source": "https://crates.io/crates/maybe-rayon/0.1.1",
+    "files": [
+      "ffmpeg/rust-crates/maybe-rayon-0.1.1/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "memchr (Rust crate)",
+    "version": "2.7.5",
+    "license": "Unlicense OR MIT",
+    "source": "https://crates.io/crates/memchr/2.7.5",
+    "files": [
+      "ffmpeg/rust-crates/memchr-2.7.5/COPYING",
+      "ffmpeg/rust-crates/memchr-2.7.5/LICENSE-MIT",
+      "ffmpeg/rust-crates/memchr-2.7.5/UNLICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "memchr (Rust crate)",
+    "version": "2.8.3",
+    "license": "Unlicense OR MIT",
+    "source": "https://crates.io/crates/memchr/2.8.3",
+    "files": [
+      "ffmpeg/rust-crates/memchr-2.8.3/COPYING",
+      "ffmpeg/rust-crates/memchr-2.8.3/LICENSE-MIT",
+      "ffmpeg/rust-crates/memchr-2.8.3/UNLICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "minimal-lexical (Rust crate)",
+    "version": "0.2.1",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/minimal-lexical/0.2.1",
+    "files": [
+      "ffmpeg/rust-crates/minimal-lexical-0.2.1/LICENSE-APACHE",
+      "ffmpeg/rust-crates/minimal-lexical-0.2.1/LICENSE-MIT",
+      "ffmpeg/rust-crates/minimal-lexical-0.2.1/LICENSE.md"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "miniz_oxide (Rust crate)",
+    "version": "0.8.9",
+    "license": "MIT OR Zlib OR Apache-2.0",
+    "source": "https://crates.io/crates/miniz_oxide/0.8.9",
+    "files": [
+      "ffmpeg/rust-crates/miniz_oxide-0.8.9/LICENSE",
+      "ffmpeg/rust-crates/miniz_oxide-0.8.9/LICENSE-APACHE.md",
+      "ffmpeg/rust-crates/miniz_oxide-0.8.9/LICENSE-MIT.md",
+      "ffmpeg/rust-crates/miniz_oxide-0.8.9/LICENSE-ZLIB.md"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "miniz_oxide (Rust crate)",
+    "version": "0.9.1",
+    "license": "MIT OR Zlib OR Apache-2.0",
+    "source": "https://crates.io/crates/miniz_oxide/0.9.1",
+    "files": [
+      "ffmpeg/rust-crates/miniz_oxide-0.9.1/LICENSE",
+      "ffmpeg/rust-crates/miniz_oxide-0.9.1/LICENSE-APACHE.md",
+      "ffmpeg/rust-crates/miniz_oxide-0.9.1/LICENSE-MIT.md",
+      "ffmpeg/rust-crates/miniz_oxide-0.9.1/LICENSE-ZLIB.md"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "moxcms (Rust crate)",
+    "version": "0.8.1",
+    "license": "BSD-3-Clause OR Apache-2.0",
+    "source": "https://crates.io/crates/moxcms/0.8.1",
+    "files": [
+      "ffmpeg/rust-crates/moxcms-0.8.1/LICENSE-APACHE.md",
+      "ffmpeg/rust-crates/moxcms-0.8.1/LICENSE.md"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "mp4parse (Rust crate)",
+    "version": "0.17.0",
+    "license": "MPL-2.0",
+    "source": "https://crates.io/crates/mp4parse/0.17.0",
+    "files": [
+      "ffmpeg/rust-crates/mp4parse-0.17.0/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "nalgebra (Rust crate)",
+    "version": "0.35.0",
+    "license": "Apache-2.0",
+    "source": "https://crates.io/crates/nalgebra/0.35.0",
+    "files": [
+      "ffmpeg/rust-crates/nalgebra-0.35.0/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "new_debug_unreachable (Rust crate)",
+    "version": "1.0.6",
+    "license": "MIT",
+    "source": "https://crates.io/crates/new_debug_unreachable/1.0.6",
+    "files": [
+      "ffmpeg/rust-crates/new_debug_unreachable-1.0.6/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "nom (Rust crate)",
+    "version": "7.1.3",
+    "license": "MIT",
+    "source": "https://crates.io/crates/nom/7.1.3",
+    "files": [
+      "ffmpeg/rust-crates/nom-7.1.3/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "num-bigint (Rust crate)",
+    "version": "0.4.6",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/num-bigint/0.4.6",
+    "files": [
+      "ffmpeg/rust-crates/num-bigint-0.4.6/LICENSE-APACHE",
+      "ffmpeg/rust-crates/num-bigint-0.4.6/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "num-bigint (Rust crate)",
+    "version": "0.4.8",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/num-bigint/0.4.8",
+    "files": [
+      "ffmpeg/rust-crates/num-bigint-0.4.8/LICENSE-APACHE",
+      "ffmpeg/rust-crates/num-bigint-0.4.8/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "num-complex (Rust crate)",
+    "version": "0.4.6",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/num-complex/0.4.6",
+    "files": [
+      "ffmpeg/rust-crates/num-complex-0.4.6/LICENSE-APACHE",
+      "ffmpeg/rust-crates/num-complex-0.4.6/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "num-integer (Rust crate)",
+    "version": "0.1.46",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/num-integer/0.1.46",
+    "files": [
+      "ffmpeg/rust-crates/num-integer-0.1.46/LICENSE-APACHE",
+      "ffmpeg/rust-crates/num-integer-0.1.46/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "num-integer (Rust crate)",
+    "version": "0.1.47",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/num-integer/0.1.47",
+    "files": [
+      "ffmpeg/rust-crates/num-integer-0.1.47/LICENSE-APACHE",
+      "ffmpeg/rust-crates/num-integer-0.1.47/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "num-rational (Rust crate)",
+    "version": "0.4.2",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/num-rational/0.4.2",
+    "files": [
+      "ffmpeg/rust-crates/num-rational-0.4.2/LICENSE-APACHE",
+      "ffmpeg/rust-crates/num-rational-0.4.2/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "num-traits (Rust crate)",
+    "version": "0.2.19",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/num-traits/0.2.19",
+    "files": [
+      "ffmpeg/rust-crates/num-traits-0.2.19/LICENSE-APACHE",
+      "ffmpeg/rust-crates/num-traits-0.2.19/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "once_cell (Rust crate)",
+    "version": "1.21.4",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/once_cell/1.21.4",
+    "files": [
+      "ffmpeg/rust-crates/once_cell-1.21.4/LICENSE-APACHE",
+      "ffmpeg/rust-crates/once_cell-1.21.4/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "pango (Rust crate)",
+    "version": "0.22.9",
+    "license": "MIT",
+    "source": "https://crates.io/crates/pango/0.22.9",
+    "files": [
+      "ffmpeg/rust-crates/pango-0.22.9/COPYRIGHT",
+      "ffmpeg/rust-crates/pango-0.22.9/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "pango-sys (Rust crate)",
+    "version": "0.22.9",
+    "license": "MIT",
+    "source": "https://crates.io/crates/pango-sys/0.22.9",
+    "files": [
+      "ffmpeg/rust-crates/pango-sys-0.22.9/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "pangocairo (Rust crate)",
+    "version": "0.22.9",
+    "license": "MIT",
+    "source": "https://crates.io/crates/pangocairo/0.22.9",
+    "files": [
+      "ffmpeg/rust-crates/pangocairo-0.22.9/COPYRIGHT",
+      "ffmpeg/rust-crates/pangocairo-0.22.9/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "pangocairo-sys (Rust crate)",
+    "version": "0.22.9",
+    "license": "MIT",
+    "source": "https://crates.io/crates/pangocairo-sys/0.22.9",
+    "files": [
+      "ffmpeg/rust-crates/pangocairo-sys-0.22.9/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "parking_lot (Rust crate)",
+    "version": "0.12.5",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/parking_lot/0.12.5",
+    "files": [
+      "ffmpeg/rust-crates/parking_lot-0.12.5/LICENSE-APACHE",
+      "ffmpeg/rust-crates/parking_lot-0.12.5/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "parking_lot_core (Rust crate)",
+    "version": "0.9.12",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/parking_lot_core/0.9.12",
+    "files": [
+      "ffmpeg/rust-crates/parking_lot_core-0.9.12/LICENSE-APACHE",
+      "ffmpeg/rust-crates/parking_lot_core-0.9.12/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "percent-encoding (Rust crate)",
+    "version": "2.3.2",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/percent-encoding/2.3.2",
+    "files": [
+      "ffmpeg/rust-crates/percent-encoding-2.3.2/LICENSE-APACHE",
+      "ffmpeg/rust-crates/percent-encoding-2.3.2/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "phf (Rust crate)",
+    "version": "0.13.1",
+    "license": "MIT",
+    "source": "https://crates.io/crates/phf/0.13.1",
+    "files": [
+      "ffmpeg/rust-crates/phf-0.13.1/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "phf_shared (Rust crate)",
+    "version": "0.13.1",
+    "license": "MIT",
+    "source": "https://crates.io/crates/phf_shared/0.13.1",
+    "files": [
+      "ffmpeg/rust-crates/phf_shared-0.13.1/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "phf_shared (Rust crate)",
+    "version": "0.14.0",
+    "license": "MIT",
+    "source": "https://crates.io/crates/phf_shared/0.14.0",
+    "files": [
+      "ffmpeg/rust-crates/phf_shared-0.14.0/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "pin-project-lite (Rust crate)",
+    "version": "0.2.17",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://crates.io/crates/pin-project-lite/0.2.17",
+    "files": [
+      "ffmpeg/rust-crates/pin-project-lite-0.2.17/LICENSE-APACHE",
+      "ffmpeg/rust-crates/pin-project-lite-0.2.17/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "png (Rust crate)",
+    "version": "0.18.1",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/png/0.18.1",
+    "files": [
+      "ffmpeg/rust-crates/png-0.18.1/LICENSE-APACHE",
+      "ffmpeg/rust-crates/png-0.18.1/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "potential_utf (Rust crate)",
+    "version": "0.1.6",
+    "license": "Unicode-3.0",
+    "source": "https://crates.io/crates/potential_utf/0.1.6",
+    "files": [
+      "ffmpeg/rust-crates/potential_utf-0.1.6/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "precomputed-hash (Rust crate)",
+    "version": "0.1.1",
+    "license": "MIT",
+    "source": "https://crates.io/crates/precomputed-hash/0.1.1",
+    "files": [
+      "ffmpeg/rust-crates/precomputed-hash-0.1.1/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "profiling (Rust crate)",
+    "version": "1.0.16",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/profiling/1.0.16",
+    "files": [
+      "ffmpeg/rust-crates/profiling-1.0.16/LICENSE-MIT",
+      "ffmpeg/rust-crates/profiling-1.0.16/LICENSE-APACHE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "pxfm (Rust crate)",
+    "version": "0.1.30",
+    "license": "BSD-3-Clause OR Apache-2.0",
+    "source": "https://crates.io/crates/pxfm/0.1.30",
+    "files": [
+      "ffmpeg/rust-crates/pxfm-0.1.30/LICENSE-APACHE.md",
+      "ffmpeg/rust-crates/pxfm-0.1.30/LICENSE.md"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "quick-error (Rust crate)",
+    "version": "2.0.1",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/quick-error/2.0.1",
+    "files": [
+      "ffmpeg/rust-crates/quick-error-2.0.1/LICENSE-APACHE",
+      "ffmpeg/rust-crates/quick-error-2.0.1/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "rawpointer (Rust crate)",
+    "version": "0.2.1",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/rawpointer/0.2.1",
+    "files": [
+      "ffmpeg/rust-crates/rawpointer-0.2.1/LICENSE-APACHE",
+      "ffmpeg/rust-crates/rawpointer-0.2.1/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "rayon (Rust crate)",
+    "version": "1.10.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/rayon/1.10.0",
+    "files": [
+      "ffmpeg/rust-crates/rayon-1.10.0/LICENSE-APACHE",
+      "ffmpeg/rust-crates/rayon-1.10.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "rayon (Rust crate)",
+    "version": "1.12.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/rayon/1.12.0",
+    "files": [
+      "ffmpeg/rust-crates/rayon-1.12.0/LICENSE-APACHE",
+      "ffmpeg/rust-crates/rayon-1.12.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "rayon-core (Rust crate)",
+    "version": "1.12.1",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/rayon-core/1.12.1",
+    "files": [
+      "ffmpeg/rust-crates/rayon-core-1.12.1/LICENSE-APACHE",
+      "ffmpeg/rust-crates/rayon-core-1.12.1/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "rayon-core (Rust crate)",
+    "version": "1.13.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/rayon-core/1.13.0",
+    "files": [
+      "ffmpeg/rust-crates/rayon-core-1.13.0/LICENSE-APACHE",
+      "ffmpeg/rust-crates/rayon-core-1.13.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "rctree (Rust crate)",
+    "version": "0.6.0",
+    "license": "MIT",
+    "source": "https://crates.io/crates/rctree/0.6.0",
+    "files": [
+      "ffmpeg/rust-crates/rctree-0.6.0/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "regex (Rust crate)",
+    "version": "1.13.1",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/regex/1.13.1",
+    "files": [
+      "ffmpeg/rust-crates/regex-1.13.1/LICENSE-APACHE",
+      "ffmpeg/rust-crates/regex-1.13.1/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "regex-automata (Rust crate)",
+    "version": "0.4.18",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/regex-automata/0.4.18",
+    "files": [
+      "ffmpeg/rust-crates/regex-automata-0.4.18/LICENSE-APACHE",
+      "ffmpeg/rust-crates/regex-automata-0.4.18/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "regex-syntax (Rust crate)",
+    "version": "0.8.11",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/regex-syntax/0.8.11",
+    "files": [
+      "ffmpeg/rust-crates/regex-syntax-0.8.11/LICENSE-APACHE",
+      "ffmpeg/rust-crates/regex-syntax-0.8.11/LICENSE-MIT",
+      "ffmpeg/rust-crates/regex-syntax-0.8.11/src__unicode_tables__LICENSE-UNICODE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "rgb (Rust crate)",
+    "version": "0.8.53",
+    "license": "MIT",
+    "source": "https://crates.io/crates/rgb/0.8.53",
+    "files": [
+      "ffmpeg/rust-crates/rgb-0.8.53/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "rustc-hash (Rust crate)",
+    "version": "2.1.3",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://crates.io/crates/rustc-hash/2.1.3",
+    "files": [
+      "ffmpeg/rust-crates/rustc-hash-2.1.3/LICENSE-APACHE",
+      "ffmpeg/rust-crates/rustc-hash-2.1.3/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "safe_arch (Rust crate)",
+    "version": "1.2.0",
+    "license": "Zlib OR Apache-2.0 OR MIT",
+    "source": "https://crates.io/crates/safe_arch/1.2.0",
+    "files": [
+      "ffmpeg/rust-crates/safe_arch-1.2.0/LICENSE-APACHE.md",
+      "ffmpeg/rust-crates/safe_arch-1.2.0/LICENSE-MIT.md",
+      "ffmpeg/rust-crates/safe_arch-1.2.0/LICENSE-ZLIB.md"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "scan_fmt (Rust crate)",
+    "version": "0.2.6",
+    "license": "MIT",
+    "source": "https://crates.io/crates/scan_fmt/0.2.6",
+    "files": [
+      "ffmpeg/rust-crates/scan_fmt-0.2.6/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "scopeguard (Rust crate)",
+    "version": "1.2.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/scopeguard/1.2.0",
+    "files": [
+      "ffmpeg/rust-crates/scopeguard-1.2.0/LICENSE-APACHE",
+      "ffmpeg/rust-crates/scopeguard-1.2.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "selectors (Rust crate)",
+    "version": "0.40.0",
+    "license": "MPL-2.0",
+    "source": "https://crates.io/crates/selectors/0.40.0",
+    "files": [
+      "ffmpeg/rust-crates/selectors-0.40.0/MPL-2.0.txt"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "serde (Rust crate)",
+    "version": "1.0.229",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/serde/1.0.229",
+    "files": [
+      "ffmpeg/rust-crates/serde-1.0.229/LICENSE-APACHE",
+      "ffmpeg/rust-crates/serde-1.0.229/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "serde_core (Rust crate)",
+    "version": "1.0.229",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/serde_core/1.0.229",
+    "files": [
+      "ffmpeg/rust-crates/serde_core-1.0.229/LICENSE-APACHE",
+      "ffmpeg/rust-crates/serde_core-1.0.229/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "servo_arc (Rust crate)",
+    "version": "0.4.3",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/servo_arc/0.4.3",
+    "files": [
+      "ffmpeg/rust-crates/servo_arc-0.4.3/LICENSE-APACHE",
+      "ffmpeg/rust-crates/servo_arc-0.4.3/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "simba (Rust crate)",
+    "version": "0.10.2",
+    "license": "Apache-2.0",
+    "source": "https://crates.io/crates/simba/0.10.2",
+    "files": [
+      "ffmpeg/rust-crates/simba-0.10.2/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "simd-adler32 (Rust crate)",
+    "version": "0.3.10",
+    "license": "MIT",
+    "source": "https://crates.io/crates/simd-adler32/0.3.10",
+    "files": [
+      "ffmpeg/rust-crates/simd-adler32-0.3.10/LICENSE.md"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "simdutf8 (Rust crate)",
+    "version": "0.1.5",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/simdutf8/0.1.5",
+    "files": [
+      "ffmpeg/rust-crates/simdutf8-0.1.5/LICENSE-Apache",
+      "ffmpeg/rust-crates/simdutf8-0.1.5/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "siphasher (Rust crate)",
+    "version": "1.0.4",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/siphasher/1.0.4",
+    "files": [
+      "ffmpeg/rust-crates/siphasher-1.0.4/COPYING",
+      "ffmpeg/rust-crates/siphasher-1.0.4/LICENSE-APACHE",
+      "ffmpeg/rust-crates/siphasher-1.0.4/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "slab (Rust crate)",
+    "version": "0.4.12",
+    "license": "MIT",
+    "source": "https://crates.io/crates/slab/0.4.12",
+    "files": [
+      "ffmpeg/rust-crates/slab-0.4.12/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "smallvec (Rust crate)",
+    "version": "1.16.4",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/smallvec/1.16.4",
+    "files": [
+      "ffmpeg/rust-crates/smallvec-1.16.4/LICENSE-APACHE",
+      "ffmpeg/rust-crates/smallvec-1.16.4/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "stable_deref_trait (Rust crate)",
+    "version": "1.2.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/stable_deref_trait/1.2.0",
+    "files": [
+      "ffmpeg/rust-crates/stable_deref_trait-1.2.0/LICENSE-APACHE",
+      "ffmpeg/rust-crates/stable_deref_trait-1.2.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "stable_deref_trait (Rust crate)",
+    "version": "1.2.1",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/stable_deref_trait/1.2.1",
+    "files": [
+      "ffmpeg/rust-crates/stable_deref_trait-1.2.1/LICENSE-APACHE",
+      "ffmpeg/rust-crates/stable_deref_trait-1.2.1/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "static_assertions (Rust crate)",
+    "version": "1.1.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/static_assertions/1.1.0",
+    "files": [
+      "ffmpeg/rust-crates/static_assertions-1.1.0/LICENSE-APACHE",
+      "ffmpeg/rust-crates/static_assertions-1.1.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "string_cache (Rust crate)",
+    "version": "0.10.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/string_cache/0.10.0",
+    "files": [
+      "ffmpeg/rust-crates/string_cache-0.10.0/LICENSE-APACHE",
+      "ffmpeg/rust-crates/string_cache-0.10.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "string_cache (Rust crate)",
+    "version": "0.9.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/string_cache/0.9.0",
+    "files": [
+      "ffmpeg/rust-crates/string_cache-0.9.0/LICENSE-APACHE",
+      "ffmpeg/rust-crates/string_cache-0.9.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "tendril (Rust crate)",
+    "version": "0.5.1",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/tendril/0.5.1",
+    "files": [
+      "ffmpeg/rust-crates/tendril-0.5.1/LICENSE-APACHE",
+      "ffmpeg/rust-crates/tendril-0.5.1/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "thiserror (Rust crate)",
+    "version": "2.0.12",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/thiserror/2.0.12",
+    "files": [
+      "ffmpeg/rust-crates/thiserror-2.0.12/LICENSE-APACHE",
+      "ffmpeg/rust-crates/thiserror-2.0.12/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "tinystr (Rust crate)",
+    "version": "0.8.5",
+    "license": "Unicode-3.0",
+    "source": "https://crates.io/crates/tinystr/0.8.5",
+    "files": [
+      "ffmpeg/rust-crates/tinystr-0.8.5/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "tinyvec (Rust crate)",
+    "version": "1.13.3",
+    "license": "Zlib OR Apache-2.0 OR MIT",
+    "source": "https://crates.io/crates/tinyvec/1.13.3",
+    "files": [
+      "ffmpeg/rust-crates/tinyvec-1.13.3/LICENSE-APACHE.md",
+      "ffmpeg/rust-crates/tinyvec-1.13.3/LICENSE-MIT.md",
+      "ffmpeg/rust-crates/tinyvec-1.13.3/LICENSE-ZLIB.md"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "typenum (Rust crate)",
+    "version": "1.20.1",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/typenum/1.20.1",
+    "files": [
+      "ffmpeg/rust-crates/typenum-1.20.1/LICENSE",
+      "ffmpeg/rust-crates/typenum-1.20.1/LICENSE-APACHE",
+      "ffmpeg/rust-crates/typenum-1.20.1/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "url (Rust crate)",
+    "version": "2.5.8",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/url/2.5.8",
+    "files": [
+      "ffmpeg/rust-crates/url-2.5.8/LICENSE-APACHE",
+      "ffmpeg/rust-crates/url-2.5.8/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "utf8_iter (Rust crate)",
+    "version": "1.0.4",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://crates.io/crates/utf8_iter/1.0.4",
+    "files": [
+      "ffmpeg/rust-crates/utf8_iter-1.0.4/COPYRIGHT",
+      "ffmpeg/rust-crates/utf8_iter-1.0.4/LICENSE-APACHE",
+      "ffmpeg/rust-crates/utf8_iter-1.0.4/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "v_frame (Rust crate)",
+    "version": "0.3.9",
+    "license": "BSD-2-Clause",
+    "source": "https://crates.io/crates/v_frame/0.3.9",
+    "files": [
+      "ffmpeg/rust-crates/v_frame-0.3.9/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "web_atoms (Rust crate)",
+    "version": "0.2.6",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/web_atoms/0.2.6",
+    "files": [
+      "ffmpeg/rust-crates/web_atoms-0.2.6/LICENSE-APACHE",
+      "ffmpeg/rust-crates/web_atoms-0.2.6/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "weezl (Rust crate)",
+    "version": "0.1.12",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/weezl/0.1.12",
+    "files": [
+      "ffmpeg/rust-crates/weezl-0.1.12/LICENSE-APACHE",
+      "ffmpeg/rust-crates/weezl-0.1.12/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "wide (Rust crate)",
+    "version": "1.7.1",
+    "license": "Zlib OR Apache-2.0 OR MIT",
+    "source": "https://crates.io/crates/wide/1.7.1",
+    "files": [
+      "ffmpeg/rust-crates/wide-1.7.1/LICENSE-APACHE.txt",
+      "ffmpeg/rust-crates/wide-1.7.1/LICENSE-MIT.txt",
+      "ffmpeg/rust-crates/wide-1.7.1/LICENSE-ZLIB.txt"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "winapi (Rust crate)",
+    "version": "0.3.9",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/winapi/0.3.9",
+    "files": [
+      "ffmpeg/rust-crates/winapi-0.3.9/LICENSE-APACHE",
+      "ffmpeg/rust-crates/winapi-0.3.9/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "winapi-x86_64-pc-windows-gnu (Rust crate)",
+    "version": "0.4.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/winapi-x86_64-pc-windows-gnu/0.4.0",
+    "files": [
+      "ffmpeg/rust-crates/winapi-x86_64-pc-windows-gnu-0.4.0/LICENSE-MIT",
+      "ffmpeg/rust-crates/winapi-x86_64-pc-windows-gnu-0.4.0/LICENSE-APACHE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "windows-link (Rust crate)",
+    "version": "0.2.1",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/windows-link/0.2.1",
+    "files": [
+      "ffmpeg/rust-crates/windows-link-0.2.1/license-apache-2.0",
+      "ffmpeg/rust-crates/windows-link-0.2.1/license-mit"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "windows-sys (Rust crate)",
+    "version": "0.61.2",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/windows-sys/0.61.2",
+    "files": [
+      "ffmpeg/rust-crates/windows-sys-0.61.2/license-apache-2.0",
+      "ffmpeg/rust-crates/windows-sys-0.61.2/license-mit"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "writeable (Rust crate)",
+    "version": "0.6.4",
+    "license": "Unicode-3.0",
+    "source": "https://crates.io/crates/writeable/0.6.4",
+    "files": [
+      "ffmpeg/rust-crates/writeable-0.6.4/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "xml5ever (Rust crate)",
+    "version": "0.39.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/crates/xml5ever/0.39.0",
+    "files": [
+      "ffmpeg/rust-crates/xml5ever-0.39.0/LICENSE-APACHE",
+      "ffmpeg/rust-crates/xml5ever-0.39.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "y4m (Rust crate)",
+    "version": "0.8.0",
+    "license": "MIT",
+    "source": "https://crates.io/crates/y4m/0.8.0",
+    "files": [
+      "ffmpeg/rust-crates/y4m-0.8.0/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "yoke (Rust crate)",
+    "version": "0.8.4",
+    "license": "Unicode-3.0",
+    "source": "https://crates.io/crates/yoke/0.8.4",
+    "files": [
+      "ffmpeg/rust-crates/yoke-0.8.4/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "zerocopy (Rust crate)",
+    "version": "0.8.63",
+    "license": "BSD-2-Clause OR Apache-2.0 OR MIT",
+    "source": "https://crates.io/crates/zerocopy/0.8.63",
+    "files": [
+      "ffmpeg/rust-crates/zerocopy-0.8.63/LICENSE-APACHE",
+      "ffmpeg/rust-crates/zerocopy-0.8.63/LICENSE-BSD",
+      "ffmpeg/rust-crates/zerocopy-0.8.63/LICENSE-MIT"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "zerofrom (Rust crate)",
+    "version": "0.1.8",
+    "license": "Unicode-3.0",
+    "source": "https://crates.io/crates/zerofrom/0.1.8",
+    "files": [
+      "ffmpeg/rust-crates/zerofrom-0.1.8/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "zerotrie (Rust crate)",
+    "version": "0.2.5",
+    "license": "Unicode-3.0",
+    "source": "https://crates.io/crates/zerotrie/0.2.5",
+    "files": [
+      "ffmpeg/rust-crates/zerotrie-0.2.5/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "zerovec (Rust crate)",
+    "version": "0.11.9",
+    "license": "Unicode-3.0",
+    "source": "https://crates.io/crates/zerovec/0.11.9",
+    "files": [
+      "ffmpeg/rust-crates/zerovec-0.11.9/LICENSE"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "zune-core (Rust crate)",
+    "version": "0.5.3",
+    "license": "MIT OR Apache-2.0 OR Zlib",
+    "source": "https://crates.io/crates/zune-core/0.5.3",
+    "files": [
+      "ffmpeg/rust-crates/zune-core-0.5.3/LICENSE-APACHE",
+      "ffmpeg/rust-crates/zune-core-0.5.3/LICENSE-MIT",
+      "ffmpeg/rust-crates/zune-core-0.5.3/LICENSE-ZLIB"
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "name": "zune-jpeg (Rust crate)",
+    "version": "0.5.15",
+    "license": "MIT OR Apache-2.0 OR Zlib",
+    "source": "https://crates.io/crates/zune-jpeg/0.5.15",
+    "files": [
+      "ffmpeg/rust-crates/zune-jpeg-0.5.15/LICENSE-APACHE",
+      "ffmpeg/rust-crates/zune-jpeg-0.5.15/LICENSE-MIT",
+      "ffmpeg/rust-crates/zune-jpeg-0.5.15/LICENSE-ZLIB"
+    ]
+  },
+  {
+    "engine": "qpdf",
+    "name": "qpdf",
+    "version": "12.4.4",
+    "license": "Apache-2.0 AND MIT",
+    "source": "https://github.com/qpdf/qpdf/tree/v12.4.4",
+    "files": [
+      "qpdf/qpdf/LICENSE.txt",
+      "qpdf/qpdf/NOTICE.md"
+    ]
+  },
+  {
+    "engine": "qpdf",
+    "name": "zlib",
+    "version": "v1.4",
+    "license": "Zlib",
+    "source": "https://github.com/madler/zlib/tree/v1.4",
+    "files": [
+      "qpdf/zlib/LICENSE"
+    ]
+  },
+  {
+    "engine": "qpdf",
+    "name": "libjpeg-turbo",
+    "version": "3.2.1",
+    "license": "IJG AND BSD-3-Clause AND Zlib",
+    "source": "https://github.com/libjpeg-turbo/libjpeg-turbo/tree/3.2.1",
+    "files": [
+      "qpdf/libjpeg-turbo/LICENSE.md",
+      "qpdf/libjpeg-turbo/README.ijg"
+    ]
+  },
+  {
+    "engine": "qpdf",
+    "name": "OpenSSL",
+    "version": "openssl-3.5.10",
+    "license": "Apache-2.0",
+    "source": "https://github.com/openssl/openssl/tree/openssl-3.5.10",
+    "files": [
+      "qpdf/openssl/LICENSE.txt"
+    ]
+  },
+  {
+    "engine": "qpdf",
+    "name": "Microsoft Visual C++ runtime (concrt140, msvcp140*, vcruntime140*)",
+    "version": "14.52.37029.0",
+    "license": "LicenseRef-Microsoft-Visual-C++-Runtime",
+    "source": "https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist",
+    "files": [],
+    "missing": "Microsoft proprietary terms, no text shipped: https://visualstudio.microsoft.com/license-terms/vs2022-cruntime/ and https://learn.microsoft.com/cpp/windows/redistributing-visual-cpp-files"
+  },
+  {
+    "engine": "yt-dlp",
+    "name": "yt-dlp",
+    "version": "2026.12.12",
+    "license": "Unlicense AND GPL-3.0-or-later",
+    "source": "https://github.com/yt-dlp/yt-dlp/tree/2026.12.12",
+    "files": [
+      "yt-dlp/yt-dlp/LICENSE",
+      "yt-dlp/yt-dlp/THIRD_PARTY_LICENSES.txt"
+    ]
+  },
+  {
+    "engine": "yt-dlp",
+    "name": "yt-dlp-ejs",
+    "version": "0.9.0",
+    "license": "Unlicense",
+    "source": "https://github.com/yt-dlp/ejs/tree/0.9.0",
+    "files": [
+      "yt-dlp/yt-dlp-ejs/LICENSE"
+    ]
+  },
+  {
+    "engine": "yt-dlp",
+    "name": "PyInstaller bootloader",
+    "version": "6.22.3",
+    "license": "GPL-2.0-or-later WITH Bootloader-exception",
+    "source": "https://github.com/pyinstaller/pyinstaller/tree/v6.22.3",
+    "files": [
+      "yt-dlp/pyinstaller/COPYING.txt"
+    ]
+  },
+  {
+    "engine": "yt-dlp",
+    "name": "Python",
+    "version": "as bundled in yt-dlp 2026.12.12",
+    "license": "PSF-2.0",
+    "source": "https://www.python.org/",
+    "files": [
+      "yt-dlp/yt-dlp/THIRD_PARTY_LICENSES.txt"
+    ]
+  },
+  {
+    "engine": "yt-dlp",
+    "name": "bzip2",
+    "version": "as bundled in yt-dlp 2026.12.12",
+    "license": "bzip2-1.0.6",
+    "source": "https://sourceware.org/bzip2/",
+    "files": [
+      "yt-dlp/yt-dlp/THIRD_PARTY_LICENSES.txt"
+    ]
+  },
+  {
+    "engine": "yt-dlp",
+    "name": "libffi",
+    "version": "as bundled in yt-dlp 2026.12.12",
+    "license": "MIT",
+    "source": "https://sourceware.org/libffi/",
+    "files": [
+      "yt-dlp/yt-dlp/THIRD_PARTY_LICENSES.txt"
+    ]
+  },
+  {
+    "engine": "yt-dlp",
+    "name": "OpenSSL 3.0+",
+    "version": "as bundled in yt-dlp 2026.12.12",
+    "license": "Apache-2.0",
+    "source": "https://www.openssl.org/",
+    "files": [
+      "yt-dlp/yt-dlp/THIRD_PARTY_LICENSES.txt"
+    ]
+  },
+  {
+    "engine": "yt-dlp",
+    "name": "SQLite",
+    "version": "as bundled in yt-dlp 2026.12.12",
+    "license": "LicenseRef-Public-Domain",
+    "source": "https://www.sqlite.org/",
+    "files": [
+      "yt-dlp/yt-dlp/THIRD_PARTY_LICENSES.txt"
+    ]
+  },
+  {
+    "engine": "yt-dlp",
+    "name": "liblzma",
+    "version": "as bundled in yt-dlp 2026.12.12",
+    "license": "0BSD",
+    "source": "https://tukaani.org/xz/",
+    "files": [
+      "yt-dlp/yt-dlp/THIRD_PARTY_LICENSES.txt"
+    ]
+  },
+  {
+    "engine": "yt-dlp",
+    "name": "mpdecimal",
+    "version": "as bundled in yt-dlp 2026.12.12",
+    "license": "BSD-2-Clause",
+    "source": "https://www.bytereef.org/mpdecimal/",
+    "files": [
+      "yt-dlp/yt-dlp/THIRD_PARTY_LICENSES.txt"
+    ]
+  },
+  {
+    "engine": "yt-dlp",
+    "name": "zlib",
+    "version": "as bundled in yt-dlp 2026.12.12",
+    "license": "Zlib",
+    "source": "https://zlib.net/",
+    "files": [
+      "yt-dlp/yt-dlp/THIRD_PARTY_LICENSES.txt"
+    ]
+  },
+  {
+    "engine": "yt-dlp",
+    "name": "Expat",
+    "version": "as bundled in yt-dlp 2026.12.12",
+    "license": "MIT",
+    "source": "https://libexpat.github.io/",
+    "files": [
+      "yt-dlp/yt-dlp/THIRD_PARTY_LICENSES.txt"
+    ]
+  },
+  {
+    "engine": "yt-dlp",
+    "name": "curl-impersonate",
+    "version": "as bundled in yt-dlp 2026.12.12",
+    "license": "MIT",
+    "source": "https://github.com/lexiforest/curl-impersonate",
+    "files": [
+      "yt-dlp/yt-dlp/THIRD_PARTY_LICENSES.txt"
+    ]
+  },
+  {
+    "engine": "yt-dlp",
+    "name": "curl",
+    "version": "as bundled in yt-dlp 2026.12.12",
+    "license": "curl",
+    "source": "https://curl.se/",
+    "files": [
+      "yt-dlp/yt-dlp/THIRD_PARTY_LICENSES.txt"
+    ]
+  },
+  {
+    "engine": "yt-dlp",
+    "name": "BoringSSL",
+    "version": "as bundled in yt-dlp 2026.12.12",
+    "license": "Apache-2.0",
+    "source": "https://boringssl.googlesource.com/boringssl",
+    "files": [
+      "yt-dlp/yt-dlp/THIRD_PARTY_LICENSES.txt"
+    ]
+  },
+  {
+    "engine": "yt-dlp",
+    "name": "c-ares",
+    "version": "as bundled in yt-dlp 2026.12.12",
+    "license": "MIT",
+    "source": "https://c-ares.org/",
+    "files": [
+      "yt-dlp/yt-dlp/THIRD_PARTY_LICENSES.txt"
+    ]
+  },
+  {
+    "engine": "yt-dlp",
+    "name": "nghttp2",
+    "version": "as bundled in yt-dlp 2026.12.12",
+    "license": "MIT",
+    "source": "https://nghttp2.org/",
+    "files": [
+      "yt-dlp/yt-dlp/THIRD_PARTY_LICENSES.txt"
+    ]
+  },
+  {
+    "engine": "yt-dlp",
+    "name": "ngtcp2",
+    "version": "as bundled in yt-dlp 2026.12.12",
+    "license": "MIT",
+    "source": "https://nghttp2.org/ngtcp2/",
+    "files": [
+      "yt-dlp/yt-dlp/THIRD_PARTY_LICENSES.txt"
+    ]
+  },
+  {
+    "engine": "yt-dlp",
+    "name": "nghttp3",
+    "version": "as bundled in yt-dlp 2026.12.12",
+    "license": "MIT",
+    "source": "https://nghttp2.org/nghttp3/",
+    "files": [
+      "yt-dlp/yt-dlp/THIRD_PARTY_LICENSES.txt"
+    ]
+  },
+  {
+    "engine": "yt-dlp",
+    "name": "zstd",
+    "version": "as bundled in yt-dlp 2026.12.12",
+    "license": "BSD-3-Clause",
+    "source": "https://facebook.github.io/zstd/",
+    "files": [
+      "yt-dlp/yt-dlp/THIRD_PARTY_LICENSES.txt"
+    ]
+  },
+  {
+    "engine": "yt-dlp",
+    "name": "brotli",
+    "version": "1.2.1",
+    "license": "MIT",
+    "source": "https://brotli.org/",
+    "files": [
+      "yt-dlp/yt-dlp/THIRD_PARTY_LICENSES.txt"
+    ]
+  },
+  {
+    "engine": "yt-dlp",
+    "name": "curl_cffi",
+    "version": "0.17.0",
+    "license": "MIT",
+    "source": "https://curl-cffi.readthedocs.io/",
+    "files": [
+      "yt-dlp/yt-dlp/THIRD_PARTY_LICENSES.txt"
+    ]
+  },
+  {
+    "engine": "yt-dlp",
+    "name": "Tornado",
+    "version": "as bundled in yt-dlp 2026.12.12",
+    "license": "Apache-2.0",
+    "source": "http://www.tornadoweb.org/",
+    "files": [
+      "yt-dlp/yt-dlp/THIRD_PARTY_LICENSES.txt"
+    ]
+  },
+  {
+    "engine": "yt-dlp",
+    "name": "httpx",
+    "version": "as bundled in yt-dlp 2026.12.12",
+    "license": "BSD-3-Clause",
+    "source": "https://www.python-httpx.org/",
+    "files": [
+      "yt-dlp/yt-dlp/THIRD_PARTY_LICENSES.txt"
+    ]
+  },
+  {
+    "engine": "yt-dlp",
+    "name": "cffi",
+    "version": "2.1.1",
+    "license": "MIT-0",
+    "source": "https://cffi.readthedocs.io/",
+    "files": [
+      "yt-dlp/yt-dlp/THIRD_PARTY_LICENSES.txt"
+    ]
+  },
+  {
+    "engine": "yt-dlp",
+    "name": "pycparser",
+    "version": "3.12",
+    "license": "BSD-3-Clause",
+    "source": "https://github.com/eliben/pycparser",
+    "files": [
+      "yt-dlp/yt-dlp/THIRD_PARTY_LICENSES.txt"
+    ]
+  },
+  {
+    "engine": "yt-dlp",
+    "name": "mutagen",
+    "version": "1.48.1",
+    "license": "GPL-2.0-or-later",
+    "source": "https://mutagen.readthedocs.io/",
+    "files": [
+      "yt-dlp/yt-dlp/THIRD_PARTY_LICENSES.txt"
+    ]
+  },
+  {
+    "engine": "yt-dlp",
+    "name": "PyCryptodome",
+    "version": "3.24.2",
+    "license": "LicenseRef-Public-Domain AND BSD-2-Clause",
+    "source": "https://www.pycryptodome.org/",
+    "files": [
+      "yt-dlp/yt-dlp/THIRD_PARTY_LICENSES.txt"
+    ]
+  },
+  {
+    "engine": "yt-dlp",
+    "name": "certifi",
+    "version": "2026.11.20",
+    "license": "MPL-2.0",
+    "source": "https://github.com/certifi/python-certifi",
+    "files": [
+      "yt-dlp/yt-dlp/THIRD_PARTY_LICENSES.txt"
+    ]
+  },
+  {
+    "engine": "yt-dlp",
+    "name": "requests",
+    "version": "2.34.2",
+    "license": "Apache-2.0",
+    "source": "https://requests.readthedocs.io/",
+    "files": [
+      "yt-dlp/yt-dlp/THIRD_PARTY_LICENSES.txt"
+    ]
+  },
+  {
+    "engine": "yt-dlp",
+    "name": "charset-normalizer",
+    "version": "3.5.3",
+    "license": "MIT",
+    "source": "https://charset-normalizer.readthedocs.io/",
+    "files": [
+      "yt-dlp/yt-dlp/THIRD_PARTY_LICENSES.txt"
+    ]
+  },
+  {
+    "engine": "yt-dlp",
+    "name": "idna",
+    "version": "3.21",
+    "license": "BSD-3-Clause",
+    "source": "https://github.com/kjd/idna",
+    "files": [
+      "yt-dlp/yt-dlp/THIRD_PARTY_LICENSES.txt"
+    ]
+  },
+  {
+    "engine": "yt-dlp",
+    "name": "urllib3",
+    "version": "2.8.0",
+    "license": "MIT",
+    "source": "https://urllib3.readthedocs.io/",
+    "files": [
+      "yt-dlp/yt-dlp/THIRD_PARTY_LICENSES.txt"
+    ]
+  },
+  {
+    "engine": "yt-dlp",
+    "name": "websockets",
+    "version": "17.4",
+    "license": "BSD-3-Clause",
+    "source": "https://websockets.readthedocs.io/",
+    "files": [
+      "yt-dlp/yt-dlp/THIRD_PARTY_LICENSES.txt"
+    ]
+  },
+  {
+    "engine": "yt-dlp",
+    "name": "Meriyah",
+    "version": "as bundled in yt-dlp 2026.12.12",
+    "license": "ISC",
+    "source": "https://github.com/meriyah/meriyah",
+    "files": [
+      "yt-dlp/yt-dlp/THIRD_PARTY_LICENSES.txt"
+    ]
+  },
+  {
+    "engine": "yt-dlp",
+    "name": "Astring",
+    "version": "as bundled in yt-dlp 2026.12.12",
+    "license": "MIT",
+    "source": "https://github.com/davidbonnet/astring/",
+    "files": [
+      "yt-dlp/yt-dlp/THIRD_PARTY_LICENSES.txt"
+    ]
+  },
+  {
+    "engine": "yt-dlp",
+    "name": "Microsoft Distributable Code (ucrtbase, api-ms-win-*, VCRUNTIME140*)",
+    "version": "as bundled in yt-dlp 2026.12.12",
+    "license": "LicenseRef-Microsoft-Distributable-Code",
+    "source": "https://learn.microsoft.com/cpp/windows/redistributing-visual-cpp-files",
+    "files": [
+      "yt-dlp/yt-dlp/THIRD_PARTY_LICENSES.txt"
+    ]
+  },
+  {
+    "engine": "quickjs",
+    "name": "QuickJS-ng",
+    "version": "0.19.0",
+    "license": "MIT",
+    "source": "https://github.com/quickjs-ng/quickjs/tree/v0.19.0",
+    "files": [
+      "quickjs/quickjs-ng/LICENSE"
+    ]
+  },
+  {
+    "engine": "quickjs",
+    "name": "mimalloc",
+    "version": "3.7.2",
+    "license": "MIT",
+    "source": "https://github.com/microsoft/mimalloc/tree/v3.7.2",
+    "files": [
+      "quickjs/mimalloc/LICENSE"
+    ]
+  },
+  {
+    "engine": "quickjs",
+    "name": "mingw-w64 runtime and winpthreads",
+    "version": "MSYS2 ucrt64 package (exact revision not recorded)",
+    "license": "ZPL-2.1 AND MIT AND BSD-3-Clause AND LicenseRef-MinGW-w64-runtime",
+    "source": "https://packages.msys2.org/base/mingw-w64-crt",
+    "files": [
+      "quickjs/mingw-w64/COPYING",
+      "quickjs/mingw-w64/COPYING.MinGW-w64-runtime__COPYING.MinGW-w64-runtime.txt",
+      "quickjs/mingw-w64/mingw-w64-libraries__winpthreads__COPYING"
+    ]
+  },
+  {
+    "engine": "quickjs",
+    "name": "GCC runtime library (libgcc)",
+    "version": "16.2.0 (MSYS2 Rev7)",
+    "license": "GPL-3.0-or-later WITH GCC-exception-3.1",
+    "source": "https://github.com/gcc-mirror/gcc/tree/78d4ac73dd391005b895a6148cd9831e28e1208b",
+    "files": [
+      "quickjs/gcc-runtime/COPYING.RUNTIME",
+      "quickjs/gcc-runtime/COPYING3"
+    ]
+  },
+  {
+    "engine": "pdfium",
+    "name": "PDFium",
+    "version": "chromium/8230",
+    "license": "BSD-3-Clause AND Apache-2.0",
+    "source": "https://pdfium.googlesource.com/pdfium/+/2be387ab2df44893ceeafda0a692c20c48bad941",
+    "files": [
+      "pdfium/licenses/licenses__pdfium.txt"
+    ]
+  },
+  {
+    "engine": "pdfium",
+    "name": "pdfium-binaries (packaging)",
+    "version": "chromium/8230",
+    "license": "MIT",
+    "source": "https://github.com/bblanchon/pdfium-binaries/tree/chromium/8230",
+    "files": [
+      "pdfium/pdfium-binaries/LICENSE"
+    ]
+  },
+  {
+    "engine": "pdfium",
+    "name": "Anti-Grain Geometry 2.3",
+    "version": "in PDFium 2be387ab2df44893ceeafda0a692c20c48bad941",
+    "license": "LicenseRef-AGG-2.3",
+    "source": "https://pdfium.googlesource.com/pdfium/+/2be387ab2df44893ceeafda0a692c20c48bad941/third_party/agg23",
+    "files": [
+      "pdfium/licenses/licenses__agg23.txt"
+    ]
+  },
+  {
+    "engine": "pdfium",
+    "name": "Little CMS",
+    "version": "in PDFium 2be387ab2df44893ceeafda0a692c20c48bad941",
+    "license": "MIT",
+    "source": "https://pdfium.googlesource.com/pdfium/+/2be387ab2df44893ceeafda0a692c20c48bad941/third_party/lcms",
+    "files": [
+      "pdfium/licenses/licenses__lcms.txt"
+    ]
+  },
+  {
+    "engine": "pdfium",
+    "name": "OpenJPEG",
+    "version": "in PDFium 2be387ab2df44893ceeafda0a692c20c48bad941",
+    "license": "BSD-2-Clause",
+    "source": "https://pdfium.googlesource.com/pdfium/+/2be387ab2df44893ceeafda0a692c20c48bad941/third_party/libopenjpeg",
+    "files": [
+      "pdfium/licenses/licenses__libopenjpeg.txt"
+    ]
+  },
+  {
+    "engine": "pdfium",
+    "name": "Abseil",
+    "version": "2ff965e713ee3f268495ae3f07e45611837d4810",
+    "license": "Apache-2.0",
+    "source": "https://chromium.googlesource.com/chromium/src/third_party/abseil-cpp/+/2ff965e713ee3f268495ae3f07e45611837d4810",
+    "files": [
+      "pdfium/licenses/licenses__abseil.txt"
+    ]
+  },
+  {
+    "engine": "pdfium",
+    "name": "brotli",
+    "version": "c4af64aa2d6d78ae01849833e945089061a655e6",
+    "license": "MIT",
+    "source": "https://chromium.googlesource.com/chromium/src/third_party/brotli/+/c4af64aa2d6d78ae01849833e945089061a655e6",
+    "files": [
+      "pdfium/licenses/licenses__brotli.txt"
+    ]
+  },
+  {
+    "engine": "pdfium",
+    "name": "Dragonbox",
+    "version": "beeeef91cf6fef89a4d4ba5e95d47ca64ccb3a44",
+    "license": "(Apache-2.0 WITH LLVM-exception) OR BSL-1.0",
+    "source": "https://chromium.googlesource.com/external/github.com/jk-jeon/dragonbox/+/beeeef91cf6fef89a4d4ba5e95d47ca64ccb3a44",
+    "files": [
+      "pdfium/licenses/licenses__dragonbox-Apache2-LLVM.txt",
+      "pdfium/licenses/licenses__dragonbox-Boost.txt"
+    ]
+  },
+  {
+    "engine": "pdfium",
+    "name": "fast_float",
+    "version": "dd25733fc73159330a883da357632ca517e17703",
+    "license": "MIT",
+    "source": "https://chromium.googlesource.com/external/github.com/fastfloat/fast_float/+/dd25733fc73159330a883da357632ca517e17703",
+    "files": [
+      "pdfium/licenses/licenses__fast_float.txt"
+    ]
+  },
+  {
+    "engine": "pdfium",
+    "name": "FreeType",
+    "version": "28c9638df3886c45ef9ff59c2d2179d627c0301d",
+    "license": "FTL OR GPL-2.0-or-later",
+    "source": "https://chromium.googlesource.com/chromium/src/third_party/freetype2/+/28c9638df3886c45ef9ff59c2d2179d627c0301d",
+    "files": [
+      "pdfium/licenses/licenses__freetype.txt"
+    ]
+  },
+  {
+    "engine": "pdfium",
+    "name": "HarfBuzz",
+    "version": "c8f3caa93552614c7f2dac71d506671fbe07dacf",
+    "license": "MIT-Modern-Variant",
+    "source": "https://chromium.googlesource.com/external/github.com/harfbuzz/harfbuzz/+/c8f3caa93552614c7f2dac71d506671fbe07dacf",
+    "files": [
+      "pdfium/licenses/licenses__harfbuzz.txt"
+    ]
+  },
+  {
+    "engine": "pdfium",
+    "name": "Highway",
+    "version": "2607d3b5b0113992fe84d3848859eae13b3b52c1",
+    "license": "Apache-2.0 OR BSD-3-Clause",
+    "source": "https://chromium.googlesource.com/external/github.com/google/highway/+/2607d3b5b0113992fe84d3848859eae13b3b52c1",
+    "files": [
+      "pdfium/licenses/licenses__highway.txt"
+    ]
+  },
+  {
+    "engine": "pdfium",
+    "name": "ICU",
+    "version": "d3c612f4414600bd06a68db89944df130b5bc248",
+    "license": "Unicode-3.0",
+    "source": "https://chromium.googlesource.com/chromium/deps/icu/+/d3c612f4414600bd06a68db89944df130b5bc248",
+    "files": [
+      "pdfium/licenses/licenses__icu.txt"
+    ]
+  },
+  {
+    "engine": "pdfium",
+    "name": "libjpeg-turbo",
+    "version": "640f254ad0fa03f6b1f29f89b7dd9366f2f6e533",
+    "license": "IJG AND BSD-3-Clause AND Zlib",
+    "source": "https://chromium.googlesource.com/chromium/deps/libjpeg_turbo/+/640f254ad0fa03f6b1f29f89b7dd9366f2f6e533",
+    "files": [
+      "pdfium/licenses/licenses__libjpeg_turbo.md",
+      "pdfium/licenses/licenses__libjpeg_turbo.ijg"
+    ]
+  },
+  {
+    "engine": "pdfium",
+    "name": "libyuv",
+    "version": "8fde69a1903629131d371cc072e6409cbe646014",
+    "license": "BSD-3-Clause",
+    "source": "https://chromium.googlesource.com/libyuv/libyuv/+/8fde69a1903629131d371cc072e6409cbe646014",
+    "files": [
+      "pdfium/licenses/licenses__libyuv.txt"
+    ]
+  },
+  {
+    "engine": "pdfium",
+    "name": "LLVM libc",
+    "version": "a2c6266803b7208fa36f443bac0fd40279ea35c8",
+    "license": "(Apache-2.0 WITH LLVM-exception) AND NCSA",
+    "source": "https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libc/+/a2c6266803b7208fa36f443bac0fd40279ea35c8",
+    "files": [
+      "pdfium/licenses/licenses__llvm-libc.txt"
+    ]
+  },
+  {
+    "engine": "pdfium",
+    "name": "simdutf",
+    "version": "f7356eed293f8208c40b3c1b344a50bd70971983",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://chromium.googlesource.com/chromium/src/third_party/simdutf/+/f7356eed293f8208c40b3c1b344a50bd70971983",
+    "files": [
+      "pdfium/licenses/licenses__simdutf.txt"
+    ]
+  },
+  {
+    "engine": "pdfium",
+    "name": "zlib",
+    "version": "02826dbec8efeccfcd8960142c75fd704f0ddd03",
+    "license": "Zlib",
+    "source": "https://chromium.googlesource.com/chromium/src/third_party/zlib/+/02826dbec8efeccfcd8960142c75fd704f0ddd03",
+    "files": [
+      "pdfium/licenses/licenses__zlib.txt"
+    ]
+  },
+  {
+    "engine": "pdfium",
+    "name": "Rust standard library and crates",
+    "version": "3390ebf47d16b0ec292f2c6a28ee04d7f9e48415",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://chromium.googlesource.com/chromium/src/third_party/rust/+/3390ebf47d16b0ec292f2c6a28ee04d7f9e48415",
+    "files": [
+      "pdfium/licenses/licenses__rust-library.html"
+    ]
+  },
+  {
+    "engine": "pdfium",
+    "name": "libc++",
+    "version": "21f8f8ad426991333a478901f983ee778262a2bb",
+    "license": "(Apache-2.0 WITH LLVM-exception) AND NCSA AND MIT",
+    "source": "https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxx/+/21f8f8ad426991333a478901f983ee778262a2bb",
+    "files": [
+      "pdfium/libcxx/LICENSE.TXT"
+    ]
+  },
+  {
+    "engine": "pdfium",
+    "name": "libc++abi",
+    "version": "2c724179b05bf30cbde94b8220485d0b0912f977",
+    "license": "(Apache-2.0 WITH LLVM-exception) AND NCSA AND MIT",
+    "source": "https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxxabi/+/2c724179b05bf30cbde94b8220485d0b0912f977",
+    "files": [
+      "pdfium/libcxxabi/LICENSE.TXT"
+    ]
+  }
+]

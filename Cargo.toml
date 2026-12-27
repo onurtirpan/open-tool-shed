@@ -1,0 +1,26 @@
+[workspace]
+resolver = "3"
+members = ["crates/core", "crates/cli", "src-tauri"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+license-file = "LICENSE.md"
+publish = false
+repository = "https://github.com/onurtirpan/open-tool-shed"
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[workspace.lints.clippy]
+all = { level = "deny", priority = -1 }
+
+[profile.release]
+codegen-units = 1
+lto = "thin"
+strip = true
+
+# Image and PDF code is unusably slow without optimization, even in tests.
+[profile.dev.package."*"]
+opt-level = 2

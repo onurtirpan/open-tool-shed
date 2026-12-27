@@ -1,0 +1,560 @@
+/* A painted pegboard: shed green, one strip of marking-tape yellow, tools hanging as tags. */
+:root {
+  color-scheme: light dark;
+  --wall: light-dark(#dbe5df, #1b2822);
+  --hole: light-dark(#1b3b2c2b, #0000006b);
+  --panel: light-dark(#f6faf7, #24332c);
+  --ink: light-dark(#15241c, #e5efe9);
+  --soft: light-dark(#4c6156, #9fb5a9);
+  --line: light-dark(#bccbc2, #3a4e44);
+  --paint: #1c4a39;
+  --on-paint: #e9f3ee;
+  --tape: #f5b700;
+  --on-tape: #241b00;
+  --bad: light-dark(#a3231f, #ff9d94);
+  --sign: Bahnschrift, "Segoe UI Variable Display", "Segoe UI", sans-serif;
+  font: 15px/1.45 "Segoe UI Variable Text", "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  color: var(--ink);
+  background: var(--wall);
+  user-select: none;
+  cursor: default;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+.brand,
+.tag {
+  font-family: var(--sign);
+  font-weight: 600;
+}
+
+h1 {
+  font-size: 28px;
+  line-height: 1.15;
+}
+
+h2 {
+  font-size: 18px;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--soft);
+}
+
+:focus-visible {
+  outline: 3px solid var(--tape);
+  outline-offset: 2px;
+}
+
+.primary {
+  padding: 10px 22px;
+  border-color: transparent;
+  background: var(--tape);
+  color: var(--on-tape);
+  font-weight: 600;
+}
+
+.primary:disabled {
+  background: var(--line);
+  color: var(--soft);
+}
+
+.icon {
+  display: grid;
+  padding: 5px;
+  border-color: transparent;
+  background: none;
+}
+
+.icon:disabled {
+  opacity: 0.3;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.soft,
+small {
+  color: var(--soft);
+}
+
+/* Frame */
+
+.app {
+  display: grid;
+  grid-template-columns: 208px 1fr;
+  height: 100%;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 18px 12px 14px;
+  overflow-y: auto;
+  background: var(--paint);
+  color: var(--on-paint);
+}
+
+.side button {
+  border-color: transparent;
+  background: none;
+  text-align: left;
+}
+
+.brand {
+  margin-bottom: 12px;
+  padding: 2px 10px;
+  font-size: 20px;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 0 10px;
+  border-radius: 6px;
+  background: #0000003d;
+}
+
+.search input {
+  width: 100%;
+  padding: 8px 0;
+  border: 0;
+  outline: 0;
+  background: none;
+}
+
+.search input::placeholder {
+  color: #c3d8cd;
+}
+
+.search:focus-within {
+  outline: 3px solid var(--tape);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav:hover {
+  background: #ffffff14 !important;
+}
+
+.nav[aria-current] {
+  background: #ffffff1f;
+  box-shadow: inset 4px 0 var(--tape);
+}
+
+.spring {
+  flex: 1;
+}
+
+.count {
+  margin-left: auto;
+  padding: 0 8px;
+  border-radius: 9px;
+  background: var(--tape);
+  color: var(--on-tape);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+main {
+  padding: 26px 32px 40px;
+  overflow-y: auto;
+}
+
+.wall {
+  background: radial-gradient(circle, var(--hole) 2.6px, transparent 3.2px) 0 0 / 24px 24px local;
+}
+
+.bench {
+  background: var(--panel);
+}
+
+.bench > * {
+  max-width: 720px;
+}
+
+/* Pegboard */
+
+.sign {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 2px 8px;
+  background: var(--wall);
+}
+
+.wall section + section {
+  margin-top: 30px;
+}
+
+.tags {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
+  gap: 16px;
+}
+
+.tag {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  padding: 26px 8px 12px;
+  border: 0;
+  border-radius: 14px 14px 4px 4px;
+  background: var(--panel);
+  box-shadow: 0 3px 0 var(--hole);
+  font-weight: 500;
+  line-height: 1.2;
+  transform-origin: 50% 11px;
+}
+
+/* The peg it hangs on. */
+.tag::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: light-dark(var(--paint), #7fb39b);
+  box-shadow: 0 0 0 3px var(--wall);
+}
+
+.tag:hover {
+  box-shadow: 0 5px 0 var(--tape);
+}
+
+.tag svg {
+  color: light-dark(var(--paint), #8fd0b4);
+}
+
+.note {
+  margin-bottom: 18px;
+  padding: 10px 14px;
+  border-left: 4px solid var(--tape);
+  background: var(--panel);
+}
+
+.note span {
+  flex: 1;
+}
+
+.note:empty {
+  display: none;
+}
+
+/* Tool page */
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.title svg {
+  flex: none;
+  color: light-dark(var(--paint), #8fd0b4);
+}
+
+.files {
+  margin: 0 0 8px;
+  padding: 0;
+  max-height: 260px;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  list-style: none;
+  counter-reset: file;
+}
+
+.files li {
+  display: flex;
+  align-items: center;
+  padding: 4px 6px 4px 12px;
+}
+
+.files li + li {
+  border-top: 1px solid var(--line);
+}
+
+.files span,
+.result span,
+.job strong {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.numbered li {
+  counter-increment: file;
+}
+
+.numbered li::before {
+  content: counter(file);
+  width: 26px;
+  color: var(--soft);
+}
+
+.add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.add.empty {
+  width: 100%;
+  height: 130px;
+  border: 2px dashed var(--line);
+  background: none;
+  font-size: 16px;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 18px 24px;
+  margin: 22px 0;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--paint);
+}
+
+input:not([type="checkbox"], .search input),
+select,
+textarea {
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid var(--soft);
+  border-radius: 6px;
+  background: light-dark(#fff, #18241e);
+}
+
+textarea {
+  resize: vertical;
+}
+
+textarea,
+pre {
+  font: 13px/1.5 "Cascadia Mono", Consolas, monospace;
+  user-select: text;
+  cursor: text;
+}
+
+pre {
+  max-height: 420px;
+  margin: 10px 0;
+  padding: 12px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.number {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.problem {
+  margin: 6px 0;
+  color: var(--bad);
+  user-select: text;
+}
+
+/* Results */
+
+.jobs {
+  margin-top: 34px;
+}
+
+.jobs > .row h2 {
+  flex: 1;
+}
+
+.bench > .jobs:first-child {
+  margin-top: 0;
+}
+
+.job {
+  display: grid;
+  gap: 8px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.job > button,
+details > button {
+  justify-self: start;
+}
+
+progress {
+  width: 100%;
+  height: 10px;
+  accent-color: var(--tape);
+}
+
+.preview {
+  width: 180px;
+  border-radius: 4px;
+}
+
+/* Settings */
+
+.settings h2 {
+  margin: 28px 0 6px;
+}
+
+.settings button {
+  margin-top: 8px;
+}
+
+.settings p {
+  max-width: 62ch;
+}
+
+table {
+  width: 100%;
+  margin-top: 10px;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 6px 12px 6px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.bad {
+  color: var(--bad);
+}
+
+/* Over everything */
+
+.drop-hint {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 8px solid var(--tape);
+  background: #10261ce0;
+  color: var(--on-paint);
+  font: 600 26px var(--sign);
+  pointer-events: none;
+}
+
+dialog {
+  max-width: 420px;
+  padding: 24px;
+  border: 0;
+  border-top: 8px solid var(--tape);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--ink);
+}
+
+dialog p {
+  margin: 10px 0 20px;
+}
+
+dialog::backdrop {
+  background: #0c1a13b0;
+}
+
+.welcome {
+  max-width: 560px;
+}
+
+.welcome > p {
+  margin-bottom: 14px;
+}
+
+.assistants .row {
+  min-height: 38px;
+  gap: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.assistants strong {
+  width: 110px;
+}
+
+.assistants > p {
+  margin: 10px 0 20px;
+  font-size: 13px;
+}
+
+code {
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 0.92em;
+}
+
+.grow {
+  flex: 1;
+}

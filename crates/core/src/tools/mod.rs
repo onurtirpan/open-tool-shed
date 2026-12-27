@@ -1,0 +1,72 @@
+//! All tools. To add one, write its [`Tool`] in the right file and put it in that file's `TOOLS`.
+
+use crate::tool::Tool;
+
+mod audio;
+mod developer;
+mod download;
+mod image;
+mod pdf;
+mod video;
+
+pub fn all() -> impl Iterator<Item = &'static Tool> {
+    [video::TOOLS, audio::TOOLS, image::TOOLS, pdf::TOOLS, download::TOOLS, developer::TOOLS].into_iter().flatten()
+}
+
+pub fn find(id: &str) -> Option<&'static Tool> {
+    all().find(|tool| tool.id == id)
+}
+
+/// The extension of a path in lower case, without the dot.
+fn extension(path: &std::path::Path) -> String {
+    path.extension().unwrap_or_default().to_string_lossy().to_lowercase()
+}
+
+/// "4.2 MB"
+fn size_text(bytes: u64) -> String {
+    let mut size = bytes as f64;
+    for unit in ["bytes", "KB", "MB"] {
+        if size < 1000.0 {
+            return if unit == "bytes" { format!("{bytes} bytes") } else { format!("{size:.1} {unit}") };
+        }
+        size /= 1000.0;
+    }
+    format!("{size:.2} GB")
+}
+
+/// Saves a compressed file, or keeps only the original when compressing didn't help.
+fn commit_if_smaller(pending: crate::output::Pending, original: &std::path::Path) -> crate::Result<crate::tool::Outcome> {
+    use crate::tool::Outcome;
+    let (before, after) = (std::fs::metadata(original)?.len(), pending.size());
+    if after >= before {
+        return Ok(Outcome::note("This file is already as small as this setting can make it. Nothing was saved."));
+    }
+    let saved = 100 - after * 100 / before;
+    let note = format!("{} to {}, {saved}% smaller", size_text(before), size_text(after));
+    Ok(Outcome::file(pending.commit()?).with_note(note))
+}
+
+#[cfg(test)]
+mod tests {
+    use std::collections::{HashMap, HashSet};
+
+    use crate::tool::{FieldKind, Values};
+
+    #[test]
+    fn definitions_are_consistent() {
+        let mut ids = HashSet::new();
+        for tool in super::all() {
+            assert!(ids.insert(tool.id), "{} is used twice", tool.id);
+            for (i, field) in tool.fields.iter().enumerate() {
+                if let Some((key, _)) = field.when {
+                    assert!(tool.fields[..i].iter().any(|f| f.key == key), "{}: {} depends on a later field", tool.id, field.key);
+                }
+            }
+            let needs_typing = tool
+                .fields
+                .iter()
+                .any(|f| f.when.is_none() && matches!(f.kind, FieldKind::Password | FieldKind::Text { required: true, default: "", .. }));
+            assert_eq!(Values::check(tool.fields, &HashMap::new()).is_ok(), !needs_typing, "{}: defaults", tool.id);
+        }
+    }
+}

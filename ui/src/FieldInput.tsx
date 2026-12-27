@@ -1,0 +1,85 @@
+import { useId, useState } from "react";
+import type { Field, Value } from "./api";
+
+type Props = { field: Field; value: Value; onChange: (value: Value) => void };
+
+export function FieldInput({ field, value, onChange }: Props) {
+  const id = useId();
+  if (field.type === "toggle") {
+    return (
+      <div className="field">
+        <label className="check">
+          <input type="checkbox" checked={value === true} onChange={(e) => onChange(e.target.checked)} />
+          {field.label}
+        </label>
+        {field.help && <small>{field.help}</small>}
+      </div>
+    );
+  }
+  return (
+    <div className="field">
+      <label htmlFor={id}>{field.label}</label>
+      <Control id={id} field={field} value={value} onChange={onChange} />
+      {field.help && <small>{field.help}</small>}
+    </div>
+  );
+}
+
+function Control({ id, field, value, onChange }: Props & { id: string }) {
+  switch (field.type) {
+    case "choice":
+      return (
+        <select id={id} value={String(value)} onChange={(e) => onChange(e.target.value)}>
+          {field.options.map(([key, label]) => (
+            <option key={key} value={key}>
+              {label}
+            </option>
+          ))}
+        </select>
+      );
+    case "number":
+      return <NumberInput id={id} field={field} value={value} onChange={onChange} />;
+    case "password":
+      return <PasswordInput id={id} value={String(value)} onChange={onChange} />;
+    case "text":
+    case "time":
+      return <input id={id} value={String(value)} placeholder={field.placeholder} spellCheck={false} onChange={(e) => onChange(e.target.value)} />;
+    default:
+      return null;
+  }
+}
+
+function NumberInput({ id, field, value, onChange }: Props & { id: string; field: Extract<Field, { type: "number" }> }) {
+  // Keeps what is being typed, so the box can be empty for a moment.
+  const [draft, setDraft] = useState(String(value));
+  return (
+    <span className="number">
+      <input
+        id={id}
+        type="number"
+        min={field.min}
+        max={field.max}
+        step="any"
+        required
+        value={draft}
+        onChange={(e) => {
+          setDraft(e.target.value);
+          if (!Number.isNaN(e.target.valueAsNumber)) onChange(e.target.valueAsNumber);
+        }}
+      />
+      {field.unit}
+    </span>
+  );
+}
+
+function PasswordInput({ id, value, onChange }: { id: string; value: string; onChange: (value: string) => void }) {
+  const [visible, setVisible] = useState(false);
+  return (
+    <span className="number">
+      <input id={id} type={visible ? "text" : "password"} required autoComplete="off" value={value} onChange={(e) => onChange(e.target.value)} />
+      <button type="button" onClick={() => setVisible(!visible)}>
+        {visible ? "Hide" : "Show"}
+      </button>
+    </span>
+  );
+}

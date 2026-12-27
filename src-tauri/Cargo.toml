@@ -1,0 +1,28 @@
+[package]
+name = "open-tool-shed"
+description = "File tools for Windows that run on your PC"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+publish.workspace = true
+default-run = "open-tool-shed"
+
+[lints]
+workspace = true
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[dependencies]
+ots-cli = { path = "../crates/cli" }
+ots-core = { path = "../crates/core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-single-instance = "2"
+windows = { version = "0.62", features = ["Win32_UI_WindowsAndMessaging"] }

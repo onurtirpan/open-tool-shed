@@ -1,0 +1,92 @@
+{
+  "_comment": "Every bundled program, pinned by version and SHA-256. Change it here, then run scripts/fetch-engines.ps1 and scripts/build-licenses.mjs.",
+  "engines": [
+    {
+      "id": "ffmpeg",
+      "name": "FFmpeg",
+      "version": "n9.1-7-gb19b76de55",
+      "license": "GPL-3.0-or-later",
+      "homepage": "https://ffmpeg.org",
+      "source": "https://github.com/FFmpeg/FFmpeg/tree/b19b76de55",
+      "buildScripts": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/tree/autobuild-2026-11-30-12-45",
+      "x64": {
+        "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-11-30-12-45/ffmpeg-n9.1-7-gb19b76de55-win64-gpl-shared-9.1.zip",
+        "sha256": "65b78c3dd8e2885e1ac98f8ff39ae04fde4d88e9373fe30f24b87a4644ff3df4"
+      },
+      "arm64": {
+        "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-11-30-12-45/ffmpeg-n9.1-7-gb19b76de55-winarm64-gpl-shared-9.1.zip",
+        "sha256": "5345e39b2db418beea68b6a89786510136075ab01c2ac4907d2fca0a5279197a"
+      },
+      "files": ["bin/ffmpeg.exe", "bin/ffprobe.exe", "bin/*.dll"]
+    },
+    {
+      "id": "qpdf",
+      "name": "qpdf",
+      "version": "12.4.4",
+      "license": "Apache-2.0",
+      "homepage": "https://qpdf.sourceforge.io",
+      "source": "https://github.com/qpdf/qpdf/tree/v12.4.4",
+      "x64": {
+        "url": "https://github.com/qpdf/qpdf/releases/download/v12.4.4/qpdf-12.4.4-msvc64.zip",
+        "sha256": "1923ff288877af3ed67dcf3cfa2ef17eebb7e7b230f6775beeb2aa85dbd6cdad"
+      },
+      "arm64": {
+        "url": "https://github.com/qpdf/qpdf/releases/download/v12.4.4/qpdf-12.4.4-msvc-arm64.zip",
+        "sha256": "8352ba7b6769ffdeadb8750b32d7e4a40003a92f4d88df995a4d8aaf92937ca0"
+      },
+      "files": ["bin/qpdf.exe", "bin/*.dll"]
+    },
+    {
+      "id": "yt-dlp",
+      "name": "yt-dlp",
+      "version": "2026.12.12",
+      "license": "GPL-3.0-or-later",
+      "homepage": "https://github.com/yt-dlp/yt-dlp",
+      "source": "https://github.com/yt-dlp/yt-dlp/tree/2026.12.12",
+      "x64": {
+        "url": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.12/yt-dlp.exe",
+        "sha256": "4ecf269cf8d492df9a1e5c8b52658a2b531bb18cb7739045229707fa3d8c76b6"
+      },
+      "arm64": {
+        "url": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.12/yt-dlp_arm64.exe",
+        "sha256": "3d672ebda85418e572033f6239c9f93f1c93b0db4f85460a84e62333e3e2a229"
+      },
+      "saveAs": "yt-dlp.exe"
+    },
+    {
+      "id": "quickjs",
+      "name": "QuickJS-ng",
+      "version": "0.19.0",
+      "license": "MIT",
+      "homepage": "https://quickjs-ng.github.io/quickjs",
+      "source": "https://github.com/quickjs-ng/quickjs/tree/v0.19.0",
+      "x64": {
+        "url": "https://github.com/quickjs-ng/quickjs/releases/download/v0.19.0/qjs-windows-x86_64.exe",
+        "sha256": "b1315b129faab4fd7fa466946289f33446917476e86cbb5ad523124318e6628c"
+      },
+      "arm64": {
+        "url": "https://github.com/quickjs-ng/quickjs/releases/download/v0.19.0/qjs-windows-x86_64.exe",
+        "sha256": "b1315b129faab4fd7fa466946289f33446917476e86cbb5ad523124318e6628c"
+      },
+      "saveAs": "qjs.exe"
+    },
+    {
+      "id": "pdfium",
+      "name": "PDFium",
+      "version": "chromium/8230",
+      "license": "BSD-3-Clause AND Apache-2.0",
+      "homepage": "https://pdfium.googlesource.com/pdfium",
+      "source": "https://pdfium.googlesource.com/pdfium/+/refs/heads/chromium/8230",
+      "buildScripts": "https://github.com/bblanchon/pdfium-binaries/tree/chromium/8230",
+      "x64": {
+        "url": "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/8230/pdfium-win-x64.tgz",
+        "sha256": "87e9e231c61305fb571cd18e2fa19f9d95a2f3604bd2214a82153da9bfaebdfa"
+      },
+      "arm64": {
+        "url": "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/8230/pdfium-win-arm64.tgz",
+        "sha256": "30d2aa5c8f29a75bb3cb4c722c41231b4c81eb0712125f1fc36a19d08e6d5fe9"
+      },
+      "files": ["bin/pdfium.dll"]
+    }
+  ]
+}

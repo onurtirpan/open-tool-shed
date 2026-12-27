@@ -1,0 +1,30 @@
+[package]
+name = "ots-cli"
+description = "The ots command, the MCP server and the set-up for AI assistants"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+ots-core = { path = "../core" }
+serde = { version = "1", features = ["derive"] }
+# Keeps the fields of JSON answers in the order they are written.
+serde_json = { version = "1", features = ["preserve_order"] }
+windows = { version = "0.62", features = [
+  "Win32_Foundation",
+  "Win32_System_Com",
+  "Win32_System_Console",
+  "Win32_System_Diagnostics_ToolHelp",
+  "Win32_System_Registry",
+  "Win32_System_Threading",
+  "Win32_UI_Shell",
+  "Win32_UI_WindowsAndMessaging",
+] }
+
+[dev-dependencies]
+tempfile = "3"
