@@ -22,10 +22,11 @@ pub struct Model {
 /// Returns the complete, checked model. Downloads it if it isn't there yet.
 pub fn get(data_dir: &Path, model: &Model, on_progress: impl Fn(f64)) -> Result<PathBuf> {
     let dir = data_dir.join("models");
-    std::fs::create_dir_all(&dir)?;
+    let blocked = |e: std::io::Error| Error::new("The folder for AI models can't be written to.").detail(format!("{}: {e}", dir.display()));
+    std::fs::create_dir_all(&dir).map_err(blocked)?;
     let path = dir.join(model.file);
     // Two jobs can need the same model. The second one waits and then finds it finished.
-    let lock = File::create(path.with_extension("lock"))?;
+    let lock = File::create(path.with_extension("lock")).map_err(blocked)?;
     lock.lock()?;
     if is_intact(&path, model) {
         return Ok(path);

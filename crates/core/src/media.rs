@@ -1,5 +1,6 @@
 //! What is inside a video or audio file, read with ffprobe.
 
+use std::ffi::OsString;
 use std::path::Path;
 
 use serde_json::Value;
@@ -17,6 +18,7 @@ pub struct Media {
     pub has_subtitles: bool,
     /// The codec of every sound track.
     pub sound_codecs: Vec<String>,
+    pub has_chapters: bool,
     /// MPEG transport streams have no index, so jumping to a time in them is not exact.
     pub is_transport_stream: bool,
     pub raw: Value,
@@ -48,7 +50,11 @@ impl Media {
     pub fn read(ctx: &Ctx, path: &Path) -> Result<Self> {
         let mut json = String::new();
         let mut command = ctx.engines.command("ffprobe.exe")?;
-        command.args(["-v", "warning", "-print_format", "json", "-show_format", "-show_streams"]).args(SAFE_INPUT).arg("-i").arg(path);
+        command
+            .args(["-v", "warning", "-print_format", "json", "-show_format", "-show_streams", "-show_chapters"])
+            .args(SAFE_INPUT)
+            .arg("-i")
+            .arg(path);
         let finished = process::run(&mut command, None, |line| {
             json.push_str(line);
             json.push('\n');
@@ -85,9 +91,18 @@ impl Media {
             has_cover: !covers.is_empty(),
             has_subtitles: !of_type("subtitle").is_empty(),
             sound_codecs: of_type("audio").iter().map(|s| string(&s["codec_name"])).collect(),
+            has_chapters: raw["chapters"].as_array().is_some_and(|chapters| !chapters.is_empty()),
             is_transport_stream: raw["format"]["format_name"] == "mpegts",
             raw,
         }
+    }
+
+    /// For results with another length, where chapters would point to the wrong places.
+    pub fn without_chapters(&self, ctx: &Ctx) -> Vec<OsString> {
+        if self.has_chapters {
+            ctx.note("Chapters are not kept, because the times have changed.");
+        }
+        args!["-map_chapters", "-1"]
     }
 
     pub fn video(&self) -> Result<&Video> {

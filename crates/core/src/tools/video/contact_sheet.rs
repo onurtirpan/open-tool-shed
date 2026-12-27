@@ -34,7 +34,7 @@ fn contact_sheet(ctx: &Ctx) -> Result<Outcome> {
     let scratch = ctx.scratch()?;
     std::fs::write(scratch.path.join("font"), WindowsFont::for_text(fonts::NORMAL, "0123456789:")?.data)?;
 
-    let mut count = 0;
+    let (mut count, mut holes) = (0_u32, 0);
     for n in 0..columns * rows {
         let at = shown * (f64::from(n) + 0.5) / f64::from(columns * rows);
         let mut chain = plain(video);
@@ -50,19 +50,26 @@ fn contact_sheet(ctx: &Ctx) -> Result<Outcome> {
             ));
         }
         let name = format!("{count}.png");
-        let mut args = args!["-ss", &at.to_string()];
-        args.extend(ctx.source(&input.path));
-        args.extend(args!["-map", "0:V:0", "-vf", &chain.join(","), "-frames:v", "1", "-update", "1", &name]);
-        // A damaged video can have holes. The frames around them are still worth showing.
-        if ctx.ffmpeg_in(&scratch.path, args, None).is_ok() && scratch.path.join(&name).is_file() {
+        let grab = |at: f64| {
+            let mut args = args!["-ss", &at.to_string()];
+            args.extend(ctx.source(&input.path));
+            args.extend(args!["-map", "0:V:0", "-vf", &chain.join(","), "-frames:v", "1", "-update", "1", &name]);
+            ctx.ffmpeg_in(&scratch.path, args, None).is_ok() && scratch.path.join(&name).is_file()
+        };
+        // The last picture of a slideshow is shown for seconds, and jumping into that time finds nothing.
+        let last_picture = shown - 1.5 / video.fps;
+        if grab(at) || (at > last_picture && grab(last_picture.max(0.0))) || (at > last_picture && grab(0.0)) {
             count += 1;
+        } else {
+            // A damaged video can have holes. The frames around them are still worth showing.
+            holes += 1;
         }
         ctx.progress(f64::from(n + 1) / f64::from(columns * rows + 1));
     }
     if count == 0 {
         return Err(Error::new("No pictures could be read from this video."));
     }
-    if count < columns * rows {
+    if holes > 0 {
         ctx.warn("Some frames could not be read, so the original is damaged or incomplete. Keep it.");
     }
 

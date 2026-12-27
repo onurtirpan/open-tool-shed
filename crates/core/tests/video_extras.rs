@@ -502,3 +502,72 @@ fn unusual_pictures_are_handled() {
         assert!(b.one("contact-sheet", input, json!({})).exists());
     }
 }
+
+#[test]
+fn old_subtitles_lose_no_lines() {
+    let b = Bench::new();
+    let video = b.video();
+    let subtitles = b.dir.join("old.srt");
+    // Western European (CP1252), with a "Ž" that the first guess, Turkish, doesn't have.
+    std::fs::write(&subtitles, b"1\n00:00:00,000 --> 00:00:01,000\n\x8eizek\n\n2\n00:00:01,000 --> 00:00:02,000\ncaf\xe9\n").unwrap();
+    let out = b.one("add-subtitles", &video, json!({"subtitles": subtitles, "mode": "track"}));
+    let text = b.dir.join("back.srt");
+    let ffmpeg = std::process::Command::new(engines_dir().join("ffmpeg.exe")).args(["-v", "error", "-y", "-i"]).arg(&out).arg(&text).status();
+    assert!(ffmpeg.unwrap().success());
+    let text = std::fs::read_to_string(text).unwrap();
+    assert!(text.contains("Žizek") && text.contains("café"), "{text}");
+}
+
+#[test]
+fn subtitles_do_not_make_a_video_longer() {
+    let b = Bench::new();
+    let video = b.make("mkv", "-f lavfi -i color=red:s=64x64:d=2");
+    let subtitles = b.dir.join("long.srt");
+    std::fs::write(&subtitles, "1\n00:00:00,000 --> 00:00:01,000\nhi\n\n2\n02:00:00,000 --> 02:00:05,000\nbye\n").unwrap();
+    assert_seconds(&b.one("add-subtitles", &video, json!({"subtitles": subtitles, "mode": "track"})), 2.0);
+}
+
+#[test]
+fn music_without_sound_is_refused_and_long_music_noted() {
+    let b = Bench::new();
+    let video = b.video();
+    let empty = b.dir.join("empty.wav");
+    let mut wav = b"RIFF\x24\0\0\0WAVEfmt \x10\0\0\0\x01\0\x01\0".to_vec();
+    wav.extend(b"\x80\xbb\0\0\0\x77\x01\0\x02\0\x10\0data\0\0\0\0");
+    std::fs::write(&empty, wav).unwrap();
+    assert!(b.try_run("add-music", &[&video], json!({"music": empty})).is_err());
+    let long = b.make_named("long.mp3", "-f lavfi -i sine=d=6");
+    assert!(b.run("add-music", &[&video], json!({"music": long})).note.unwrap().contains("longer than the video"));
+}
+
+#[test]
+fn slideshows_are_not_called_damaged() {
+    let b = Bench::new();
+    let slides = b.make("mp4", "-f lavfi -i testsrc2=s=320x240:r=1/5:d=20 -pix_fmt yuv420p");
+    let single = b.make_named("one picture.mp4", "-f lavfi -i color=red:s=320x240:r=25 -frames:v 1 -pix_fmt yuv420p");
+    for input in [&slides, &single] {
+        assert_eq!(b.run("contact-sheet", &[input], json!({})).warning, None, "{input:?}");
+    }
+}
+
+#[test]
+fn chapters_go_when_the_times_change() {
+    let b = Bench::new();
+    let plain = b.make("m4a", "-f lavfi -i sine=d=4");
+    let list = b.dir.join("chapters.txt");
+    std::fs::write(&list, ";FFMETADATA1\n[CHAPTER]\nTIMEBASE=1/1\nSTART=0\nEND=2\ntitle=a\n[CHAPTER]\nTIMEBASE=1/1\nSTART=2\nEND=4\ntitle=b\n")
+        .unwrap();
+    let book = b.dir.join("book.m4a");
+    let made = std::process::Command::new(engines_dir().join("ffmpeg.exe"))
+        .args(["-v", "error", "-i"])
+        .arg(&plain)
+        .arg("-i")
+        .arg(&list)
+        .args(["-map", "0", "-map_chapters", "1", "-c", "copy"])
+        .arg(&book)
+        .status();
+    assert!(made.unwrap().success());
+    let outcome = b.run("change-audio-speed", &[&book], json!({"speed": 2}));
+    assert!(outcome.note.unwrap().contains("Chapters are not kept"));
+    assert_eq!(b.run("change-volume", &[&book], json!({})).note, None);
+}

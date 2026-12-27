@@ -229,20 +229,20 @@ impl Nearby {
 fn blur_faces(ctx: &Ctx) -> Result<Outcome> {
     let style = ctx.values.str("style");
     let mut net = Net::open(ctx, &ctx.engines.path("faces.onnx")?)?;
-    let mut faces = 0;
-    let outcome = edit(ctx, "faces hidden", |image| {
-        let found = find_faces(&mut net, image)?;
-        if found.is_empty() {
-            return Err(Error::new("No face was found in this picture, so nothing was saved."));
-        }
-        faces = found.len();
-        let mut image = image.clone();
-        found.iter().for_each(|face| hide(&mut image, face, style));
-        Ok(image)
-    })?;
-    let count = if faces == 1 { "1 face was hidden.".into() } else { format!("{faces} faces were hidden.") };
+    // Such a picture is meant for others, so it doesn't say where it was taken either.
+    let mut picture = open(ctx, ctx.input())?.without_details();
+    let found = find_faces(&mut net, &picture.image)?;
+    if found.is_empty() {
+        return Err(Error::new("No face was found in this picture, so nothing was saved."));
+    }
+    found.iter().for_each(|face| hide(&mut picture.image, face, style));
+    let format = same_format(ctx.input());
+    let out = ctx.output(ctx.input(), "faces hidden", format)?;
+    save(ctx, &picture, &out.path, format, 92)?;
+    let count = if found.len() == 1 { "1 face was hidden.".into() } else { format!("{} faces were hidden.", found.len()) };
+    ctx.note("Camera details and the place were taken out too.");
     ctx.warn(format!("{count} Check the picture before you share it, because small, turned or covered faces can be missed."));
-    Ok(outcome)
+    Ok(Outcome::file(out.commit()?))
 }
 
 /// In pixels of the picture.

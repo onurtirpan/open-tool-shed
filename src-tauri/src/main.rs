@@ -21,15 +21,18 @@ pub struct Shed {
     pub settings: Settings,
     pub downloads: PathBuf,
     pub resources: PathBuf,
-    /// Files from the right-click menu that the interface has not picked up yet.
-    pub opened: Mutex<Vec<PathBuf>>,
 }
+
+/// Files from the right-click menu that the interface has not picked up yet. Apart from [`Shed`],
+/// because a second file can arrive while the app is still starting.
+pub struct Opened(pub Mutex<Vec<PathBuf>>);
 
 fn main() {
     if std::env::args().nth(1).as_deref() == Some(worker::FLAG) {
         return worker::main();
     }
     let app = tauri::Builder::default()
+        .manage(Opened(Mutex::new(files_in(std::env::args()))))
         .plugin(tauri_plugin_single_instance::init(|app, args, _| {
             show(app);
             open_files(app, files_in(args));
@@ -107,7 +110,6 @@ fn set_up(app: &AppHandle) -> Result<Shed, Box<dyn std::error::Error>> {
         settings: Settings::load(data.join("settings.json")),
         downloads,
         resources,
-        opened: Mutex::new(files_in(std::env::args())),
     })
 }
 
@@ -118,7 +120,7 @@ fn files_in(args: impl IntoIterator<Item = String>) -> Vec<PathBuf> {
 
 fn open_files(app: &AppHandle, files: Vec<PathBuf>) {
     if !files.is_empty() {
-        app.state::<Shed>().opened.lock().unwrap_or_else(|e| e.into_inner()).extend(files);
+        app.state::<Opened>().0.lock().unwrap_or_else(|e| e.into_inner()).extend(files);
         let _ = app.emit("opened", ());
     }
 }

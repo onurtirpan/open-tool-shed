@@ -42,6 +42,7 @@ $work = Join-Path ([IO.Path]::GetTempPath()) "ots test $([char]0xfc)$([char]0x15
 New-Item -ItemType Directory $work -Force | Out-Null
 & "$app\engines\ffmpeg.exe" -v error -y -f lavfi -i testsrc2=s=640x360:d=3 -f lavfi -i sine=d=3 -c:v libx264 -crf 5 -c:a aac "$work\clip.mp4"
 & "$app\engines\ffmpeg.exe" -v error -y -f lavfi -i testsrc2=s=640x360 -frames:v 1 "$work\picture.png"
+& "$app\engines\ffmpeg.exe" -v error -y -f lavfi -i testsrc2=s=64x64 -frames:v 1 "$work\small.png"
 $requests = @(
     @{ tool = 'compress-video'; files = @("$work\clip.mp4") }
     @{ tool = 'video-to-gif'; files = @("$work\clip.mp4"); options = @{ width = 160 } }
@@ -51,6 +52,8 @@ $requests = @(
     @{ tool = 'watermark-pdf'; files = @("$work\picture.pdf"); options = @{ label = 'Test' } }
     @{ tool = 'protect-pdf'; files = @("$work\picture.pdf"); options = @{ password = 'a b' } }
     @{ tool = 'pdf-to-images'; files = @("$work\picture.pdf") }
+    @{ tool = 'enlarge-images'; files = @("$work\small.png") }
+    @{ tool = 'searchable-pdf'; files = @("$work\picture.pdf") }
     @{ tool = 'qr-code'; text = 'https://example.com'; output_folder = $work }
     @{ tool = 'hash-files'; files = @("$work\picture.png") }
 )
@@ -67,6 +70,13 @@ Check 'opens its window' (-not $window.HasExited -and $window.MainWindowTitle -e
 Start-Sleep 5
 $window.CloseMainWindow() | Out-Null
 Check 'closes its window' ($window.WaitForExit(15000))
+
+# A right-click on several files starts the app once per file, all at the same moment.
+1..4 | ForEach-Object { Copy-Item "$work\picture.png" "$work\file $_.png"; Start-Process $exe "`"$work\file $_.png`"" }
+Start-Sleep 15
+$running = @(Get-Process open-tool-shed -ErrorAction SilentlyContinue)
+Check 'opens once for several files at the same time' ($running.Count -eq 1 -and $running[0].MainWindowTitle -eq 'Open Tool Shed')
+$running | ForEach-Object { $_.CloseMainWindow() | Out-Null; $_.WaitForExit(15000) | Out-Null }
 
 $pathBefore = UserPath
 New-Item -ItemType Directory "$env:USERPROFILE\.claude" -Force | Out-Null

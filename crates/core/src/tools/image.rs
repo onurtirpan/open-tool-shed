@@ -164,6 +164,11 @@ impl Picture {
     pub fn new(image: DynamicImage) -> Self {
         Self { image, icc: None, exif: None }
     }
+
+    /// Forgets camera, date and place.
+    pub fn without_details(self) -> Self {
+        Self { exif: None, ..self }
+    }
 }
 
 /// Opens a picture the right way up. Of files with several pages, only the first.

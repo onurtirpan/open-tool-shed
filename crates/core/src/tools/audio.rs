@@ -143,6 +143,9 @@ fn save(ctx: &Ctx, media: &Media, label: &str, format: &str, kbps: u32, filter: 
     if media.has_cover && media.video.is_none() && ["mp3", "m4a", "flac"].contains(&format) {
         args.extend(args!["-map", "0:v:0", "-c:v", "copy", "-disposition:v:0", "attached_pic"]);
     }
+    if seconds != media.seconds {
+        args.extend(media.without_chapters(ctx));
+    }
     args.push(out.path.clone().into());
     ctx.ffmpeg(args, seconds)?;
     Ok(Outcome::file(out.commit()?))

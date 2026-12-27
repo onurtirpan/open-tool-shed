@@ -53,7 +53,7 @@ fn split(ctx: &Ctx) -> Result<Outcome> {
     for aim in if by_size { [0.99, 0.9, 0.75] } else { [1.0; 3] } {
         let cuts = cuts(&scenes, limit * aim);
         if cuts.is_empty() {
-            return Err(Error::new("This video can't be cut without re-encoding. Convert it to MP4 first."));
+            return Err(Error::new("This video can't be cut without re-encoding. Run Compress video first and split the result."));
         }
         let folder = ctx.output_folder(ctx.input(), "parts")?;
         // "%" starts a number in this kind of file name, so any others are doubled.

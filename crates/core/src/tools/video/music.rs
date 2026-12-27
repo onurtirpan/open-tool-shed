@@ -31,10 +31,17 @@ fn add(ctx: &Ctx) -> Result<Outcome> {
     let video = media.video()?;
     let probed = media.seconds()?;
     let music = ctx.values.path("music").or_fail("Choose a music file.")?;
-    Media::read(ctx, &music)?.audio()?;
+    let track = Media::read(ctx, &music)?;
+    track.audio()?;
+    // Repeating nothing would never end.
+    let track = track.seconds.filter(|seconds| *seconds > 0.05).or_fail("There is no sound in this music file.")?;
     // The music would hide that a damaged video ends early.
     let seconds = measure(ctx, ctx.input())?.unwrap_or(probed);
     ctx.check_length(Some(seconds), Some(probed));
+
+    if track > seconds + 1.0 {
+        ctx.note("The music is longer than the video, so its end was left out.");
+    }
 
     let mix = ctx.values.str("mode") == "mix" && media.audio.is_some();
     let volume = if ctx.values.str("mode") == "mix" { ctx.values.num("volume") / 100.0 } else { 1.0 };

@@ -115,6 +115,10 @@ fn transcribe(ctx: &Ctx) -> Result<Outcome> {
     if let Some((_, name)) = LANGUAGES.iter().find(|(code, _)| ctx.values.str("language") == "auto" && *code == language) {
         ctx.note(format!("Recognized as {name}. If that is wrong, choose the language and try again."));
     }
+    ctx.note("Read it through before you use it: words can be wrong or missing.");
+    if media.sound_codecs.len() > 1 {
+        ctx.note("Only the first sound track was read.");
+    }
     Ok(Outcome { files: vec![out.commit()?], text: Some(text), ..Outcome::default() })
 }
 

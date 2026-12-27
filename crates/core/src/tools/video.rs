@@ -639,6 +639,7 @@ fn change_speed(ctx: &Ctx) -> Result<Outcome> {
     args.extend(args!["-af", &tempo(speed)]);
     args.extend(h264("20"));
     args.extend(aac(192));
+    args.extend(media.without_chapters(ctx));
     args.push(out.path.clone().into());
     ctx.ffmpeg(args, media.seconds.map(|s| s / speed))?;
     Ok(Outcome::file(out.commit()?))

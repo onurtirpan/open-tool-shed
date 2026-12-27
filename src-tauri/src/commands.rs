@@ -13,8 +13,8 @@ use ots_core::worker::{Folders, Request};
 use ots_core::{Error, Result, tools as registry};
 use tauri::{AppHandle, State};
 
-use crate::Shed;
 use crate::settings::Values;
+use crate::{Opened, Shed};
 
 #[tauri::command]
 pub fn tools() -> Vec<&'static Tool> {
@@ -133,8 +133,8 @@ pub fn set_menu(wanted: bool) -> Result<()> {
 
 /// Files the app was started with, for example from the right-click menu. Hands them over once.
 #[tauri::command]
-pub fn opened_files(shed: State<Shed>) -> Vec<PathBuf> {
-    std::mem::take(&mut *shed.opened.lock().unwrap_or_else(|e| e.into_inner()))
+pub fn opened_files(opened: State<Opened>) -> Vec<PathBuf> {
+    std::mem::take(&mut *opened.0.lock().unwrap_or_else(|e| e.into_inner()))
 }
 
 #[tauri::command]

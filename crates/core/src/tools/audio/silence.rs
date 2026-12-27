@@ -75,6 +75,7 @@ fn cut_video(ctx: &Ctx) -> Result<Outcome> {
     args.extend(args!["-map", "0:V:0", "-map", "0:a:0", "-/filter:v", "picture", "-/filter:a", "sound"]);
     args.extend(video::h264("20"));
     args.extend(aac(192));
+    args.extend(media.without_chapters(ctx));
     args.push(out.path.clone().into());
     let finished = ctx.ffmpeg_in(&scratch.path, args, Some(cuts.left))?;
     ctx.check_length(finished.seconds, Some(cuts.left));

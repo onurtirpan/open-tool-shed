@@ -54,9 +54,10 @@ fn add(ctx: &Ctx) -> Result<Outcome> {
             "normal" => 16.0,
             _ => 22.0,
         };
+        // Encoding -1 puts "?" and brackets on the right side of Arabic and Hebrew.
         // Sizes count in 288ths of the height, which would be far too large for upright videos.
         let shape = f64::from(video.width.min(video.height)) / f64::from(video.height);
-        filter += &format!(":force_style='FontSize={:.2},Outline={shape:.2}'", size * shape);
+        filter += &format!(":force_style='FontSize={:.2},Outline={shape:.2},Encoding=-1'", size * shape);
     }
     edit_picture_in(ctx, &scratch.path, "subtitles", &[filter])
 }
@@ -76,43 +77,52 @@ fn clean(ctx: &Ctx, dir: &Path) -> Result<&'static str> {
     } else {
         ("srt", "clean.srt", "-->")
     };
-    let mut args = args!["-sub_charenc", letters.unwrap_or("UTF-8"), "-f", format, "-i", "original", name];
-    if letters.is_none() {
-        args.drain(..2);
+    const UNREADABLE: &str = "These subtitles could not be read. Choose their alphabet under Alphabet, or try another file.";
+    let mut complete = false;
+    for letters in letters {
+        let mut args = letters.map_or_else(Vec::new, |letters| args!["-sub_charenc", letters]);
+        args.extend(args!["-f", format, "-i", "original", name]);
+        let finished = ctx.ffmpeg_in(dir, args, None).map_err(|e| Error::new(UNREADABLE).detail(e.detail))?;
+        // FFmpeg leaves out lines with letters the alphabet doesn't have, and calls that a success.
+        complete = !finished.stderr.contains("Unable to recode");
+        if complete {
+            break;
+        }
     }
-    ctx.ffmpeg_in(dir, args, None)
-        .map_err(|e| Error::new("These subtitles could not be read. Try another alphabet or another file.").detail(e.detail))?;
+    if !complete {
+        return Err(Error::new(UNREADABLE));
+    }
     if !std::fs::read(dir.join(name))?.windows(sign.len()).any(|part| part == sign.as_bytes()) {
         return Err(Error::new("There are no subtitles in this file."));
     }
     Ok(name)
 }
 
-/// Returns the text, and its encoding if that is not UTF-8.
-fn decode<'a>(ctx: &'a Ctx, bytes: Vec<u8>) -> Result<(Vec<u8>, Option<&'a str>)> {
+/// Returns the text and the encodings to try, best one first. `None` means UTF-8.
+fn decode<'a>(ctx: &'a Ctx, bytes: Vec<u8>) -> Result<(Vec<u8>, Vec<Option<&'a str>>)> {
     if let [0xff, 0xfe, ..] | [0xfe, 0xff, ..] = bytes[..] {
         let read = if bytes[0] == 0xff { u16::from_le_bytes } else { u16::from_be_bytes };
         let units: Vec<u16> = bytes[2..].as_chunks().0.iter().map(|pair| read(*pair)).collect();
-        return Ok((String::from_utf16_lossy(&units).into_bytes(), None));
+        return Ok((String::from_utf16_lossy(&units).into_bytes(), vec![None]));
     }
     let text = String::from_utf8_lossy(&bytes);
     let broken = text.matches('\u{fffd}').count();
     let special = text.chars().filter(|c| !c.is_ascii()).count() - broken;
     // A few broken letters among many good ones: this is UTF-8, just damaged.
     if broken * 10 <= special {
-        return Ok((text.into_owned().into_bytes(), None));
+        return Ok((text.into_owned().into_bytes(), vec![None]));
     }
     let chosen = ctx.values.str("letters");
     if chosen != "auto" {
-        return Ok((bytes, Some(chosen)));
+        return Ok((bytes, vec![Some(chosen)]));
     }
     // Languages with Latin letters mostly use plain ones.
     if bytes.iter().filter(|b| !b.is_ascii()).count() > 2 * bytes.iter().filter(|b| b.is_ascii_alphabetic()).count() {
         return Err(Error::new("This is an old subtitle file that doesn't say which alphabet it uses. Choose it under Alphabet."));
     }
     ctx.note("This old subtitle file doesn't say which alphabet it uses. If letters look wrong, choose it under Alphabet.");
-    // Turkish is the same as Western European, except for six letters that only Icelandic needs.
-    Ok((bytes, Some("CP1254")))
+    // Turkish is almost the same as Western European. It lacks a few letters, such as Ž.
+    Ok((bytes, vec![Some("CP1254"), Some("CP1252")]))
 }
 
 /// Adds a track without touching picture and sound. Some old files can't be moved to a new container
@@ -137,6 +147,10 @@ fn add_track(ctx: &Ctx, dir: &Path, subtitles: &str, media: &Media, copy: bool) 
         args.extend(args!["-vf", &filters(media.video()?, &[])]);
         args.extend(h264("20"));
         args.extend(aac(192));
+    }
+    if let Some(seconds) = media.seconds {
+        // Subtitles that go on after the video would make the file look hours long.
+        args.extend(args!["-t", &(seconds + 0.05).to_string()]);
     }
     let codec = if is_mp4 {
         "mov_text"
